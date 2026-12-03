@@ -4,7 +4,7 @@ description: Interface ContractCodeCostInputs — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/decode/ledger.ts:175
+Defined in: [packages/core/src/decode/ledger.ts:183](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L183)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/decode/ledger.ts:175
 
 > **nDataSegmentBytes**: `number`
 
-Defined in: packages/core/src/decode/ledger.ts:185
+Defined in: [packages/core/src/decode/ledger.ts:193](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L193)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/decode/ledger.ts:185
 
 > **nDataSegments**: `number`
 
-Defined in: packages/core/src/decode/ledger.ts:181
+Defined in: [packages/core/src/decode/ledger.ts:189](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L189)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: packages/core/src/decode/ledger.ts:181
 
 > **nElemSegments**: `number`
 
-Defined in: packages/core/src/decode/ledger.ts:182
+Defined in: [packages/core/src/decode/ledger.ts:190](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L190)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: packages/core/src/decode/ledger.ts:182
 
 > **nExports**: `number`
 
-Defined in: packages/core/src/decode/ledger.ts:184
+Defined in: [packages/core/src/decode/ledger.ts:192](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L192)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: packages/core/src/decode/ledger.ts:184
 
 > **nFunctions**: `number`
 
-Defined in: packages/core/src/decode/ledger.ts:177
+Defined in: [packages/core/src/decode/ledger.ts:185](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L185)
 
 ***
 
@@ -52,7 +52,7 @@ Defined in: packages/core/src/decode/ledger.ts:177
 
 > **nGlobals**: `number`
 
-Defined in: packages/core/src/decode/ledger.ts:178
+Defined in: [packages/core/src/decode/ledger.ts:186](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L186)
 
 ***
 
@@ -60,7 +60,7 @@ Defined in: packages/core/src/decode/ledger.ts:178
 
 > **nImports**: `number`
 
-Defined in: packages/core/src/decode/ledger.ts:183
+Defined in: [packages/core/src/decode/ledger.ts:191](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L191)
 
 ***
 
@@ -68,7 +68,7 @@ Defined in: packages/core/src/decode/ledger.ts:183
 
 > **nInstructions**: `number`
 
-Defined in: packages/core/src/decode/ledger.ts:176
+Defined in: [packages/core/src/decode/ledger.ts:184](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L184)
 
 ***
 
@@ -76,7 +76,7 @@ Defined in: packages/core/src/decode/ledger.ts:176
 
 > **nTableEntries**: `number`
 
-Defined in: packages/core/src/decode/ledger.ts:179
+Defined in: [packages/core/src/decode/ledger.ts:187](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L187)
 
 ***
 
@@ -84,4 +84,4 @@ Defined in: packages/core/src/decode/ledger.ts:179
 
 > **nTypes**: `number`
 
-Defined in: packages/core/src/decode/ledger.ts:180
+Defined in: [packages/core/src/decode/ledger.ts:188](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L188)

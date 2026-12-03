@@ -6,7 +6,7 @@ generated: true
 
 > **fetchContractSpec**(`caller`, `contractId`): `Promise`\<[`ContractSpec`](/docs/reference/contractspec)\>
 
-Defined in: packages/core/src/spec/fetch.ts:96
+Defined in: [packages/core/src/spec/fetch.ts:102](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/fetch.ts#L102)
 
 Look up a deployed contract and read its spec. Stellar Asset Contracts have
 no WASM and yield an empty spec.

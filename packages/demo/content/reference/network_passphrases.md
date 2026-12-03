@@ -6,4 +6,4 @@ generated: true
 
 > `const` **NETWORK\_PASSPHRASES**: `Readonly`\<`Record`\<[`NetworkId`](/docs/reference/networkid), `string`\>\>
 
-Defined in: packages/core/src/routing/catalog.ts:3
+Defined in: [packages/core/src/routing/catalog.ts:3](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/catalog.ts#L3)

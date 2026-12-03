@@ -4,7 +4,7 @@ description: Interface SpecUnion — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/entries.ts:49
+Defined in: [packages/core/src/spec/entries.ts:65](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L65)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/spec/entries.ts:49
 
 > **cases**: [`SpecUnionCase`](/docs/reference/specunioncase)[]
 
-Defined in: packages/core/src/spec/entries.ts:54
+Defined in: [packages/core/src/spec/entries.ts:70](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L70)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/spec/entries.ts:54
 
 > **doc**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:51
+Defined in: [packages/core/src/spec/entries.ts:67](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L67)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: packages/core/src/spec/entries.ts:51
 
 > **kind**: `"union"`
 
-Defined in: packages/core/src/spec/entries.ts:50
+Defined in: [packages/core/src/spec/entries.ts:66](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L66)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: packages/core/src/spec/entries.ts:50
 
 > **lib**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:52
+Defined in: [packages/core/src/spec/entries.ts:68](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L68)
 
 ***
 
@@ -44,4 +44,4 @@ Defined in: packages/core/src/spec/entries.ts:52
 
 > **name**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:53
+Defined in: [packages/core/src/spec/entries.ts:69](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L69)

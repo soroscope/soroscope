@@ -54,6 +54,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Packages import each other through their built output.
+      - name: Build packages
+        run: pnpm exec turbo run build --filter='!@soroscope/demo'
+
       - name: Run tests with coverage
         id: coverage
         run: |

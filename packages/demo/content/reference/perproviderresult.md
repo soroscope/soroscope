@@ -4,7 +4,7 @@ description: Interface PerProviderResult — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:47
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:43](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L43)
 
 ## Type Parameters
 
@@ -18,7 +18,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:47
 
 > `optional` **failure?**: [`FailureClass`](/docs/reference/failureclass)
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:52
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:48](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L48)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:52
 
 > **latencyMs**: `number`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:50
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:46](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L46)
 
 ***
 
@@ -34,7 +34,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:50
 
 > `optional` **message?**: `string`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:53
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:49](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L49)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:53
 
 > **ok**: `boolean`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:49
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:45](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L45)
 
 ***
 
@@ -50,7 +50,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:49
 
 > **provider**: `string`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:48
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:44](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L44)
 
 ***
 
@@ -58,4 +58,4 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:48
 
 > `optional` **result?**: `T`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:51
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:47](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L47)

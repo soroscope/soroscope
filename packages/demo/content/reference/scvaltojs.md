@@ -6,7 +6,7 @@ generated: true
 
 > **scValToJs**(`v`): `unknown`
 
-Defined in: packages/core/src/decode/scval.ts:235
+Defined in: [packages/core/src/decode/scval.ts:231](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/scval.ts#L231)
 
 Convert an `ScVal` into plain, JSON-safe JavaScript. Integers wider than 32
 bits become decimal strings (JSON cannot carry them losslessly), bytes become

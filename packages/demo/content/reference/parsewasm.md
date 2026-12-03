@@ -6,7 +6,7 @@ generated: true
 
 > **parseWasm**(`wasm`): [`ParsedWasm`](/docs/reference/parsedwasm)
 
-Defined in: packages/core/src/spec/wasm.ts:94
+Defined in: [packages/core/src/spec/wasm.ts:96](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/wasm.ts#L96)
 
 Extract the contract spec, metadata and environment version from a compiled
 Soroban contract. A module without a spec section yields an empty spec.

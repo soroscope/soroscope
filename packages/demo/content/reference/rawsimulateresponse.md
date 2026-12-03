@@ -4,7 +4,7 @@ description: Interface RawSimulateResponse — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/simulation/types.ts:31
+Defined in: [packages/core/src/simulation/types.ts:31](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L31)
 
 The raw `simulateTransaction` response. Captured from live Stellar RPC: the
 response carries no CPU/memory `cost` object; resource use is in
@@ -16,7 +16,7 @@ response carries no CPU/memory `cost` object; resource use is in
 
 > `optional` **error?**: `string`
 
-Defined in: packages/core/src/simulation/types.ts:34
+Defined in: [packages/core/src/simulation/types.ts:34](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L34)
 
 Present only when the simulation failed.
 
@@ -26,7 +26,7 @@ Present only when the simulation failed.
 
 > `optional` **events?**: `string`[]
 
-Defined in: packages/core/src/simulation/types.ts:40
+Defined in: [packages/core/src/simulation/types.ts:40](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L40)
 
 Base64 `DiagnosticEvent` entries emitted during simulation.
 
@@ -36,7 +36,7 @@ Base64 `DiagnosticEvent` entries emitted during simulation.
 
 > **latestLedger**: `number`
 
-Defined in: packages/core/src/simulation/types.ts:32
+Defined in: [packages/core/src/simulation/types.ts:32](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L32)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: packages/core/src/simulation/types.ts:32
 
 > `optional` **minResourceFee?**: `string`
 
-Defined in: packages/core/src/simulation/types.ts:38
+Defined in: [packages/core/src/simulation/types.ts:38](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L38)
 
 Minimum resource fee in stroops, as a decimal string.
 
@@ -54,7 +54,7 @@ Minimum resource fee in stroops, as a decimal string.
 
 > `optional` **restorePreamble?**: `object`
 
-Defined in: packages/core/src/simulation/types.ts:44
+Defined in: [packages/core/src/simulation/types.ts:44](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L44)
 
 Present when archived ledger entries must be restored before submitting.
 
@@ -72,7 +72,7 @@ Present when archived ledger entries must be restored before submitting.
 
 > `optional` **results?**: `object`[]
 
-Defined in: packages/core/src/simulation/types.ts:42
+Defined in: [packages/core/src/simulation/types.ts:42](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L42)
 
 Invocation results: at most one for a Soroban operation.
 
@@ -90,7 +90,7 @@ Invocation results: at most one for a Soroban operation.
 
 > `optional` **stateChanges?**: [`RawStateChange`](/docs/reference/rawstatechange)[]
 
-Defined in: packages/core/src/simulation/types.ts:45
+Defined in: [packages/core/src/simulation/types.ts:45](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L45)
 
 ***
 
@@ -98,6 +98,6 @@ Defined in: packages/core/src/simulation/types.ts:45
 
 > `optional` **transactionData?**: `string`
 
-Defined in: packages/core/src/simulation/types.ts:36
+Defined in: [packages/core/src/simulation/types.ts:36](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L36)
 
 Base64 `SorobanTransactionData` (footprint and resources).

@@ -6,7 +6,7 @@ generated: true
 
 > **decodeContractEvent**(`input`): [`ContractEvent`](/docs/reference/contractevent)
 
-Defined in: packages/core/src/decode/events.ts:42
+Defined in: [packages/core/src/decode/events.ts:45](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/events.ts#L45)
 
 ## Parameters
 

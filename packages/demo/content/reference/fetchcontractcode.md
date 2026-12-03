@@ -6,7 +6,7 @@ generated: true
 
 > **fetchContractCode**(`caller`, `contractId`): `Promise`\<[`ContractCode`](/docs/reference/contractcode)\>
 
-Defined in: packages/core/src/spec/fetch.ts:79
+Defined in: [packages/core/src/spec/fetch.ts:79](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/fetch.ts#L79)
 
 Look up a deployed contract and download its code: the contract instance
 gives the WASM hash, the hash gives the WASM.

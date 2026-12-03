@@ -68,7 +68,8 @@ writeFileSync(resolve(outDir, 'rpc-health.json'), JSON.stringify({ provenance: m
 const oldest = JSON.parse(health.find((h) => h.url === SDF_TESTNET).bodyText).result.oldestLedger;
 const errors = [];
 const cases = [
-  [SDF_TESTNET, 'getLedgers', { startLedger: oldest - 100000, pagination: { limit: 1 } }, 'out-of-retention getLedgers'],
+  // Not SDF: it now answers this with a datastore error (see record-datastore-error.mjs).
+  [PROVIDERS.testnet[1], 'getLedgers', { startLedger: oldest - 100000, pagination: { limit: 1 } }, 'out-of-retention getLedgers'],
   [SDF_TESTNET, 'getTransactions', { startLedger: oldest - 100000, pagination: { limit: 1 } }, 'out-of-retention getTransactions'],
   [SDF_TESTNET, 'getEvents', { startLedger: oldest - 100000, filters: [], pagination: { limit: 1 } }, 'out-of-retention getEvents'],
   [SDF_TESTNET, 'nope', undefined, 'unknown method'],

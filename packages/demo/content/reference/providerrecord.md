@@ -4,7 +4,7 @@ description: Interface ProviderRecord — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:52
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:52](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L52)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:52
 
 > **chain**: `object`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:73
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:73](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L73)
 
 #### passphrase
 
@@ -32,7 +32,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:73
 
 > **circuit**: `object`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:79
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:79](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L79)
 
 #### consecutiveFailures
 
@@ -60,7 +60,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:79
 
 > **counters**: `object`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:88
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:88](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L88)
 
 #### byClass
 
@@ -80,7 +80,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:88
 
 > **headers**: `Record`\<`string`, `string`\> \| `undefined`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:56
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:56](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L56)
 
 ***
 
@@ -88,7 +88,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:56
 
 > **id**: `string`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:53
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:53](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L53)
 
 ***
 
@@ -96,7 +96,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:53
 
 > **latency**: `object`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:58
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:58](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L58)
 
 #### heavy
 
@@ -112,7 +112,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:58
 
 > **ledger**: `object`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:59
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:59](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L59)
 
 #### latest
 
@@ -138,7 +138,7 @@ Epoch ms at which `latest`/`oldest` were observed.
 
 > **misconfigured**: `boolean`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:87
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:87](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L87)
 
 ***
 
@@ -146,7 +146,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:87
 
 > **rateLimit**: `object`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:78
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:78](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L78)
 
 #### consecutive
 
@@ -162,11 +162,11 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:78
 
 > **reach**: `object`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:72
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:72](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L72)
 
 The oldest ledger known to be servable by `getLedgers`, learned from probes
 and successful calls. `null` means "unknown: assume the advertised window".
-Expires after REACH\_TTL\_MS, because the same endpoint can answer
+Expires after the reach TTL (ten minutes), because the same endpoint can answer
 differently over time.
 
 #### getLedgers
@@ -183,7 +183,7 @@ differently over time.
 
 > **status**: [`ProviderStatus`](/docs/reference/providerstatus)
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:57
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:57](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L57)
 
 ***
 
@@ -191,7 +191,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:57
 
 > **unsupportedMethods**: `string`[]
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:86
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:86](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L86)
 
 ***
 
@@ -199,7 +199,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:86
 
 > **url**: `string`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:54
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:54](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L54)
 
 ***
 
@@ -207,4 +207,4 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:54
 
 > **weight**: `number`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:55
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:55](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L55)

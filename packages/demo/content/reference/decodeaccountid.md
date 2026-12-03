@@ -6,7 +6,7 @@ generated: true
 
 > **decodeAccountId**(`text`): `Uint8Array`
 
-Defined in: packages/core/src/xdr/strkey.ts:144
+Defined in: [packages/core/src/xdr/strkey.ts:144](https://github.com/soroscope/soroscope/blob/main/packages/core/src/xdr/strkey.ts#L144)
 
 Decode a `G...` account id into its 32-byte ed25519 key.
 

@@ -4,7 +4,7 @@ description: Interface RouterConfig — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:15
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:11](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L11)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:15
 
 > `optional` **maxAttempts?**: `number`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:23
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:19](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L19)
 
 Most providers tried for one call. Default 3.
 
@@ -22,7 +22,7 @@ Most providers tried for one call. Default 3.
 
 > `optional` **maxLagLedgers?**: `number`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:27
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:23](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L23)
 
 Largest tolerated lag behind the best provider, in ledgers. Default 3.
 
@@ -32,7 +32,7 @@ Largest tolerated lag behind the best provider, in ledgers. Default 3.
 
 > `optional` **maxWaitMs?**: `number`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:25
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:21](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L21)
 
 Longest the router will sleep waiting for a rate-limited provider. Default 5000.
 
@@ -42,7 +42,7 @@ Longest the router will sleep waiting for a rate-limited provider. Default 5000.
 
 > `optional` **now?**: () => `number`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:29
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:25](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L25)
 
 Injectable clock (epoch ms).
 
@@ -56,7 +56,7 @@ Injectable clock (epoch ms).
 
 > **providers**: readonly (`string` \| [`ProviderInput`](/docs/reference/providerinput))[]
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:17
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:13](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L13)
 
 Endpoints to route across: plain URLs or full provider inputs.
 
@@ -66,7 +66,7 @@ Endpoints to route across: plain URLs or full provider inputs.
 
 > `optional` **refreshIntervalMs?**: `number`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:21
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:17](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L17)
 
 Background `getHealth` refresh interval when `start()` is used. Default 30000.
 
@@ -76,6 +76,6 @@ Background `getHealth` refresh interval when `start()` is used. Default 30000.
 
 > `optional` **timeoutMs?**: `number`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:19
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:15](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L15)
 
 Per-request time budget in milliseconds. Default 15000.

@@ -4,22 +4,25 @@ import { canonicalLedgerKey } from '@soroscope/core';
 import { describe, expect, it } from 'vitest';
 import { replayFork, type ForkRecording } from '../../src';
 
-// tests/fixtures/fork-mainnet.json was recorded from live MAINNET by
-// packages/test-utils/scripts/record-fork-parity.mjs: Stellar RPC's own simulation of calls
-// to real contracts, and the live ledger entries each one touches, read at the same ledger.
-// Replaying them runs the protocol 29 host on real mainnet state and must give the network's
-// own answer, not a similar one.
-const recording = JSON.parse(
-  readFileSync(resolve(__dirname, '../fixtures/fork-mainnet.json'), 'utf8'),
-) as ForkRecording;
+// tests/fixtures/fork-mainnet-protocol-N.json were recorded from live MAINNET by
+// packages/test-utils/scripts/record-fork-parity.mjs, one while mainnet ran each protocol:
+// Stellar RPC's own simulation of calls to real contracts, and the live ledger entries each
+// one touches, read at the same ledger. Replaying them runs that protocol's host on real
+// mainnet state and must give the network's own answer, not a similar one.
+const load = (protocol: number): ForkRecording =>
+  JSON.parse(
+    readFileSync(resolve(__dirname, `../fixtures/fork-mainnet-protocol-${protocol}.json`), 'utf8'),
+  ) as ForkRecording;
 
 const label = (c: { contractId: string; fn: string }): string =>
   `${c.fn} on ${c.contractId.slice(0, 6)}…`;
 
-describe('forking live mainnet', () => {
+describe.each([29, 30])('forking live mainnet on protocol %i', (protocol) => {
+  const recording = load(protocol);
+
   it('was recorded from mainnet, on the protocol its host emulates', () => {
     expect(recording.networkPassphrase).toBe('Public Global Stellar Network ; September 2015');
-    expect(recording.protocolVersion).toBe(29);
+    expect(recording.protocolVersion).toBe(protocol);
   });
 
   const results = replayFork(recording);

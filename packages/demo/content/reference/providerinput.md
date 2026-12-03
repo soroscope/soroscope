@@ -4,7 +4,7 @@ description: Interface ProviderInput — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:43
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:43](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L43)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:43
 
 > `optional` **headers?**: `Record`\<`string`, `string`\>
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:49
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:49](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L49)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:49
 
 > `optional` **id?**: `string`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:45
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:45](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L45)
 
 Stable identifier; defaults to the URL's host + path.
 
@@ -30,7 +30,7 @@ Stable identifier; defaults to the URL's host + path.
 
 > **url**: `string`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:46
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:46](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L46)
 
 ***
 
@@ -38,6 +38,6 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:46
 
 > `optional` **weight?**: `number`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:48
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:48](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L48)
 
 Higher weight attracts more traffic. Default 1.

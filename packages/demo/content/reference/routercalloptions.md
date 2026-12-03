@@ -4,7 +4,7 @@ description: Interface RouterCallOptions — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:32
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:28](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L28)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:32
 
 > `optional` **maxAttempts?**: `number`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:37
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:33](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L33)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:37
 
 > `optional` **maxWaitMs?**: `number`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:38
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:34](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L34)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:38
 
 > `optional` **pin?**: `string`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:36
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:32](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L32)
 
 Pin the call to a single provider id.
 
@@ -42,7 +42,7 @@ Pin the call to a single provider id.
 
 > `optional` **requires?**: `object`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:34
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:30](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L30)
 
 Constrain routing beyond what the method's params imply.
 

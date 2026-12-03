@@ -4,7 +4,7 @@ description: Interface LatencySummary — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/probe/probe.ts:24
+Defined in: [packages/core/src/probe/probe.ts:24](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L24)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/probe/probe.ts:24
 
 > **errors**: `number`
 
-Defined in: packages/core/src/probe/probe.ts:26
+Defined in: [packages/core/src/probe/probe.ts:26](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L26)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/probe/probe.ts:26
 
 > **maxMs**: `number` \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:30
+Defined in: [packages/core/src/probe/probe.ts:30](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L30)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: packages/core/src/probe/probe.ts:30
 
 > **minMs**: `number` \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:27
+Defined in: [packages/core/src/probe/probe.ts:27](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L27)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: packages/core/src/probe/probe.ts:27
 
 > **p50Ms**: `number` \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:28
+Defined in: [packages/core/src/probe/probe.ts:28](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L28)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: packages/core/src/probe/probe.ts:28
 
 > **p95Ms**: `number` \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:29
+Defined in: [packages/core/src/probe/probe.ts:29](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L29)
 
 ***
 
@@ -52,4 +52,4 @@ Defined in: packages/core/src/probe/probe.ts:29
 
 > **samples**: `number`
 
-Defined in: packages/core/src/probe/probe.ts:25
+Defined in: [packages/core/src/probe/probe.ts:25](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L25)

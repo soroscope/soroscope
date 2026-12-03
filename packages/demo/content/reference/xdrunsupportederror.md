@@ -4,7 +4,7 @@ description: Class XdrUnsupportedError — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/decode/primitives.ts:36
+Defined in: [packages/core/src/decode/primitives.ts:36](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/primitives.ts#L36)
 
 Throw a decode error naming the unsupported union arm, with the byte offset.
 
@@ -18,7 +18,7 @@ Throw a decode error naming the unsupported union arm, with the byte offset.
 
 > **new XdrUnsupportedError**(`arm`, `offset`): `XdrUnsupportedError`
 
-Defined in: packages/core/src/decode/primitives.ts:39
+Defined in: [packages/core/src/decode/primitives.ts:39](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/primitives.ts#L39)
 
 #### Parameters
 
@@ -44,7 +44,7 @@ Defined in: packages/core/src/decode/primitives.ts:39
 
 > `readonly` **arm**: `string`
 
-Defined in: packages/core/src/decode/primitives.ts:37
+Defined in: [packages/core/src/decode/primitives.ts:37](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/primitives.ts#L37)
 
 ***
 

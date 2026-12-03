@@ -148,7 +148,11 @@ describe('contract errors are named from the contract spec', () => {
   it('a panic is a host error, not a contract error', async () => {
     const report = await call('boom');
     expect(report.ok).toBe(false);
-    expect(report.error).toContain('boom');
+    // Read the diagnostic events, not `report.error`: providers differ on whether that
+    // string carries the event log, and RPC 30.0.1 on testnet sends only its first line.
+    expect(report.failure?.error.isContractError).toBe(false);
+    expect(report.failure?.error).toMatchObject({ type: 'WasmVm', code: 'InvalidAction' });
+    expect(report.failure?.details).toContainEqual({ type: 'symbol', value: 'boom' });
   });
 
   it('a read of a missing key fails with NotFound', async () => {

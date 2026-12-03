@@ -4,7 +4,7 @@ description: Interface RouteExplanation — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:56
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:52](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L52)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:56
 
 > **chosen**: `string` \| `undefined`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:59
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:55](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L55)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:59
 
 > **excluded**: `object`[]
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:61
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:57](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L57)
 
 #### provider
 
@@ -36,7 +36,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:61
 
 > **method**: `string`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:57
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:53](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L53)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:57
 
 > **ranking**: `object`[]
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:60
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:56](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L56)
 
 #### position
 
@@ -60,4 +60,4 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:60
 
 > **startLedger**: `number` \| `undefined`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:58
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:54](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L54)

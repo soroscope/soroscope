@@ -6,7 +6,7 @@ generated: true
 
 > **readScAddress**(`reader`): [`ScAddress`](/docs/reference/scaddress)
 
-Defined in: packages/core/src/decode/scval.ts:93
+Defined in: [packages/core/src/decode/scval.ts:85](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/scval.ts#L85)
 
 ## Parameters
 

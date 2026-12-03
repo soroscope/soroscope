@@ -6,7 +6,7 @@ generated: true
 
 > **decodeAuthEntry**(`input`): [`AuthEntry`](/docs/reference/authentry)
 
-Defined in: packages/core/src/decode/auth.ts:111
+Defined in: [packages/core/src/decode/auth.ts:114](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/auth.ts#L114)
 
 ## Parameters
 

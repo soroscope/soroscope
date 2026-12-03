@@ -38,6 +38,20 @@ describe('classification of real provider responses', () => {
   });
 });
 
+describe('a datastore failure on an old getLedgers (real SDF testnet answer)', () => {
+  const [s] = loadFixture('rpc-datastore-error.json').samples;
+
+  it('means the ledger cannot be served, not that the provider is down', () => {
+    expect(classifyFailure(errorFor(s!))).toBe('out_of_retention');
+  });
+
+  it('other internal errors are still server failures', () => {
+    // Only the message differs from the recorded error, to pin how narrow the match is.
+    const other = new RpcResponseError('internal error', -32603, undefined, s!.url);
+    expect(classifyFailure(other)).toBe('server');
+  });
+});
+
 describe('parseRetentionRange on real out-of-range messages', () => {
   it.each(['getLedgers', 'getTransactions', 'getEvents'])('%s', (method) => {
     const s = sample(`out-of-retention ${method}`);

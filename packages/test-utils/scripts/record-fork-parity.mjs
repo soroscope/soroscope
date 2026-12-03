@@ -8,9 +8,8 @@
 // requires the same outcome, return value, instructions, bytes, footprint and fee.
 //
 // Read-only: simulations send nothing and cost nothing; no key or funds are used.
-// Mainnet is on protocol 29 while testnet is on 30, so this is the evidence for the
-// protocol 29 host against the real network (engine-parity-protocol-29.json is
-// testnet-while-on-29, and a contract we deployed).
+// Each protocol keeps its own file (fork-mainnet-protocol-N.json), so the evidence
+// for an older host stays when mainnet upgrades.
 //
 // Needs: network access and `pnpm --filter @soroscope/core --filter @soroscope/testing build`.
 // Usage: node packages/test-utils/scripts/record-fork-parity.mjs
@@ -21,7 +20,6 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const packages = resolve(here, '../..');
-const out = resolve(packages, 'testing/tests/fixtures/fork-mainnet.json');
 const RPC = 'https://mainnet.sorobanrpc.com';
 const PASSPHRASE = 'Public Global Stellar Network ; September 2015';
 
@@ -41,14 +39,19 @@ const XLM = sdk.Asset.native().contractId(PASSPHRASE);
 const USDC = new sdk.Asset('USDC', USDC_ISSUER).contractId(PASSPHRASE);
 const addr = (a) => new sdk.Address(a).toScVal().toXDR('base64');
 const i128 = (n) => sdk.nativeToScVal(BigInt(n), { type: 'i128' }).toXDR('base64');
-const vec = (...items) => sdk.xdr.ScVal.scvVec(items.map((a) => new sdk.Address(a).toScVal())).toXDR('base64');
+const vec = (...items) =>
+  sdk.xdr.ScVal.scvVec(items.map((a) => new sdk.Address(a).toScVal())).toXDR('base64');
 
 const calls = [
   { contractId: XLM, fn: 'name', args: [] },
   { contractId: XLM, fn: 'balance', args: [addr(HOLDER_A)] },
   { contractId: USDC, fn: 'balance', args: [addr(HOLDER_A)] },
   { contractId: USDC, fn: 'transfer', args: [addr(HOLDER_A), addr(HOLDER_B), i128(1)] },
-  { contractId: SOROSWAP_ROUTER, fn: 'router_get_amounts_out', args: [i128(10_000_000), vec(XLM, USDC)] },
+  {
+    contractId: SOROSWAP_ROUTER,
+    fn: 'router_get_amounts_out',
+    args: [i128(10_000_000), vec(XLM, USDC)],
+  },
 ];
 
 const rpc = new RpcClient({ url: RPC, timeoutMs: 60000 });
@@ -56,9 +59,15 @@ console.log(`XLM SAC  ${XLM}\nUSDC SAC ${USDC}`);
 const recording = await recordFork({ rpc, networkPassphrase: PASSPHRASE, source: HOLDER_A }, calls);
 const results = replayFork(recording);
 for (const r of results) {
-  console.log(`  ${r.call.fn.padEnd(24)} ${r.differences.length === 0 ? 'identical' : 'DIFFERS ' + JSON.stringify(r.differences.map((d) => d.field))}`);
+  console.log(
+    `  ${r.call.fn.padEnd(24)} ${r.differences.length === 0 ? 'identical' : 'DIFFERS ' + JSON.stringify(r.differences.map((d) => d.field))}`,
+  );
 }
 
+const out = resolve(
+  packages,
+  `testing/tests/fixtures/fork-mainnet-protocol-${recording.protocolVersion}.json`,
+);
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(
   out,

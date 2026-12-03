@@ -4,7 +4,7 @@ description: Interface ContractErrorInfo — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/ContractSpec.ts:18
+Defined in: [packages/core/src/spec/ContractSpec.ts:18](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L18)
 
 One named error code a contract can return.
 
@@ -14,7 +14,7 @@ One named error code a contract can return.
 
 > **code**: `number`
 
-Defined in: packages/core/src/spec/ContractSpec.ts:19
+Defined in: [packages/core/src/spec/ContractSpec.ts:19](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L19)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: packages/core/src/spec/ContractSpec.ts:19
 
 > **doc**: `string`
 
-Defined in: packages/core/src/spec/ContractSpec.ts:21
+Defined in: [packages/core/src/spec/ContractSpec.ts:21](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L21)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: packages/core/src/spec/ContractSpec.ts:21
 
 > **enumName**: `string`
 
-Defined in: packages/core/src/spec/ContractSpec.ts:23
+Defined in: [packages/core/src/spec/ContractSpec.ts:23](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L23)
 
 The error enum the code belongs to, e.g. `TokenError`.
 
@@ -40,4 +40,4 @@ The error enum the code belongs to, e.g. `TokenError`.
 
 > **name**: `string`
 
-Defined in: packages/core/src/spec/ContractSpec.ts:20
+Defined in: [packages/core/src/spec/ContractSpec.ts:20](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L20)

@@ -4,7 +4,7 @@ description: Interface SpecErrorEnum — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/entries.ts:72
+Defined in: [packages/core/src/spec/entries.ts:88](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L88)
 
 An enum whose values are the contract's error codes.
 
@@ -14,7 +14,7 @@ An enum whose values are the contract's error codes.
 
 > **cases**: [`SpecEnumCase`](/docs/reference/specenumcase)[]
 
-Defined in: packages/core/src/spec/entries.ts:77
+Defined in: [packages/core/src/spec/entries.ts:93](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L93)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: packages/core/src/spec/entries.ts:77
 
 > **doc**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:74
+Defined in: [packages/core/src/spec/entries.ts:90](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L90)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: packages/core/src/spec/entries.ts:74
 
 > **kind**: `"errorEnum"`
 
-Defined in: packages/core/src/spec/entries.ts:73
+Defined in: [packages/core/src/spec/entries.ts:89](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L89)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: packages/core/src/spec/entries.ts:73
 
 > **lib**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:75
+Defined in: [packages/core/src/spec/entries.ts:91](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L91)
 
 ***
 
@@ -46,4 +46,4 @@ Defined in: packages/core/src/spec/entries.ts:75
 
 > **name**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:76
+Defined in: [packages/core/src/spec/entries.ts:92](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L92)

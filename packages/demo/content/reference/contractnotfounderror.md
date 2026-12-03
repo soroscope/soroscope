@@ -4,7 +4,7 @@ description: Class ContractNotFoundError — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/fetch.ts:11
+Defined in: [packages/core/src/spec/fetch.ts:11](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/fetch.ts#L11)
 
 The contract (or its code) is not on the ledger: it never existed, or its entry has expired.
 
@@ -18,7 +18,7 @@ The contract (or its code) is not on the ledger: it never existed, or its entry 
 
 > **new ContractNotFoundError**(`contractId`, `what`): `ContractNotFoundError`
 
-Defined in: packages/core/src/spec/fetch.ts:14
+Defined in: [packages/core/src/spec/fetch.ts:14](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/fetch.ts#L14)
 
 #### Parameters
 
@@ -56,7 +56,7 @@ Defined in: node\_modules/.pnpm/typescript@6.0.2/node\_modules/typescript/lib/li
 
 > `readonly` **contractId**: `string`
 
-Defined in: packages/core/src/spec/fetch.ts:12
+Defined in: [packages/core/src/spec/fetch.ts:12](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/fetch.ts#L12)
 
 ***
 

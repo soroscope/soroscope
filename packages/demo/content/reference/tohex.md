@@ -6,7 +6,7 @@ generated: true
 
 > **toHex**(`bytes`): `string`
 
-Defined in: packages/core/src/xdr/strkey.ts:88
+Defined in: [packages/core/src/xdr/strkey.ts:88](https://github.com/soroscope/soroscope/blob/main/packages/core/src/xdr/strkey.ts#L88)
 
 ## Parameters
 

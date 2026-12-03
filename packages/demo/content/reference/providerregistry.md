@@ -4,7 +4,7 @@ description: Class ProviderRegistry — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:151
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:151](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L151)
 
 Tracks everything the router knows about each provider and answers two
 questions: "which providers can serve this request?" and "in what order
@@ -18,7 +18,7 @@ observations fed into it.
 
 > **new ProviderRegistry**(`config?`): `ProviderRegistry`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:156
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:156](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L156)
 
 #### Parameters
 
@@ -36,7 +36,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:156
 
 > **eligible**(`req`, `exclude?`, `at?`): `object`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:366
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:383](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L383)
 
 Split providers into those that can serve the request and those that cannot, with reasons.
 
@@ -72,7 +72,7 @@ Split providers into those that can serve the request and those that cannot, wit
 
 > **estimatedLedgers**(`id`, `at?`): `object`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:325
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:333](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L333)
 
 Extrapolated ledger bounds for a provider, assuming ~5s ledger closes since it was observed.
 
@@ -104,7 +104,7 @@ Extrapolated ledger bounds for a provider, assuming ~5s ledger closes since it w
 
 > **get**(`id`): [`ProviderRecord`](/docs/reference/providerrecord) \| `undefined`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:200
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:200](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L200)
 
 #### Parameters
 
@@ -122,7 +122,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:200
 
 > **lagOf**(`id`, `at?`): `number` \| `null`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:337
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:349](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L349)
 
 How many ledgers a provider trails the best provider on its network.
 
@@ -146,7 +146,7 @@ How many ledgers a provider trails the best provider on its network.
 
 > **list**(): [`ProviderRecord`](/docs/reference/providerrecord)[]
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:204
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:204](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L204)
 
 #### Returns
 
@@ -158,7 +158,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:204
 
 > **now**(): `number`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:161
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:161](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L161)
 
 #### Returns
 
@@ -170,7 +170,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:161
 
 > **oldestServable**(`id`, `method`, `at?`): `number` \| `null`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:355
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:372](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L372)
 
 The oldest ledger a provider can serve for a method, or null if unknown.
 `getLedgers` can reach beyond the advertised window; everything else cannot.
@@ -199,7 +199,7 @@ The oldest ledger a provider can serve for a method, or null if unknown.
 
 > **rank**(`records`, `req`, `at?`): [`ProviderRecord`](/docs/reference/providerrecord)[]
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:440
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:459](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L459)
 
 Order providers best-first for a request. Deterministic: ties break on id.
 
@@ -227,7 +227,7 @@ Order providers best-first for a request. Deterministic: ties break on id.
 
 > **recordChain**(`id`, `chain`): `void`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:314
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:322](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L322)
 
 #### Parameters
 
@@ -259,7 +259,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:314
 
 > **recordFailure**(`id`, `failure`): `void`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:235
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:240](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L240)
 
 Record a failed call and update rate-limit, circuit and capability state.
 
@@ -301,7 +301,7 @@ Record a failed call and update rate-limit, circuit and capability state.
 
 > **recordHealth**(`id`, `health`): `void`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:302
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:310](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L310)
 
 Record a `getHealth` reading.
 
@@ -335,7 +335,7 @@ Record a `getHealth` reading.
 
 > **recordSuccess**(`id`, `obs`): `void`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:209
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:209](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L209)
 
 Record a successful call: latency, ledger bounds, and `getLedgers` reach evidence.
 
@@ -373,7 +373,7 @@ Record a successful call: latency, ledger bounds, and `getLedgers` reach evidenc
 
 > **snapshot**(): [`RegistrySnapshot`](/docs/reference/registrysnapshot)
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:466
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:489](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L489)
 
 #### Returns
 
@@ -385,7 +385,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:466
 
 > **soonestRecovery**(`at?`): `number` \| `null`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:456
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:479](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L479)
 
 Earliest time any currently rate-limited or circuit-open provider becomes usable again.
 
@@ -405,7 +405,7 @@ Earliest time any currently rate-limited or circuit-open provider becomes usable
 
 > **upsert**(`input`): [`ProviderRecord`](/docs/reference/providerrecord)
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:165
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:165](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L165)
 
 #### Parameters
 
@@ -423,7 +423,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:165
 
 > `static` **restore**(`snapshot`, `config?`): `ProviderRegistry`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:470
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:493](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L493)
 
 #### Parameters
 

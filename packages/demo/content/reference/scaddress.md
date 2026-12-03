@@ -4,7 +4,7 @@ description: Interface ScAddress — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/decode/scval.ts:22
+Defined in: [packages/core/src/decode/scval.ts:16](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/scval.ts#L16)
 
 `SCAddress`: an account, contract, muxed account, claimable balance or pool.
 
@@ -14,7 +14,7 @@ Defined in: packages/core/src/decode/scval.ts:22
 
 > **address**: `string`
 
-Defined in: packages/core/src/decode/scval.ts:25
+Defined in: [packages/core/src/decode/scval.ts:19](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/scval.ts#L19)
 
 The strkey form: `G...`, `C...`, `M...`, `B...` or `L...`.
 
@@ -24,4 +24,4 @@ The strkey form: `G...`, `C...`, `M...`, `B...` or `L...`.
 
 > **type**: `"contract"` \| `"account"` \| `"muxedAccount"` \| `"claimableBalance"` \| `"liquidityPool"`
 
-Defined in: packages/core/src/decode/scval.ts:23
+Defined in: [packages/core/src/decode/scval.ts:17](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/scval.ts#L17)

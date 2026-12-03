@@ -4,7 +4,7 @@ description: Interface ParsedWasm — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/wasm.ts:10
+Defined in: [packages/core/src/spec/wasm.ts:10](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/wasm.ts#L10)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/spec/wasm.ts:10
 
 > **customSections**: `string`[]
 
-Defined in: packages/core/src/spec/wasm.ts:16
+Defined in: [packages/core/src/spec/wasm.ts:16](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/wasm.ts#L16)
 
 Names of every custom section found.
 
@@ -22,7 +22,7 @@ Names of every custom section found.
 
 > **envInterfaceVersion**: \{ `preRelease`: `number`; `protocol`: `number`; \} \| `null`
 
-Defined in: packages/core/src/spec/wasm.ts:14
+Defined in: [packages/core/src/spec/wasm.ts:14](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/wasm.ts#L14)
 
 Soroban interface version from `contractenvmetav0`, when present.
 
@@ -32,7 +32,7 @@ Soroban interface version from `contractenvmetav0`, when present.
 
 > **meta**: [`ContractMeta`](/docs/reference/contractmeta)
 
-Defined in: packages/core/src/spec/wasm.ts:12
+Defined in: [packages/core/src/spec/wasm.ts:12](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/wasm.ts#L12)
 
 ***
 
@@ -40,4 +40,4 @@ Defined in: packages/core/src/spec/wasm.ts:12
 
 > **spec**: [`SpecEntry`](/docs/reference/specentry)[]
 
-Defined in: packages/core/src/spec/wasm.ts:11
+Defined in: [packages/core/src/spec/wasm.ts:11](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/wasm.ts#L11)

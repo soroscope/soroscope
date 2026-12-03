@@ -6,7 +6,7 @@ Run Soroban contracts inside your own process, the way `localhost` serves a web 
 |---|---|
 | Maturity | **preview**: the engine, the watch loop and spec-typed calls work and are tested; the `soroscope dev` prompt is new |
 | Published | **yes**, `0.1.0` (2026-11-06), with prebuilt engines `@soroscope/dev-linux-x64-gnu`, `-linux-arm64-gnu`, `-darwin-x64`, `-darwin-arm64`, `-win32-x64-msvc`. Release steps: [`RELEASING.md`](../../RELEASING.md). The engine packages and their workflow ([`engine-binaries.yml`](../../.github/workflows/engine-binaries.yml)) and build and pass every engine test on Linux (x64, arm64), macOS (x64, arm64) and Windows; see [`OUTSTANDING.md`](../../OUTSTANDING.md) |
-| Protocol | **29 and 30**: one `soroban-env-host` each, picked by the network's protocol. Testnet (30) and mainnet (29) both run; see [Protocols](#protocols) |
+| Protocol | **29 and 30**: one `soroban-env-host` each, picked by the network's protocol. Testnet and mainnet are both on 30; see [Protocols](#protocols) |
 
 ## `soroscope dev`
 
@@ -80,8 +80,8 @@ A `soroban-env-host` runs only the protocol it was released for, and meters call
 
 | Network protocol | Host | Evidence |
 |---|---|---|
-| 30 (testnet) | `soroban-env-host` 30.0.0 | costs equal a live `simulateTransaction` on 9 recorded calls (testnet, ledger 5561299) |
-| 29 (mainnet) | `soroban-env-host` 29.0.2 | costs equal a live **mainnet** `simulateTransaction` on 5 recorded calls to real contracts and state (a USDC transfer, a cross-contract Soroswap quote; see [`@soroscope/testing`](../testing)), and on 9 calls recorded from testnet while it ran 29 |
+| 30 (testnet and mainnet) | `soroban-env-host` 30.0.0 | costs equal a live `simulateTransaction` on 9 recorded testnet calls (ledger 5561299) and on 5 recorded **mainnet** calls to real contracts and state (a USDC transfer, a cross-contract Soroswap quote; see [`@soroscope/testing`](../testing)) |
+| 29 (neither network now) | `soroban-env-host` 29.0.2 | the same 5 mainnet calls, recorded while mainnet ran 29, and 9 calls recorded from testnet while it ran 29 |
 | anything else | none | refused with `UnsupportedProtocolError`, which names the protocols this build supports |
 
 Refusing is deliberate: padding or guessing would give numbers that look right and are not the network's. A configuration labelled with the wrong protocol is refused too (`cost model mismatch`). `supportedProtocols()` lists what a build embeds, and `.github/workflows/protocol-drift.yml` fails when a live network gets ahead of every embedded host. To add the next protocol, see [`OUTSTANDING.md`](../../OUTSTANDING.md) 1.1.

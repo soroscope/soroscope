@@ -6,7 +6,7 @@ generated: true
 
 > **canonicalLedgerKey**(`key`, `aliases?`): `string`
 
-Defined in: packages/core/src/decode/ledger.ts:146
+Defined in: [packages/core/src/decode/ledger.ts:151](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L151)
 
 A stable, human-readable, single-line identity for a ledger key. Two keys
 are the same entry exactly when their canonical strings are equal, so it is

@@ -4,7 +4,7 @@ description: Interface SpecEnum — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/entries.ts:63
+Defined in: [packages/core/src/spec/entries.ts:79](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L79)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/spec/entries.ts:63
 
 > **cases**: [`SpecEnumCase`](/docs/reference/specenumcase)[]
 
-Defined in: packages/core/src/spec/entries.ts:68
+Defined in: [packages/core/src/spec/entries.ts:84](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L84)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/spec/entries.ts:68
 
 > **doc**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:65
+Defined in: [packages/core/src/spec/entries.ts:81](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L81)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: packages/core/src/spec/entries.ts:65
 
 > **kind**: `"enum"`
 
-Defined in: packages/core/src/spec/entries.ts:64
+Defined in: [packages/core/src/spec/entries.ts:80](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L80)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: packages/core/src/spec/entries.ts:64
 
 > **lib**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:66
+Defined in: [packages/core/src/spec/entries.ts:82](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L82)
 
 ***
 
@@ -44,4 +44,4 @@ Defined in: packages/core/src/spec/entries.ts:66
 
 > **name**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:67
+Defined in: [packages/core/src/spec/entries.ts:83](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L83)

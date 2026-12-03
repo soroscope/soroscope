@@ -6,7 +6,7 @@ generated: true
 
 > **decodeSimulationResponse**(`raw`): [`SimulationReport`](/docs/reference/simulationreport)
 
-Defined in: packages/core/src/simulation/report.ts:22
+Defined in: [packages/core/src/simulation/report.ts:22](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/report.ts#L22)
 
 Decode a raw `simulateTransaction` response. Pure: no network access.
 

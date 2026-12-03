@@ -21,9 +21,10 @@ different protocol. Both hosts link into one `cdylib` (12 MB, 8-20 minute cold
 build); the isolation spike alone proved less than that, because LTO dropped the
 host code it did not call.
 
-The evidence is now on both live networks. Testnet (30) is covered by 9 recorded
-calls; **mainnet (29) is covered by 5 recorded calls to real contracts and real
-state**, compared with Stellar RPC's own simulation (`@soroscope/testing`, see 3.1).
+Testnet and mainnet are both on 30. Testnet is covered by 9 recorded calls;
+mainnet by **5 recorded calls to real contracts and real state**, compared with
+Stellar RPC's own simulation (`@soroscope/testing`, see 3.1), recorded once on
+protocol 29 and again on protocol 30.
 
 What is still open:
 
@@ -31,8 +32,8 @@ What is still open:
   `Cargo.toml`, one `mod vNN` in `src/lib.rs`, record a fixture from that network.
   `protocol-drift.yml` fails when a network gets ahead of every embedded host.
   Drop the oldest host once neither network runs it, or the binary and the build
-  keep growing. **Closes when:** the old host is removed after mainnet reaches 30,
-  with the protocol-29 fixtures retired alongside it.
+  keep growing. Mainnet has reached 30, so the protocol 29 host can now go.
+  **Closes when:** it is removed, with the protocol-29 fixtures retired alongside it.
 
 ### 1.2 Published: `0.1.0` of seven packages, one step left
 
