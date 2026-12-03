@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Until `1.0.0`, the public API may change between minor versions.
 
+## 0.1.1
+
+### Patch Changes
+
+- bb084fc: An `error fetching ledgers from datastore` answer is now classed as out of retention. SDF testnet gives it for old `getLedgers` requests; the probe lost its whole reach measurement to it, and the router counted it against the provider until its circuit opened.
+
 ## 0.1.0
 
 Initial release.

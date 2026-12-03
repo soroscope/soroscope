@@ -1,6 +1,6 @@
 {
   "name": "@soroscope/ci",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fee and resource regression checks for Soroban contracts: soroscope.config.json, baselines, PR comments and a GitHub Action.",
   "private": false,
   "type": "module",

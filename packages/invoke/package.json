@@ -1,6 +1,6 @@
 {
   "name": "@soroscope/invoke",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build Soroban contract invocations from a contract's own spec: named arguments, unsigned transactions, WASM upload and deploy for tests.",
   "private": false,
   "type": "module",
