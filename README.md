@@ -6,7 +6,7 @@
 
 Developer tooling for Stellar and Soroban, built on one idea: **know what each RPC provider can really do before you rely on it.**
 
-Providers differ in ways their health endpoint does not tell you. Here is a real run against Stellar mainnet:
+Providers differ in ways their health endpoint does not tell you. Here is a real run against Stellar mainnet from October 2026, while it was on protocol 29:
 
 ```
 PROVIDER                                STATUS    P50    P95     LAG  WINDOW  LEDGERS REACH  PROTO

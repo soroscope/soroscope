@@ -4,7 +4,7 @@ This document explains where to get help with Soroscope. Please use the channel 
 
 ## Questions and Discussion
 
-For general questions, design discussion, usage help, and "is this the right approach?" conversations, use [GitHub Discussions](https://github.com/soroscope/soroscope/discussions). Discussions are searchable and benefit other users with the same question.
+For general questions, design discussion, usage help, and "is this the right approach?" conversations, open a [GitHub issue](https://github.com/soroscope/soroscope/issues) using the feature request template, and say it is a question. Issues are searchable and benefit other users with the same question.
 
 ## Bug Reports
 
@@ -30,4 +30,4 @@ If you find an error in the documentation or a section that is unclear, please o
 
 ## Response Times
 
-Soroscope is currently maintained on a best-effort basis by a small team. Critical bugs and security issues are prioritised; response times for non-critical issues, feature requests, and discussion threads may vary depending on maintainer availability. Pull requests that include tests and follow the contribution guidelines in [CONTRIBUTING.md](./CONTRIBUTING.md) are the fastest route to getting a change shipped.
+Soroscope is currently maintained on a best-effort basis by one maintainer. Critical bugs and security issues are prioritised; response times for non-critical issues, feature requests, and questions may vary depending on maintainer availability. Pull requests that include tests and follow the contribution guidelines in [CONTRIBUTING.md](./CONTRIBUTING.md) are the fastest route to getting a change shipped.

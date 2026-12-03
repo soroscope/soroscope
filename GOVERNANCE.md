@@ -10,14 +10,14 @@ Soroscope is currently maintained by [@blockchain-maxis](https://github.com/bloc
 
 The maintainer makes the final call on technical direction and on individual pull requests. For day-to-day decisions — bug fixes, small features, documentation, internal refactors — the maintainer may decide unilaterally and merge.
 
-Significant changes are discussed in [GitHub Discussions](https://github.com/soroscope/soroscope/discussions) before implementation begins. "Significant" includes:
+Significant changes are discussed in a [GitHub issue](https://github.com/soroscope/soroscope/issues) before implementation begins. "Significant" includes:
 
 - Major version bumps
 - Breaking changes to the public API of `@soroscope/core`
 - Adding a new package to the workspace
 - Substantial changes to project tooling, build, or release process
 
-Discussions are open to all contributors. The maintainer will summarise the outcome and document the decision in the relevant pull request or issue.
+These issues are open to all contributors. The maintainer will summarise the outcome and document the decision in the relevant pull request or issue.
 
 ## Merge Rights
 
@@ -29,11 +29,11 @@ The project is open to growing the maintainer team. Contributors who demonstrate
 
 - At least five merged pull requests of substantive work (not trivial fixes)
 - Demonstrated understanding of the codebase and its design constraints
-- Alignment with the project direction as set out in discussions and the roadmap
+- Alignment with the project direction as set out in issues and the roadmap
 - Active participation in code review of other contributors' pull requests
 
 Invitations are extended by the existing maintainer team. There is no formal application process; sustained involvement is the path.
 
 ## Changes to Governance
 
-This document may be updated by the current maintainer. Significant changes — for example, moving to a multi-maintainer model, adopting a steering committee, or changing the decision-making process — will be announced in [GitHub Discussions](https://github.com/soroscope/soroscope/discussions) and a pull request will be opened so that the change is visible and can be reviewed.
+This document may be updated by the current maintainer. Significant changes — for example, moving to a multi-maintainer model, adopting a steering committee, or changing the decision-making process — will be announced in a [GitHub issue](https://github.com/soroscope/soroscope/issues) and a pull request will be opened so that the change is visible and can be reviewed.
