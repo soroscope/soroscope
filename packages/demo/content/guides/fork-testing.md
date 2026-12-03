@@ -36,7 +36,7 @@ Each call runs on a fresh ledger holding only what it touched, as the account it
 
 ## What it has been checked against
 
-The engine reproduces live **mainnet** (protocol 29) exactly on five recorded calls:
+The engine reproduces live **mainnet** exactly on five recorded calls, recorded once on protocol 29 and again on protocol 30:
 
 | Call | What it exercises |
 |---|---|

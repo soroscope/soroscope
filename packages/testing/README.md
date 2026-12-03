@@ -28,7 +28,7 @@ for (const r of replayFork(recording)) {
 
 ## What it has been checked against
 
-[`tests/fixtures/fork-mainnet.json`](./tests/fixtures/fork-mainnet.json) was recorded from **live mainnet** (protocol 29) by [`record-fork-parity.mjs`](../test-utils/scripts/record-fork-parity.mjs). The engine reproduces the network's own answer on all five calls: outcome, return value, instructions, bytes read and written, footprint and resource fee.
+[`record-fork-parity.mjs`](../test-utils/scripts/record-fork-parity.mjs) records from **live mainnet**, once per protocol: [protocol 29](./tests/fixtures/fork-mainnet-protocol-29.json) and [protocol 30](./tests/fixtures/fork-mainnet-protocol-30.json). On both, the engine reproduces the network's own answer on all five calls: outcome, return value, instructions, bytes read and written, footprint and resource fee.
 
 | Call | What it exercises |
 |---|---|
