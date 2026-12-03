@@ -255,6 +255,10 @@ export const referenceItems: DocItem[] = [
     "href": "/docs/reference/simulatetransactionparams"
   },
   {
+    "title": "SimulationDifference",
+    "href": "/docs/reference/simulationdifference"
+  },
+  {
     "title": "SimulationReport",
     "href": "/docs/reference/simulationreport"
   },
@@ -337,6 +341,10 @@ export const referenceItems: DocItem[] = [
   {
     "title": "classifyFailure",
     "href": "/docs/reference/classifyfailure"
+  },
+  {
+    "title": "compareSimulations",
+    "href": "/docs/reference/comparesimulations"
   },
   {
     "title": "contractCodeKey",
@@ -521,6 +529,10 @@ export const referenceItems: DocItem[] = [
   {
     "title": "scValToJs",
     "href": "/docs/reference/scvaltojs"
+  },
+  {
+    "title": "simulationFields",
+    "href": "/docs/reference/simulationfields"
   },
   {
     "title": "startLedgerOf",
