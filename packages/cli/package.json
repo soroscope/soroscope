@@ -1,6 +1,6 @@
 {
   "name": "@soroscope/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Soroscope command line: probe Stellar RPC providers, decode XDR, simulate Soroban calls and check resource budgets.",
   "type": "module",
   "bin": {

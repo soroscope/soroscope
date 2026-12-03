@@ -31,7 +31,7 @@ import type { InvocationArgs } from '@soroscope/invoke';
 import { assertPublicHttpsUrl, rejectSecrets } from './guards';
 
 const NAME = 'soroscope';
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 /** Largest tool result, in characters of JSON, before it is cut and flagged `truncated`. */
 const MAX_OUTPUT_CHARS = 60_000;
