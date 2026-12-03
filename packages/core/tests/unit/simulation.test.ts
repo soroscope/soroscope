@@ -213,7 +213,11 @@ describe('JSON output of a decoded report (soroscope simulate --format json)', (
     const out = JSON.parse(JSON.stringify(toJsonSafe(report))) as Record<string, unknown>;
     expect(out['minResourceFee']).toBe(report.minResourceFee!.toString());
     expect(out['latestLedger']).toBe(report.latestLedger);
-    expect(out['returnValue']).toEqual({ type: 'string', value: 'native', bytes: expect.anything() });
+    expect(out['returnValue']).toEqual({
+      type: 'string',
+      value: 'native',
+      bytes: expect.anything(),
+    });
   });
 
   it('writes bytes as hex, not as an object of numbered keys', () => {
