@@ -4,7 +4,7 @@ description: Interface CatalogEntry — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/catalog.ts:8
+Defined in: [packages/core/src/routing/catalog.ts:8](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/catalog.ts#L8)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/routing/catalog.ts:8
 
 > **note**: `string`
 
-Defined in: packages/core/src/routing/catalog.ts:10
+Defined in: [packages/core/src/routing/catalog.ts:10](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/catalog.ts#L10)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/routing/catalog.ts:10
 
 > **url**: `string`
 
-Defined in: packages/core/src/routing/catalog.ts:9
+Defined in: [packages/core/src/routing/catalog.ts:9](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/catalog.ts#L9)
 
 ***
 
@@ -28,6 +28,6 @@ Defined in: packages/core/src/routing/catalog.ts:9
 
 > **verifiedAt**: `string`
 
-Defined in: packages/core/src/routing/catalog.ts:12
+Defined in: [packages/core/src/routing/catalog.ts:12](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/catalog.ts#L12)
 
 Date this entry was last confirmed to answer `getHealth` on the network.

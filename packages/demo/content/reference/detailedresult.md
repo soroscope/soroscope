@@ -4,7 +4,7 @@ description: Interface DetailedResult — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:41
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:37](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L37)
 
 ## Type Parameters
 
@@ -18,7 +18,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:41
 
 > **attempts**: [`Attempt`](/docs/reference/attempt)[]
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:44
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:40](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L40)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:44
 
 > **provider**: `string`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:43
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:39](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L39)
 
 ***
 
@@ -34,4 +34,4 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:43
 
 > **result**: `T`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:42
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:38](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L38)

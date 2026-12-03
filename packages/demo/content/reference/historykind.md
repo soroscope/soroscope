@@ -6,7 +6,7 @@ generated: true
 
 > **HistoryKind** = `"none"` \| `"window"` \| `"deep"`
 
-Defined in: packages/core/src/rpc/methods.ts:23
+Defined in: [packages/core/src/rpc/methods.ts:23](https://github.com/soroscope/soroscope/blob/main/packages/core/src/rpc/methods.ts#L23)
 
 How far back a method can reach.
 - `none`: no historical requirement.

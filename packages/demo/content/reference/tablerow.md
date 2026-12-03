@@ -4,7 +4,7 @@ description: Interface TableRow — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/probe/format.ts:93
+Defined in: [packages/core/src/probe/format.ts:93](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/format.ts#L93)
 
 One row of the human-readable table.
 
@@ -14,7 +14,7 @@ One row of the human-readable table.
 
 > **lag**: `string`
 
-Defined in: packages/core/src/probe/format.ts:98
+Defined in: [packages/core/src/probe/format.ts:98](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/format.ts#L98)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: packages/core/src/probe/format.ts:98
 
 > **p50**: `string`
 
-Defined in: packages/core/src/probe/format.ts:96
+Defined in: [packages/core/src/probe/format.ts:96](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/format.ts#L96)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: packages/core/src/probe/format.ts:96
 
 > **p95**: `string`
 
-Defined in: packages/core/src/probe/format.ts:97
+Defined in: [packages/core/src/probe/format.ts:97](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/format.ts#L97)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: packages/core/src/probe/format.ts:97
 
 > **protocol**: `string`
 
-Defined in: packages/core/src/probe/format.ts:101
+Defined in: [packages/core/src/probe/format.ts:101](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/format.ts#L101)
 
 ***
 
@@ -46,7 +46,7 @@ Defined in: packages/core/src/probe/format.ts:101
 
 > **provider**: `string`
 
-Defined in: packages/core/src/probe/format.ts:94
+Defined in: [packages/core/src/probe/format.ts:94](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/format.ts#L94)
 
 ***
 
@@ -54,7 +54,7 @@ Defined in: packages/core/src/probe/format.ts:94
 
 > **reach**: `string`
 
-Defined in: packages/core/src/probe/format.ts:100
+Defined in: [packages/core/src/probe/format.ts:100](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/format.ts#L100)
 
 ***
 
@@ -62,7 +62,7 @@ Defined in: packages/core/src/probe/format.ts:100
 
 > **status**: `string`
 
-Defined in: packages/core/src/probe/format.ts:95
+Defined in: [packages/core/src/probe/format.ts:95](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/format.ts#L95)
 
 ***
 
@@ -70,4 +70,4 @@ Defined in: packages/core/src/probe/format.ts:95
 
 > **window**: `string`
 
-Defined in: packages/core/src/probe/format.ts:99
+Defined in: [packages/core/src/probe/format.ts:99](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/format.ts#L99)

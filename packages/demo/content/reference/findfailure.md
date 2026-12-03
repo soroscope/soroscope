@@ -6,7 +6,7 @@ generated: true
 
 > **findFailure**(`events`): [`ContractFailure`](/docs/reference/contractfailure) \| `null`
 
-Defined in: packages/core/src/spec/contractError.ts:30
+Defined in: [packages/core/src/spec/contractError.ts:30](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/contractError.ts#L30)
 
 Find the error in a list of diagnostic events. By convention a failing call
 emits an event `[error, <Error value>]` from the contract that raised it,

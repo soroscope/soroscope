@@ -4,7 +4,7 @@ description: Interface Exclusion — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:107
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:107](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L107)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:107
 
 > **provider**: `string`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:108
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:108](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L108)
 
 ***
 
@@ -20,4 +20,4 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:108
 
 > **reason**: `string`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:109
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:109](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L109)

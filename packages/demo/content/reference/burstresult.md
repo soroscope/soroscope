@@ -4,7 +4,7 @@ description: Interface BurstResult — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/probe/probe.ts:33
+Defined in: [packages/core/src/probe/probe.ts:33](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L33)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/probe/probe.ts:33
 
 > **firstRateLimitAt**: `number` \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:37
+Defined in: [packages/core/src/probe/probe.ts:37](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L37)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/probe/probe.ts:37
 
 > **headers**: `Record`\<`string`, `string`\>
 
-Defined in: packages/core/src/probe/probe.ts:40
+Defined in: [packages/core/src/probe/probe.ts:40](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L40)
 
 `x-ratelimit-*` / `ratelimit-*` response headers, when present.
 
@@ -30,7 +30,7 @@ Defined in: packages/core/src/probe/probe.ts:40
 
 > **ok**: `number`
 
-Defined in: packages/core/src/probe/probe.ts:35
+Defined in: [packages/core/src/probe/probe.ts:35](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L35)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: packages/core/src/probe/probe.ts:35
 
 > **rateLimited**: `number`
 
-Defined in: packages/core/src/probe/probe.ts:36
+Defined in: [packages/core/src/probe/probe.ts:36](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L36)
 
 ***
 
@@ -46,7 +46,7 @@ Defined in: packages/core/src/probe/probe.ts:36
 
 > **requests**: `number`
 
-Defined in: packages/core/src/probe/probe.ts:34
+Defined in: [packages/core/src/probe/probe.ts:34](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L34)
 
 ***
 
@@ -54,4 +54,4 @@ Defined in: packages/core/src/probe/probe.ts:34
 
 > **retryAfterMs**: `number` \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:38
+Defined in: [packages/core/src/probe/probe.ts:38](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L38)

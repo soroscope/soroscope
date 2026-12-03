@@ -6,7 +6,7 @@ generated: true
 
 > **AuthCredentials** = \{ `type`: `"sourceAccount"`; \} \| \{ `address`: [`ScAddress`](/docs/reference/scaddress); `nonce`: `bigint`; `signature`: [`ScVal`](/docs/reference/scval); `signatureExpirationLedger`: `number`; `type`: `"address"`; \}
 
-Defined in: packages/core/src/decode/auth.ts:30
+Defined in: [packages/core/src/decode/auth.ts:30](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/auth.ts#L30)
 
 ## Union Members
 

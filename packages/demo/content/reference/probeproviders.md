@@ -6,7 +6,7 @@ generated: true
 
 > **probeProviders**(`providers`, `options?`): `Promise`\<[`ProbeReport`](/docs/reference/probereport)\>
 
-Defined in: packages/core/src/probe/probe.ts:339
+Defined in: [packages/core/src/probe/probe.ts:347](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L347)
 
 Probe providers in parallel and report, per provider: latency distribution,
 ledger lag against the best provider, advertised retention, how far back

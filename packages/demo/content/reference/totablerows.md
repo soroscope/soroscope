@@ -6,7 +6,7 @@ generated: true
 
 > **toTableRows**(`report`): [`TableRow`](/docs/reference/tablerow)[]
 
-Defined in: packages/core/src/probe/format.ts:108
+Defined in: [packages/core/src/probe/format.ts:108](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/format.ts#L108)
 
 ## Parameters
 

@@ -4,7 +4,7 @@ description: Interface ProbeReport — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/probe/probe.ts:81
+Defined in: [packages/core/src/probe/probe.ts:81](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L81)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/probe/probe.ts:81
 
 > **generatedAt**: `string`
 
-Defined in: packages/core/src/probe/probe.ts:82
+Defined in: [packages/core/src/probe/probe.ts:82](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L82)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/probe/probe.ts:82
 
 > **providers**: [`ProviderProbe`](/docs/reference/providerprobe)[]
 
-Defined in: packages/core/src/probe/probe.ts:83
+Defined in: [packages/core/src/probe/probe.ts:83](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L83)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: packages/core/src/probe/probe.ts:83
 
 > **summary**: `object`
 
-Defined in: packages/core/src/probe/probe.ts:84
+Defined in: [packages/core/src/probe/probe.ts:84](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L84)
 
 #### degraded
 

@@ -4,7 +4,7 @@ description: Interface RoutingRequirements — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:98
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:98](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L98)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:98
 
 > `optional` **maxLagLedgers?**: `number`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:102
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:102](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L102)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:102
 
 > **method**: `string`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:99
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:99](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L99)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: packages/core/src/routing/ProviderRegistry.ts:99
 
 > `optional` **pin?**: `string`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:104
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:104](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L104)
 
 Pin the request to one provider id.
 
@@ -38,6 +38,6 @@ Pin the request to one provider id.
 
 > `optional` **startLedger?**: `number`
 
-Defined in: packages/core/src/routing/ProviderRegistry.ts:101
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:101](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L101)
 
 Oldest ledger the request needs.

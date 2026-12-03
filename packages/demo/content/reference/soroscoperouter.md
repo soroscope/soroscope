@@ -4,7 +4,7 @@ description: Class SoroscopeRouter — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:100
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:96](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L96)
 
 Routes Stellar RPC calls across several providers. Unlike a latency-only
 round robin it knows each provider's ledger lag, advertised retention window,
@@ -21,7 +21,7 @@ provider that can actually serve it.
 
 > **new SoroscopeRouter**(`config`): `SoroscopeRouter`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:110
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:106](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L106)
 
 #### Parameters
 
@@ -39,7 +39,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:110
 
 > `readonly` **registry**: [`ProviderRegistry`](/docs/reference/providerregistry)
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:101
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:97](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L97)
 
 ## Methods
 
@@ -47,7 +47,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:101
 
 > **\[dispose\]**(): `void`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:170
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:166](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L166)
 
 #### Returns
 
@@ -59,7 +59,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:170
 
 > **call**\<`T`\>(`method`, `params?`, `options?`): `Promise`\<`T`\>
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:203
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:199](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L199)
 
 Send a call to the best provider that can serve it, failing over on error.
 
@@ -97,7 +97,7 @@ Send a call to the best provider that can serve it, failing over on error.
 
 > **callDetailed**\<`T`\>(`method`, `params?`, `options?`): `Promise`\<[`DetailedResult`](/docs/reference/detailedresult)\<`T`\>\>
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:207
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:203](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L203)
 
 #### Type Parameters
 
@@ -129,7 +129,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:207
 
 > **clientOf**(`id`): [`RpcClient`](/docs/reference/rpcclient)
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:332
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:329](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L329)
 
 Direct access to one provider's client (probing, diagnostics).
 
@@ -149,7 +149,7 @@ Direct access to one provider's client (probing, diagnostics).
 
 > **explain**(`method`, `params?`, `options?`): [`RouteExplanation`](/docs/reference/routeexplanation)
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:314
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:311](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L311)
 
 Say which provider would be chosen for a call, and why the others would not, without calling anything.
 
@@ -177,7 +177,7 @@ Say which provider would be chosen for a call, and why the others would not, wit
 
 > **fanOut**\<`T`\>(`method`, `params?`, `options?`): `Promise`\<[`PerProviderResult`](/docs/reference/perproviderresult)\<`T`\>[]\>
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:280
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:277](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L277)
 
 Issue the same call to every provider in parallel, reporting each outcome.
 
@@ -211,7 +211,7 @@ Issue the same call to every provider in parallel, reporting each outcome.
 
 > **refresh**(): `Promise`\<`void`\>
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:179
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:175](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L175)
 
 Read `getHealth` from every provider (and the network passphrase and
 version once), updating latency, ledger bounds and status. Never throws:
@@ -227,7 +227,7 @@ a failing provider is recorded as failing.
 
 > **start**(): `void`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:147
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:143](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L143)
 
 Begin background health refreshes. The timer never keeps the process alive.
 
@@ -241,7 +241,7 @@ Begin background health refreshes. The timer never keeps the process alive.
 
 > **stop**(): `void`
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:164
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:160](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L160)
 
 #### Returns
 
@@ -253,7 +253,7 @@ Defined in: packages/core/src/routing/SoroscopeRouter.ts:164
 
 > `static` **create**(`config`): `Promise`\<`SoroscopeRouter`\>
 
-Defined in: packages/core/src/routing/SoroscopeRouter.ts:140
+Defined in: [packages/core/src/routing/SoroscopeRouter.ts:136](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/SoroscopeRouter.ts#L136)
 
 Build a router and wait for the first health reading so routing is informed from call one.
 

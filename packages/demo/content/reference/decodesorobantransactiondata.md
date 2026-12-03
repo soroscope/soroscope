@@ -6,7 +6,7 @@ generated: true
 
 > **decodeSorobanTransactionData**(`input`): [`SorobanTransactionData`](/docs/reference/sorobantransactiondata)
 
-Defined in: packages/core/src/decode/sorobanData.ts:50
+Defined in: [packages/core/src/decode/sorobanData.ts:50](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/sorobanData.ts#L50)
 
 ## Parameters
 

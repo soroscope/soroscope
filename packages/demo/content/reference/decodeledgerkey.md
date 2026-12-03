@@ -6,7 +6,7 @@ generated: true
 
 > **decodeLedgerKey**(`input`): [`LedgerKey`](/docs/reference/ledgerkey)
 
-Defined in: packages/core/src/decode/ledger.ts:125
+Defined in: [packages/core/src/decode/ledger.ts:130](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/ledger.ts#L130)
 
 ## Parameters
 

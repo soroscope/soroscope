@@ -4,7 +4,7 @@ description: Interface SpecEnumCase — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/entries.ts:57
+Defined in: [packages/core/src/spec/entries.ts:73](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L73)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/spec/entries.ts:57
 
 > **doc**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:58
+Defined in: [packages/core/src/spec/entries.ts:74](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L74)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/spec/entries.ts:58
 
 > **name**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:59
+Defined in: [packages/core/src/spec/entries.ts:75](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L75)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: packages/core/src/spec/entries.ts:59
 
 > **value**: `number`
 
-Defined in: packages/core/src/spec/entries.ts:60
+Defined in: [packages/core/src/spec/entries.ts:76](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L76)

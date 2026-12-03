@@ -6,4 +6,4 @@ generated: true
 
 > **NetworkId** = `"testnet"` \| `"mainnet"`
 
-Defined in: packages/core/src/routing/catalog.ts:1
+Defined in: [packages/core/src/routing/catalog.ts:1](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/catalog.ts#L1)

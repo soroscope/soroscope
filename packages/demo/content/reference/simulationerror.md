@@ -4,7 +4,7 @@ description: Class SimulationError — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/simulation/types.ts:86
+Defined in: [packages/core/src/simulation/types.ts:86](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L86)
 
 Thrown by `estimateFee` when the simulation fails. Carries the full report.
 
@@ -18,7 +18,7 @@ Thrown by `estimateFee` when the simulation fails. Carries the full report.
 
 > **new SimulationError**(`message`, `report`): `SimulationError`
 
-Defined in: packages/core/src/simulation/types.ts:89
+Defined in: [packages/core/src/simulation/types.ts:89](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L89)
 
 #### Parameters
 
@@ -80,7 +80,7 @@ Defined in: node\_modules/.pnpm/typescript@6.0.2/node\_modules/typescript/lib/li
 
 > `readonly` **report**: [`SimulationReport`](/docs/reference/simulationreport)
 
-Defined in: packages/core/src/simulation/types.ts:87
+Defined in: [packages/core/src/simulation/types.ts:87](https://github.com/soroscope/soroscope/blob/main/packages/core/src/simulation/types.ts#L87)
 
 ***
 

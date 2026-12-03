@@ -6,7 +6,7 @@ generated: true
 
 > **resolveContractError**(`failure`, `spec`): [`ContractFailure`](/docs/reference/contractfailure)
 
-Defined in: packages/core/src/spec/contractError.ts:52
+Defined in: [packages/core/src/spec/contractError.ts:53](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/contractError.ts#L53)
 
 Fill a failure's error name from the contract's spec, when it declares that code.
 

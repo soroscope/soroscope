@@ -4,7 +4,7 @@ description: Interface AuthEntry — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/decode/auth.ts:42
+Defined in: [packages/core/src/decode/auth.ts:42](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/auth.ts#L42)
 
 A decoded `SorobanAuthorizationEntry`.
 
@@ -14,7 +14,7 @@ A decoded `SorobanAuthorizationEntry`.
 
 > **credentials**: [`AuthCredentials`](/docs/reference/authcredentials)
 
-Defined in: packages/core/src/decode/auth.ts:43
+Defined in: [packages/core/src/decode/auth.ts:43](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/auth.ts#L43)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: packages/core/src/decode/auth.ts:43
 
 > **rootInvocation**: [`AuthorizedInvocation`](/docs/reference/authorizedinvocation)
 
-Defined in: packages/core/src/decode/auth.ts:44
+Defined in: [packages/core/src/decode/auth.ts:44](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/auth.ts#L44)

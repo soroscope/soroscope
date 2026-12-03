@@ -4,7 +4,7 @@ description: Interface SorobanResources — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/decode/sorobanData.ts:11
+Defined in: [packages/core/src/decode/sorobanData.ts:11](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/sorobanData.ts#L11)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/decode/sorobanData.ts:11
 
 > **diskReadBytes**: `number`
 
-Defined in: packages/core/src/decode/sorobanData.ts:16
+Defined in: [packages/core/src/decode/sorobanData.ts:16](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/sorobanData.ts#L16)
 
 Bytes read from disk (ledger entries not in memory).
 
@@ -22,7 +22,7 @@ Bytes read from disk (ledger entries not in memory).
 
 > **footprint**: [`LedgerFootprint`](/docs/reference/ledgerfootprint)
 
-Defined in: packages/core/src/decode/sorobanData.ts:12
+Defined in: [packages/core/src/decode/sorobanData.ts:12](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/sorobanData.ts#L12)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: packages/core/src/decode/sorobanData.ts:12
 
 > **instructions**: `number`
 
-Defined in: packages/core/src/decode/sorobanData.ts:14
+Defined in: [packages/core/src/decode/sorobanData.ts:14](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/sorobanData.ts#L14)
 
 CPU instruction budget.
 
@@ -40,4 +40,4 @@ CPU instruction budget.
 
 > **writeBytes**: `number`
 
-Defined in: packages/core/src/decode/sorobanData.ts:17
+Defined in: [packages/core/src/decode/sorobanData.ts:17](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/sorobanData.ts#L17)

@@ -4,7 +4,7 @@ description: Interface SpecField — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/entries.ts:20
+Defined in: [packages/core/src/spec/entries.ts:36](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L36)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/spec/entries.ts:20
 
 > **doc**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:21
+Defined in: [packages/core/src/spec/entries.ts:37](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L37)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/spec/entries.ts:21
 
 > **name**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:22
+Defined in: [packages/core/src/spec/entries.ts:38](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L38)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: packages/core/src/spec/entries.ts:22
 
 > **type**: [`SpecType`](/docs/reference/spectype)
 
-Defined in: packages/core/src/spec/entries.ts:23
+Defined in: [packages/core/src/spec/entries.ts:39](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L39)

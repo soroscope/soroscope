@@ -4,7 +4,7 @@ description: Interface SpecStruct — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/entries.ts:34
+Defined in: [packages/core/src/spec/entries.ts:50](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L50)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/spec/entries.ts:34
 
 > **doc**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:36
+Defined in: [packages/core/src/spec/entries.ts:52](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L52)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/spec/entries.ts:36
 
 > **fields**: [`SpecField`](/docs/reference/specfield)[]
 
-Defined in: packages/core/src/spec/entries.ts:39
+Defined in: [packages/core/src/spec/entries.ts:55](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L55)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: packages/core/src/spec/entries.ts:39
 
 > **kind**: `"struct"`
 
-Defined in: packages/core/src/spec/entries.ts:35
+Defined in: [packages/core/src/spec/entries.ts:51](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L51)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: packages/core/src/spec/entries.ts:35
 
 > **lib**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:37
+Defined in: [packages/core/src/spec/entries.ts:53](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L53)
 
 ***
 
@@ -44,4 +44,4 @@ Defined in: packages/core/src/spec/entries.ts:37
 
 > **name**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:38
+Defined in: [packages/core/src/spec/entries.ts:54](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L54)

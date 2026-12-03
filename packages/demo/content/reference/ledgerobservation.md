@@ -4,7 +4,7 @@ description: Interface LedgerObservation — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/rpc/methods.ts:87
+Defined in: [packages/core/src/rpc/methods.ts:87](https://github.com/soroscope/soroscope/blob/main/packages/core/src/rpc/methods.ts#L87)
 
 Ledger bounds a response reports about the serving node.
 
@@ -14,7 +14,7 @@ Ledger bounds a response reports about the serving node.
 
 > `optional` **latest?**: `number`
 
-Defined in: packages/core/src/rpc/methods.ts:88
+Defined in: [packages/core/src/rpc/methods.ts:88](https://github.com/soroscope/soroscope/blob/main/packages/core/src/rpc/methods.ts#L88)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: packages/core/src/rpc/methods.ts:88
 
 > `optional` **oldest?**: `number`
 
-Defined in: packages/core/src/rpc/methods.ts:89
+Defined in: [packages/core/src/rpc/methods.ts:89](https://github.com/soroscope/soroscope/blob/main/packages/core/src/rpc/methods.ts#L89)

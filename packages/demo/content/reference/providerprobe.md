@@ -4,7 +4,7 @@ description: Interface ProviderProbe — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/probe/probe.ts:43
+Defined in: [packages/core/src/probe/probe.ts:43](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L43)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/probe/probe.ts:43
 
 > **burst**: [`BurstResult`](/docs/reference/burstresult) \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:78
+Defined in: [packages/core/src/probe/probe.ts:78](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L78)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/probe/probe.ts:78
 
 > **failure**: \{ `class`: [`FailureClass`](/docs/reference/failureclass); `message`: `string`; \} \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:48
+Defined in: [packages/core/src/probe/probe.ts:48](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L48)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: packages/core/src/probe/probe.ts:48
 
 > **latency**: [`LatencySummary`](/docs/reference/latencysummary)
 
-Defined in: packages/core/src/probe/probe.ts:49
+Defined in: [packages/core/src/probe/probe.ts:49](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L49)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: packages/core/src/probe/probe.ts:49
 
 > **ledger**: `object`
 
-Defined in: packages/core/src/probe/probe.ts:53
+Defined in: [packages/core/src/probe/probe.ts:53](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L53)
 
 #### advertisedDays
 
@@ -68,7 +68,7 @@ Ledgers behind the best provider in this probe run.
 
 > **passphrase**: `string` \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:50
+Defined in: [packages/core/src/probe/probe.ts:50](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L50)
 
 ***
 
@@ -76,7 +76,7 @@ Defined in: packages/core/src/probe/probe.ts:50
 
 > **protocolVersion**: `number` \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:51
+Defined in: [packages/core/src/probe/probe.ts:51](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L51)
 
 ***
 
@@ -84,7 +84,7 @@ Defined in: packages/core/src/probe/probe.ts:51
 
 > **provider**: `string`
 
-Defined in: packages/core/src/probe/probe.ts:44
+Defined in: [packages/core/src/probe/probe.ts:44](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L44)
 
 ***
 
@@ -92,7 +92,7 @@ Defined in: packages/core/src/probe/probe.ts:44
 
 > **reach**: `object`
 
-Defined in: packages/core/src/probe/probe.ts:62
+Defined in: [packages/core/src/probe/probe.ts:62](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L62)
 
 #### beyondWindow
 
@@ -131,7 +131,7 @@ Ledger lookups the probe spent measuring this.
 
 > **reachable**: `boolean`
 
-Defined in: packages/core/src/probe/probe.ts:46
+Defined in: [packages/core/src/probe/probe.ts:46](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L46)
 
 ***
 
@@ -139,7 +139,7 @@ Defined in: packages/core/src/probe/probe.ts:46
 
 > **status**: `"misconfigured"` \| `"healthy"` \| `"degraded"` \| `"unreachable"`
 
-Defined in: packages/core/src/probe/probe.ts:47
+Defined in: [packages/core/src/probe/probe.ts:47](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L47)
 
 ***
 
@@ -147,7 +147,7 @@ Defined in: packages/core/src/probe/probe.ts:47
 
 > **unsupported**: `string`[]
 
-Defined in: packages/core/src/probe/probe.ts:77
+Defined in: [packages/core/src/probe/probe.ts:77](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L77)
 
 ***
 
@@ -155,7 +155,7 @@ Defined in: packages/core/src/probe/probe.ts:77
 
 > **url**: `string`
 
-Defined in: packages/core/src/probe/probe.ts:45
+Defined in: [packages/core/src/probe/probe.ts:45](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L45)
 
 ***
 
@@ -163,4 +163,4 @@ Defined in: packages/core/src/probe/probe.ts:45
 
 > **version**: `string` \| `null`
 
-Defined in: packages/core/src/probe/probe.ts:52
+Defined in: [packages/core/src/probe/probe.ts:52](https://github.com/soroscope/soroscope/blob/main/packages/core/src/probe/probe.ts#L52)

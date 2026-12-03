@@ -6,7 +6,7 @@ generated: true
 
 > **describeInvocationTree**(`root`, `indent?`): `string`[]
 
-Defined in: packages/core/src/decode/auth.ts:124
+Defined in: [packages/core/src/decode/auth.ts:128](https://github.com/soroscope/soroscope/blob/main/packages/core/src/decode/auth.ts#L128)
 
 Render an invocation tree as indented lines, one call per line.
 

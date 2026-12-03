@@ -4,7 +4,7 @@ description: Interface SpecUnionCase — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/entries.ts:42
+Defined in: [packages/core/src/spec/entries.ts:58](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L58)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/spec/entries.ts:42
 
 > **doc**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:43
+Defined in: [packages/core/src/spec/entries.ts:59](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L59)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/spec/entries.ts:43
 
 > **name**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:44
+Defined in: [packages/core/src/spec/entries.ts:60](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L60)
 
 ***
 
@@ -28,6 +28,6 @@ Defined in: packages/core/src/spec/entries.ts:44
 
 > **types**: [`SpecType`](/docs/reference/spectype)[]
 
-Defined in: packages/core/src/spec/entries.ts:46
+Defined in: [packages/core/src/spec/entries.ts:62](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L62)
 
 Types carried by the case; empty for a unit case.

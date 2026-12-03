@@ -4,7 +4,7 @@ description: Interface SpecEvent — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: packages/core/src/spec/entries.ts:87
+Defined in: [packages/core/src/spec/entries.ts:103](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L103)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/core/src/spec/entries.ts:87
 
 > **dataFormat**: `"map"` \| `"vec"` \| `"singleValue"`
 
-Defined in: packages/core/src/spec/entries.ts:94
+Defined in: [packages/core/src/spec/entries.ts:110](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L110)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: packages/core/src/spec/entries.ts:94
 
 > **doc**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:89
+Defined in: [packages/core/src/spec/entries.ts:105](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L105)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: packages/core/src/spec/entries.ts:89
 
 > **kind**: `"event"`
 
-Defined in: packages/core/src/spec/entries.ts:88
+Defined in: [packages/core/src/spec/entries.ts:104](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L104)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: packages/core/src/spec/entries.ts:88
 
 > **lib**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:90
+Defined in: [packages/core/src/spec/entries.ts:106](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L106)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: packages/core/src/spec/entries.ts:90
 
 > **name**: `string`
 
-Defined in: packages/core/src/spec/entries.ts:91
+Defined in: [packages/core/src/spec/entries.ts:107](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L107)
 
 ***
 
@@ -52,7 +52,7 @@ Defined in: packages/core/src/spec/entries.ts:91
 
 > **params**: [`SpecEventParam`](/docs/reference/speceventparam)[]
 
-Defined in: packages/core/src/spec/entries.ts:93
+Defined in: [packages/core/src/spec/entries.ts:109](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L109)
 
 ***
 
@@ -60,4 +60,4 @@ Defined in: packages/core/src/spec/entries.ts:93
 
 > **prefixTopics**: `string`[]
 
-Defined in: packages/core/src/spec/entries.ts:92
+Defined in: [packages/core/src/spec/entries.ts:108](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/entries.ts#L108)
