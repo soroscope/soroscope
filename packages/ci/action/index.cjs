@@ -73428,6 +73428,7 @@ var RANGE_PATTERNS = [
   /oldest ledger:\s*(\d+)\s+and the latest ledger:\s*(\d+)/i,
   /ledger range:\s*(\d+)\s*-\s*(\d+)/i
 ];
+var DATASTORE_FAILURE = /error fetching ledgers from datastore/i;
 function parseRetentionRange(message) {
   for (const pattern of RANGE_PATTERNS) {
     const match = pattern.exec(message);
@@ -73452,7 +73453,9 @@ function classifyFailure(err) {
   }
   if (err instanceof RpcResponseError) {
     if (err.code === -32601) return "unsupported_method";
-    if (parseRetentionRange(err.message) !== null) return "out_of_retention";
+    if (parseRetentionRange(err.message) !== null || DATASTORE_FAILURE.test(err.message)) {
+      return "out_of_retention";
+    }
     if (err.code === -32603) return "server";
     return "invalid_request";
   }

@@ -1,0 +1,30 @@
+{
+  "provenance": {
+    "tool": "packages/test-utils/scripts/record-datastore-error.mjs",
+    "node": "v24.18.0",
+    "recordedAt": "2026-12-03T09:13:59.622Z"
+  },
+  "samples": [
+    {
+      "label": "getLedgers below the window, datastore backend fails",
+      "url": "https://soroban-testnet.stellar.org",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "getLedgers",
+        "params": {
+          "startLedger": 5832159,
+          "pagination": {
+            "limit": 1
+          }
+        }
+      },
+      "httpStatus": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyText": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32603,\"message\":\"error fetching ledgers from datastore: failed to create buffered storage backend: buffer size must be \\u003e 0\"}}",
+      "capturedAtMs": 1796289239256
+    }
+  ]
+}

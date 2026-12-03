@@ -45,6 +45,11 @@ const RANGE_PATTERNS: readonly RegExp[] = [
   /ledger range:\s*(\d+)\s*-\s*(\d+)/i,
 ];
 
+// SDF testnet answers a getLedgers older than its window this way when its
+// datastore backend fails to start (tests/fixtures/rpc-datastore-error.json).
+// The code is -32603, but only old ledgers are affected: the provider is fine.
+const DATASTORE_FAILURE = /error fetching ledgers from datastore/i;
+
 /**
  * Extract the valid ledger range from an out-of-range error message.
  * Returns null when the message is not an out-of-range rejection.
@@ -75,7 +80,9 @@ export function classifyFailure(err: unknown): FailureClass {
   }
   if (err instanceof RpcResponseError) {
     if (err.code === -32601) return 'unsupported_method';
-    if (parseRetentionRange(err.message) !== null) return 'out_of_retention';
+    if (parseRetentionRange(err.message) !== null || DATASTORE_FAILURE.test(err.message)) {
+      return 'out_of_retention';
+    }
     if (err.code === -32603) return 'server';
     return 'invalid_request';
   }
