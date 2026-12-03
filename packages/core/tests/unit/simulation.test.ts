@@ -9,6 +9,7 @@ import {
   parseWasm,
   resolveContractError,
   scValToJs,
+  toJsonSafe,
 } from '../../src';
 import type { RawSimulateResponse } from '../../src';
 import { soroban } from '../helpers/soroban';
@@ -201,5 +202,23 @@ describe('compareSimulations', () => {
     expect(diffs.map((d) => d.field)).toEqual(
       expect.arrayContaining(['returnValue', 'footprint.readOnly']),
     );
+  });
+});
+
+describe('JSON output of a decoded report (soroscope simulate --format json)', () => {
+  const report = decodeSimulationResponse(sim('name'));
+
+  it('turns bigints into decimal strings, so JSON.stringify does not throw', () => {
+    expect(() => JSON.stringify(report)).toThrow(TypeError);
+    const out = JSON.parse(JSON.stringify(toJsonSafe(report))) as Record<string, unknown>;
+    expect(out['minResourceFee']).toBe(report.minResourceFee!.toString());
+    expect(out['latestLedger']).toBe(report.latestLedger);
+    expect(out['returnValue']).toEqual({ type: 'string', value: 'native', bytes: expect.anything() });
+  });
+
+  it('writes bytes as hex, not as an object of numbered keys', () => {
+    const contract = report.events[0]!.event.topics.find((t) => t.type === 'bytes');
+    expect(contract).toBeDefined();
+    expect((toJsonSafe(contract) as { value: string }).value).toMatch(/^[0-9a-f]{64}$/);
   });
 });
