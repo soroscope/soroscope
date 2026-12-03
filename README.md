@@ -167,7 +167,7 @@ soroscope/
 
 ## Roadmap
 
-Built, in order of what was judged most valuable (see the research behind it in `reports/`):
+Built, in order of what was judged most valuable:
 
 1. Retention-aware routing and provider health monitoring
 2. CI fee and resource regression checks

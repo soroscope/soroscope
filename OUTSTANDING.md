@@ -176,7 +176,7 @@ why.
 - **Actions are pinned to release tags, not commit SHAs.** A tag can be moved.
   `scorecard.yml` will report it. **Closes when:** pinned by SHA, with
   Dependabot's `github-actions` entry keeping them current.
-- **25 workflows.** Several are real gates (`ci`, `check`, `coverage`,
+- **24 workflows.** Several are real gates (`ci`, `check`, `coverage`,
   `integration`, `codeql`, `dependency-review`); others are housekeeping. A
   workflow nothing depends on is a standing cost. **Closes when:** each one
   either has a reason in its header or is deleted.
