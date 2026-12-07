@@ -57,8 +57,8 @@ importers:
         specifier: workspace:*
         version: link:../invoke
       '@stellar/stellar-sdk':
-        specifier: ^17.4.0
-        version: 17.4.0
+        specifier: ^17.5.0
+        version: 17.5.0
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -91,8 +91,8 @@ importers:
         specifier: workspace:*
         version: link:../invoke
       '@stellar/stellar-sdk':
-        specifier: ^17.4.0
-        version: 17.4.0
+        specifier: ^17.5.0
+        version: 17.5.0
       commander:
         specifier: ^14.0.0
         version: 14.0.3
@@ -177,8 +177,8 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@stellar/stellar-sdk':
-        specifier: ^17.4.0
-        version: 17.4.0
+        specifier: ^17.5.0
+        version: 17.5.0
     devDependencies:
       '@types/node':
         specifier: ^25.9.0
@@ -232,8 +232,8 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@stellar/stellar-sdk':
-        specifier: ^17.4.0
-        version: 17.4.0
+        specifier: ^17.5.0
+        version: 17.5.0
     devDependencies:
       '@types/node':
         specifier: ^25.9.0
@@ -261,8 +261,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@stellar/stellar-sdk':
-        specifier: ^17.4.0
-        version: 17.4.0
+        specifier: ^17.5.0
+        version: 17.5.0
       '@types/node':
         specifier: ^25.9.0
         version: 25.9.0
@@ -281,8 +281,8 @@ importers:
         specifier: workspace:*
         version: link:../dev
       '@stellar/stellar-sdk':
-        specifier: ^17.4.0
-        version: 17.4.0
+        specifier: ^17.5.0
+        version: 17.5.0
     devDependencies:
       '@types/node':
         specifier: ^25.9.0
@@ -1314,8 +1314,8 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@stellar/stellar-sdk@17.4.0':
-    resolution: {integrity: sha512-IX6gi62yWQ+6Oz56LsVEEeSViSOWJL3BkttftwVmVsu+62nLTWNVsCmTWEzwgNLT/q5HGP25OnlU+hhy2E4wwA==}
+  '@stellar/stellar-sdk@17.5.0':
+    resolution: {integrity: sha512-jjxOLZOC/7EPK2ck8IRA5SpZzE4rqPeB7SwsPmzHwOw8rFDJY8v26ovMJTLcCXsbp9spvqqYkJrkGQSxTyhbWg==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -4093,7 +4093,7 @@ snapshots:
       - debug
       - supports-color
 
-  '@stellar/stellar-sdk@17.4.0':
+  '@stellar/stellar-sdk@17.5.0':
     dependencies:
       '@exodus/bytes': 1.16.0(@noble/hashes@2.4.0)
       '@noble/ed25519': 3.2.0
