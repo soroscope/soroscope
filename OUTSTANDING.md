@@ -131,15 +131,25 @@ it, and every sponsored account and trustline was 44 bytes smaller locally, so
 bytes read and the fee were wrong. A test strips `extXdr` and requires the
 comparison to fail.
 
+**Done 2026-12-08: a past ledger.** `forkAt` rebuilds the entries a call touches at a
+given ledger from today's state and the ledgers' metadata (`getLedgers`), and
+`runPastFork` runs the calls on it, with `carryState` keeping each call's writes for
+the next. The closing condition held: the protocol 30 recording's three ledgers were
+forked again five days later, and every entry and all five answers match what was
+recorded then (`fork-mainnet-past-ledgers.json`, `tests/engine/past.test.ts`). A live
+testnet test overwrites a value and forks the ledger before. What it cannot rebuild,
+it lists: the state size window and eviction iterator settings (12, 13), and TTLs
+not seen in the metadata read, keep today's value. **Closes fully when:** the size
+window is rebuilt too (its samples are not each ledger's reported state size), and a
+call that writes and extends TTLs is checked at a past ledger.
+
 What is not built:
 
-- **A past ledger.** A call is forked at the ledger it was recorded at. An archive
-  source would be needed. **Closes when:** a call is forked at a pinned older ledger
-  and matches a recorded answer from then.
 - **A call whose live simulation fails, or touches archived entries,** cannot be
   recorded: there is no footprint. **Closes when:** the footprint comes from a
   local first pass instead of RPC's.
-- **State is not carried from one forked call to the next.**
+- **A past ledger is limited to the provider's `getLedgers` reach**, about seven
+  days on most public providers.
 - **Only the entry types the engine executes against** are loaded (account,
   trustline, contract data and code, config settings).
 

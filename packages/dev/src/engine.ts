@@ -33,6 +33,11 @@ export interface LocalCallResult {
   memoryBytes: number;
   /** Whether the call's writes were applied to the local ledger. */
   committed: boolean;
+  /**
+   * Base64 `SorobanTransactionData` exactly as the engine produced it (footprint and
+   * resources), or null when the call failed. `report.transactionData` is the same, decoded.
+   */
+  transactionDataXdr: string | null;
 }
 
 /** A live ledger entry as `getLedgerEntries` returns it. */
@@ -313,6 +318,7 @@ export class LocalNetwork {
       cpuInstructions: raw.cpuInstructions,
       memoryBytes: raw.memoryBytes,
       committed: commit && report.ok,
+      transactionDataXdr: raw.transactionData ?? null,
     };
   }
 
