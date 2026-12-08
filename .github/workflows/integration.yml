@@ -48,12 +48,26 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Cache cargo registry and engine build
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            packages/dev/engine/target
+          key: ${{ runner.os }}-engine-${{ hashFiles('packages/dev/engine/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-engine-
+
       - name: Build the fixture contract
         # Mode B tests deploy this wasm to testnet. It is not committed.
         run: |
           rustup update stable
           rustup target add wasm32v1-none
           cargo build --release --target wasm32v1-none --manifest-path packages/test-utils/fixture-contract/Cargo.toml
+
+      - name: Build the engine
+        # @soroscope/testing's past-ledger test runs calls on the in-process engine.
+        run: pnpm --filter @soroscope/dev build:engine
 
       - name: Build
         run: pnpm exec turbo run build --filter='!@soroscope/demo'
