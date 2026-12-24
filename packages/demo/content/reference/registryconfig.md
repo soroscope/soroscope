@@ -4,7 +4,7 @@ description: Interface RegistryConfig — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:91](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L91)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:86](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L86)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:91](https://github.co
 
 > `optional` **maxLagLedgers?**: `number`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:93](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L93)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:88](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L88)
 
 Largest tolerated lag, in ledgers, behind the best provider. Default 3.
 
@@ -22,7 +22,7 @@ Largest tolerated lag, in ledgers, behind the best provider. Default 3.
 
 > `optional` **now?**: () => `number`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:95](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L95)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:90](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L90)
 
 Injectable clock (epoch ms).
 

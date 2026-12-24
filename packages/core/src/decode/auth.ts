@@ -8,8 +8,7 @@ import type { ContractExecutable, ScAddress, ScVal } from './scval';
 import { XdrDecodeError } from './types';
 
 export type ContractIdPreimage =
-  | { type: 'address'; address: ScAddress; salt: string }
-  | { type: 'asset'; asset: Asset };
+  { type: 'address'; address: ScAddress; salt: string } | { type: 'asset'; asset: Asset };
 
 export type AuthorizedFunction =
   | { type: 'contractFn'; contract: ScAddress; functionName: string; args: ScVal[] }
