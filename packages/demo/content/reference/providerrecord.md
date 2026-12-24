@@ -4,7 +4,7 @@ description: Interface ProviderRecord — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:52](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L52)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:47](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L47)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:52](https://github.co
 
 > **chain**: `object`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:73](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L73)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:68](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L68)
 
 #### passphrase
 
@@ -32,7 +32,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:73](https://github.co
 
 > **circuit**: `object`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:79](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L79)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:74](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L74)
 
 #### consecutiveFailures
 
@@ -60,7 +60,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:79](https://github.co
 
 > **counters**: `object`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:88](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L88)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:83](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L83)
 
 #### byClass
 
@@ -80,7 +80,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:88](https://github.co
 
 > **headers**: `Record`\<`string`, `string`\> \| `undefined`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:56](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L56)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:51](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L51)
 
 ***
 
@@ -88,7 +88,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:56](https://github.co
 
 > **id**: `string`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:53](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L53)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:48](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L48)
 
 ***
 
@@ -96,7 +96,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:53](https://github.co
 
 > **latency**: `object`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:58](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L58)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:53](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L53)
 
 #### heavy
 
@@ -112,7 +112,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:58](https://github.co
 
 > **ledger**: `object`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:59](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L59)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:54](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L54)
 
 #### latest
 
@@ -138,7 +138,7 @@ Epoch ms at which `latest`/`oldest` were observed.
 
 > **misconfigured**: `boolean`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:87](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L87)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:82](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L82)
 
 ***
 
@@ -146,7 +146,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:87](https://github.co
 
 > **rateLimit**: `object`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:78](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L78)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:73](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L73)
 
 #### consecutive
 
@@ -162,7 +162,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:78](https://github.co
 
 > **reach**: `object`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:72](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L72)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:67](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L67)
 
 The oldest ledger known to be servable by `getLedgers`, learned from probes
 and successful calls. `null` means "unknown: assume the advertised window".
@@ -183,7 +183,7 @@ differently over time.
 
 > **status**: [`ProviderStatus`](/docs/reference/providerstatus)
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:57](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L57)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:52](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L52)
 
 ***
 
@@ -191,7 +191,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:57](https://github.co
 
 > **unsupportedMethods**: `string`[]
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:86](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L86)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:81](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L81)
 
 ***
 
@@ -199,7 +199,7 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:86](https://github.co
 
 > **url**: `string`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:54](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L54)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:49](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L49)
 
 ***
 
@@ -207,4 +207,4 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:54](https://github.co
 
 > **weight**: `number`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:55](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L55)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:50](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L50)
