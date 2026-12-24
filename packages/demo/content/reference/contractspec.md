@@ -4,7 +4,7 @@ description: Class ContractSpec — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:30](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L30)
+Defined in: [packages/core/src/spec/ContractSpec.ts:28](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L28)
 
 What a contract says about itself: its functions, types, events and error
 codes. Built from the spec embedded in the contract's WASM.
@@ -15,7 +15,7 @@ codes. Built from the spec embedded in the contract's WASM.
 
 > **new ContractSpec**(`entries`, `source?`, `meta?`): `ContractSpec`
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:38](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L38)
+Defined in: [packages/core/src/spec/ContractSpec.ts:36](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L36)
 
 #### Parameters
 
@@ -41,7 +41,7 @@ readonly [`SpecEntry`](/docs/reference/specentry)[]
 
 > `readonly` **entries**: readonly [`SpecEntry`](/docs/reference/specentry)[]
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:39](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L39)
+Defined in: [packages/core/src/spec/ContractSpec.ts:37](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L37)
 
 ***
 
@@ -49,7 +49,7 @@ Defined in: [packages/core/src/spec/ContractSpec.ts:39](https://github.com/soros
 
 > `readonly` **enums**: readonly [`SpecEnum`](/docs/reference/specenum)[]
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:34](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L34)
+Defined in: [packages/core/src/spec/ContractSpec.ts:32](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L32)
 
 ***
 
@@ -57,7 +57,7 @@ Defined in: [packages/core/src/spec/ContractSpec.ts:34](https://github.com/soros
 
 > `readonly` **errors**: readonly [`ContractErrorInfo`](/docs/reference/contracterrorinfo)[]
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:36](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L36)
+Defined in: [packages/core/src/spec/ContractSpec.ts:34](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L34)
 
 ***
 
@@ -65,7 +65,7 @@ Defined in: [packages/core/src/spec/ContractSpec.ts:36](https://github.com/soros
 
 > `readonly` **events**: readonly [`SpecEvent`](/docs/reference/specevent)[]
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:35](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L35)
+Defined in: [packages/core/src/spec/ContractSpec.ts:33](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L33)
 
 ***
 
@@ -73,7 +73,7 @@ Defined in: [packages/core/src/spec/ContractSpec.ts:35](https://github.com/soros
 
 > `readonly` **functions**: readonly [`SpecFunction`](/docs/reference/specfunction)[]
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:31](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L31)
+Defined in: [packages/core/src/spec/ContractSpec.ts:29](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L29)
 
 ***
 
@@ -81,7 +81,7 @@ Defined in: [packages/core/src/spec/ContractSpec.ts:31](https://github.com/soros
 
 > `readonly` **meta**: [`ContractMeta`](/docs/reference/contractmeta) = `{}`
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:41](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L41)
+Defined in: [packages/core/src/spec/ContractSpec.ts:39](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L39)
 
 ***
 
@@ -89,7 +89,7 @@ Defined in: [packages/core/src/spec/ContractSpec.ts:41](https://github.com/soros
 
 > `readonly` **source**: [`ContractSource`](/docs/reference/contractsource)
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:40](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L40)
+Defined in: [packages/core/src/spec/ContractSpec.ts:38](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L38)
 
 ***
 
@@ -97,7 +97,7 @@ Defined in: [packages/core/src/spec/ContractSpec.ts:40](https://github.com/soros
 
 > `readonly` **structs**: readonly [`SpecStruct`](/docs/reference/specstruct)[]
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:32](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L32)
+Defined in: [packages/core/src/spec/ContractSpec.ts:30](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L30)
 
 ***
 
@@ -105,7 +105,7 @@ Defined in: [packages/core/src/spec/ContractSpec.ts:32](https://github.com/soros
 
 > `readonly` **unions**: readonly [`SpecUnion`](/docs/reference/specunion)[]
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:33](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L33)
+Defined in: [packages/core/src/spec/ContractSpec.ts:31](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L31)
 
 ## Methods
 
@@ -113,7 +113,7 @@ Defined in: [packages/core/src/spec/ContractSpec.ts:33](https://github.com/soros
 
 > **function**(`name`): [`SpecFunction`](/docs/reference/specfunction) \| `undefined`
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:56](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L56)
+Defined in: [packages/core/src/spec/ContractSpec.ts:54](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L54)
 
 The function with this name, if the contract declares it.
 
@@ -133,7 +133,7 @@ The function with this name, if the contract declares it.
 
 > **lookupError**(`code`): [`ContractErrorInfo`](/docs/reference/contracterrorinfo) \| `undefined`
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:69](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L69)
+Defined in: [packages/core/src/spec/ContractSpec.ts:67](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L67)
 
 The error with this code, or undefined when none (or only an ambiguous set) matches.
 
@@ -153,7 +153,7 @@ The error with this code, or undefined when none (or only an ambiguous set) matc
 
 > **lookupErrors**(`code`): [`ContractErrorInfo`](/docs/reference/contracterrorinfo)[]
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:64](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L64)
+Defined in: [packages/core/src/spec/ContractSpec.ts:62](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L62)
 
 Every error the contract declares with this code. Normally one; a contract
 may reuse a number across enums, so callers should treat more than one as ambiguous.
@@ -174,7 +174,7 @@ may reuse a number across enums, so callers should treat more than one as ambigu
 
 > `static` **empty**(`source`): `ContractSpec`
 
-Defined in: [packages/core/src/spec/ContractSpec.ts:75](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L75)
+Defined in: [packages/core/src/spec/ContractSpec.ts:73](https://github.com/soroscope/soroscope/blob/main/packages/core/src/spec/ContractSpec.ts#L73)
 
 A spec for a contract with no WASM spec (the built-in Stellar Asset Contract).
 
