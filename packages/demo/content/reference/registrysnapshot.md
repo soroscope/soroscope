@@ -4,7 +4,7 @@ description: Interface RegistrySnapshot — @soroscope/core API reference.
 generated: true
 ---
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:113](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L113)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:108](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L108)
 
 JSON-safe snapshot of the registry, restorable with [ProviderRegistry.restore](/docs/reference/providerregistry#restore).
 
@@ -14,7 +14,7 @@ JSON-safe snapshot of the registry, restorable with [ProviderRegistry.restore](/
 
 > **providers**: [`ProviderRecord`](/docs/reference/providerrecord)[]
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:115](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L115)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:110](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L110)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: [packages/core/src/routing/ProviderRegistry.ts:115](https://github.c
 
 > **takenAt**: `number`
 
-Defined in: [packages/core/src/routing/ProviderRegistry.ts:114](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L114)
+Defined in: [packages/core/src/routing/ProviderRegistry.ts:109](https://github.com/soroscope/soroscope/blob/main/packages/core/src/routing/ProviderRegistry.ts#L109)
