@@ -284,6 +284,9 @@ importers:
         specifier: ^17.4.0
         version: 17.4.0
     devDependencies:
+      '@soroscope/invoke':
+        specifier: workspace:*
+        version: link:../invoke
       '@types/node':
         specifier: ^25.9.0
         version: 25.9.0

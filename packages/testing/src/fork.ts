@@ -65,7 +65,7 @@ export interface ForkOptions {
 
 const MAX_ATTEMPTS = 6;
 
-function envelope(call: ForkCall, source: string, networkPassphrase: string): string {
+export function envelope(call: ForkCall, source: string, networkPassphrase: string): string {
   const tx = new TransactionBuilder(new Account(source, '0'), { fee: '100', networkPassphrase })
     .addOperation(
       Operation.invokeContractFunction({
@@ -80,7 +80,7 @@ function envelope(call: ForkCall, source: string, networkPassphrase: string): st
 }
 
 /** The ledger keys a simulation says a call reads and writes, as base64 `LedgerKey`s. */
-function footprintKeys(transactionData: string): string[] {
+export function footprintKeys(transactionData: string): string[] {
   const { footprint } = xdr.SorobanTransactionData.fromXDR(transactionData, 'base64').resources;
   return [...footprint.readOnly, ...footprint.readWrite].map((k) => k.toXDR('base64'));
 }
