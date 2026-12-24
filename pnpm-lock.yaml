@@ -27,8 +27,8 @@ importers:
         specifier: ^10.1.9
         version: 10.1.9(eslint@10.2.0(jiti@2.7.0))
       prettier:
-        specifier: ^3.8.2
-        version: 3.8.2
+        specifier: ^3.10.3
+        version: 3.10.3
       tsx:
         specifier: ^4.22.4
         version: 4.22.4
@@ -2853,8 +2853,8 @@ packages:
     engines: {node: '>=10.13.0'}
     hasBin: true
 
-  prettier@3.8.2:
-    resolution: {integrity: sha512-8c3mgTe0ASwWAJK+78dpviD+A8EqhndQPUBpNUIPt6+xWlIigCwfN01lWr9MAede4uqXGTEKeQWTvzb3vjia0Q==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -5664,7 +5664,7 @@ snapshots:
 
   prettier@2.8.8: {}
 
-  prettier@3.8.2: {}
+  prettier@3.10.3: {}
 
   proxy-addr@2.0.8:
     dependencies:
