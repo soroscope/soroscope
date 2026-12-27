@@ -992,7 +992,7 @@ var init_js_xdr = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bigint-parts.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bigint-parts.js
 function intRange(signed, bits) {
   const width = BigInt(bits);
   if (signed) {
@@ -1064,7 +1064,7 @@ function to64Bits(value) {
 }
 var MASK_64, LOG10_OF_2, DIGIT_BUDGET_SLACK, MASK_HI_SIGNED_128, MASK_HI_SIGNED_256, DECIMAL_INTEGER;
 var init_bigint_parts = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bigint-parts.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bigint-parts.js"() {
     init_js_xdr();
     MASK_64 = (1n << 64n) - 1n;
     LOG10_OF_2 = 0.30103;
@@ -1227,7 +1227,7 @@ var init_uint8array_extras = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/base64.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/base64.js
 function base64ToUint8Array2(base643) {
   if (typeof base643 !== "string") {
     throw new TypeError(`Expected \`string\`, got \`${typeof base643}\``);
@@ -1255,12 +1255,12 @@ function uint8ArrayToBase642(bytes) {
 }
 var ENCODE_CHUNK_SIZE;
 var init_base64 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/base64.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/base64.js"() {
     ENCODE_CHUNK_SIZE = 65535;
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/xdr-string.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/xdr-string.js
 function hexDigit(code) {
   if (code >= 48 && code <= 57) return code - 48;
   if (code >= 65 && code <= 70) return code - 65 + 10;
@@ -1272,12 +1272,18 @@ function xdrString(maxLength) {
 }
 var HEX, XdrString, XdrStringType;
 var init_xdr_string = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/xdr-string.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/xdr-string.js"() {
     init_uint8array_extras();
     init_js_xdr();
     HEX = "0123456789abcdef";
     XdrString = class _XdrString {
       bytes;
+      /**
+       * A string input is UTF-8 encoded. A lone surrogate (for example from
+       * a `slice()` that cuts a surrogate pair) encodes as U+FFFD with no
+       * error. Check `String.prototype.isWellFormed()` (ES2024) first when the
+       * input can be cut text.
+       */
       constructor(input3) {
         if (input3 instanceof _XdrString) {
           this.bytes = input3.bytes.slice();
@@ -1460,7 +1466,7 @@ var init_xdr_string = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/json-names.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/json-names.js
 function snakeCase(input3) {
   let out = "";
   for (let i = 0; i < input3.length; i += 1) {
@@ -1558,7 +1564,7 @@ function isDigitAscii(ch) {
 }
 var RUST_KEYWORD_FIELDS, ENUM_NAME_CACHE, UNION_NAME_CACHE, ACCEPTED_KEY_CACHE;
 var init_json_names = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/json-names.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/json-names.js"() {
     RUST_KEYWORD_FIELDS = /* @__PURE__ */ new Set([
       "type",
       "ref",
@@ -1809,7 +1815,7 @@ function fromBase32(str, mode) {
   const alphabet = BASE32_ALPHABETS[mode];
   const helpers = BASE32_HELPERS[mode];
   if (!helpers.fromMap) {
-    helpers.fromMap = new Int8Array(mapSize).fill(-1);
+    helpers.fromMap = new Int8Array(mapSize2).fill(-1);
     const m2 = helpers.fromMap;
     alphabet.forEach((c, i2) => {
       m2[c.charCodeAt(0)] = m2[c.toLowerCase().charCodeAt(0)] = i2;
@@ -1893,7 +1899,7 @@ function fromBase32(str, mode) {
   if (fg & 7) throw new SyntaxError(E_LAST);
   return arr;
 }
-var BASE32_HELPERS, BASE32_ALPHABETS, E_CHAR, E_PADDING, E_LENGTH, E_LAST, useTemplates, mapSize;
+var BASE32_HELPERS, BASE32_ALPHABETS, E_CHAR, E_PADDING, E_LENGTH, E_LAST, useTemplates, mapSize2;
 var init_base32 = __esm({
   "../../node_modules/.pnpm/@exodus+bytes@1.16.0_@noble+hashes@2.4.0/node_modules/@exodus/bytes/fallback/base32.js"() {
     init_utils();
@@ -1913,7 +1919,7 @@ var init_base32 = __esm({
     E_LENGTH = "Invalid base32 length";
     E_LAST = "Invalid last chunk";
     useTemplates = isHermes;
-    mapSize = nativeEncoder ? 128 : 65536;
+    mapSize2 = nativeEncoder ? 128 : 65536;
   }
 });
 
@@ -1948,7 +1954,7 @@ var init_base322 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/checksum.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/checksum.js
 function verifyChecksum(expected, actual) {
   if (expected.length !== actual.length) {
     return false;
@@ -1964,11 +1970,11 @@ function verifyChecksum(expected, actual) {
   return true;
 }
 var init_checksum = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/checksum.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/checksum.js"() {
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/strkey.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/strkey.js
 function hasVersionByteName(versionByteName) {
   return Object.prototype.hasOwnProperty.call(versionBytes, versionByteName);
 }
@@ -1984,6 +1990,7 @@ function encodedLengthRange(name) {
     case "claimableBalance":
       return [58, 58];
     case "med25519PublicKey":
+    case "muxedContract":
       return [69, 69];
     case "signedPayload":
       return [56, 165];
@@ -2070,6 +2077,7 @@ function isValid(versionByteName, encoded) {
       return decoded.length === 32 + 1;
     // +1 byte for discriminant
     case "med25519PublicKey":
+    case "muxedContract":
       return decoded.length === 40;
     // +8 bytes for the ID
     case "signedPayload":
@@ -2399,12 +2407,28 @@ function calculateChecksum(payload) {
   checksum[1] = crc16 >> 8 & 255;
   return checksum;
 }
+function packMuxedContract(contractId, id) {
+  assertBigIntFits(id, false, 64, "MuxedContract.id");
+  const raw = new Uint8Array(40);
+  raw.set(contractId, 0);
+  new DataView(raw.buffer).setBigUint64(32, id);
+  return raw;
+}
+function unpackMuxedContract(raw) {
+  return {
+    contractId: raw.subarray(0, 32),
+    id: new DataView(raw.buffer, raw.byteOffset, raw.byteLength).getBigUint64(
+      32
+    )
+  };
+}
 var versionBytes, strkeyTypes, StrKey;
 var init_strkey = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/strkey.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/strkey.js"() {
     init_uint8array_extras();
     init_base322();
     init_checksum();
+    init_bigint_parts();
     versionBytes = {
       ed25519PublicKey: 6 << 3,
       // G (when encoded in base32)
@@ -2422,8 +2446,10 @@ var init_strkey = __esm({
       // C
       liquidityPool: 11 << 3,
       // L
-      claimableBalance: 1 << 3
+      claimableBalance: 1 << 3,
       // B
+      muxedContract: 22 << 3
+      // W
     };
     strkeyTypes = {
       G: "ed25519PublicKey",
@@ -2434,7 +2460,8 @@ var init_strkey = __esm({
       P: "signedPayload",
       C: "contract",
       L: "liquidityPool",
-      B: "claimableBalance"
+      B: "claimableBalance",
+      W: "muxedContract"
     };
     StrKey = class {
       static types = strkeyTypes;
@@ -2618,6 +2645,31 @@ var init_strkey = __esm({
         return isValid("claimableBalance", address);
       }
       /**
+       * Encodes raw data to strkey muxed contract (W...): the 32-byte contract ID
+       * followed by the 8-byte big-endian mux ID.
+       *
+       * @param data - data to encode
+       */
+      static encodeMuxedContract(data) {
+        return encodeCheck("muxedContract", data);
+      }
+      /**
+       * Decodes strkey muxed contract (W...) to raw data.
+       *
+       * @param address - address to decode
+       */
+      static decodeMuxedContract(address) {
+        return decodeCheck("muxedContract", address);
+      }
+      /**
+       * Checks validity of alleged muxed contract (W...) strkey address.
+       *
+       * @param address - address to check
+       */
+      static isValidMuxedContract(address) {
+        return isValid("muxedContract", address);
+      }
+      /**
        * Encodes raw data to strkey liquidity pool (L...).
        *
        * @param data - data to encode
@@ -2658,7 +2710,7 @@ var init_strkey = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/to-json.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/to-json.js
 function walkToJson(wire, schema) {
   const override = schema.name ? OVERRIDES.get(schema.name) : void 0;
   if (override) return override.toJson(wire);
@@ -2972,6 +3024,7 @@ function asDataView(bytes) {
   return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 }
 function med25519ToStrkey(w) {
+  assertBigIntFits(w.id, false, 64, "MuxedEd25519Account.id");
   const payload = new Uint8Array(40);
   payload.set(w.ed25519, 0);
   asDataView(payload).setBigUint64(32, w.id);
@@ -2983,6 +3036,12 @@ function med25519FromStrkey(json2) {
     id: asDataView(raw).getBigUint64(32),
     ed25519: raw.subarray(0, 32)
   };
+}
+function muxedContractToStrkey(w) {
+  return StrKey.encodeMuxedContract(packMuxedContract(w.contractId, w.id));
+}
+function muxedContractFromStrkey(json2) {
+  return unpackMuxedContract(StrKey.decodeMuxedContract(json2));
 }
 function signedPayloadToStrkey(w) {
   const buf = new Uint8Array(32 + 4 + roundUp4(w.payload.length));
@@ -3014,7 +3073,7 @@ function roundUp4(n) {
 }
 var OVERRIDES, MED25519_OVERRIDE;
 var init_to_json = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/to-json.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/to-json.js"() {
     init_uint8array_extras();
     init_js_xdr();
     init_xdr_string();
@@ -3079,6 +3138,17 @@ var init_to_json = __esm({
     };
     OVERRIDES.set("MuxedEd25519Account", MED25519_OVERRIDE);
     OVERRIDES.set("MuxedAccountMed25519", MED25519_OVERRIDE);
+    OVERRIDES.set("MuxedContract", {
+      toJson(wire) {
+        return muxedContractToStrkey(wire);
+      },
+      fromJson(json2) {
+        if (typeof json2 !== "string") {
+          throw new XdrError("MuxedContract: expected W-strkey string");
+        }
+        return muxedContractFromStrkey(json2);
+      }
+    });
     OVERRIDES.set("SignerKey", {
       toJson(wire) {
         const w = wire;
@@ -3149,6 +3219,14 @@ var init_to_json = __esm({
           }
           case 4:
             return StrKey.encodeLiquidityPool(w.liquidityPoolId);
+          case 5:
+            return muxedContractToStrkey(w.muxedContract);
+          default: {
+            const unknown2 = w;
+            throw new XdrError(
+              `ScAddress: unsupported type ${unknown2.type}`
+            );
+          }
         }
       },
       fromJson(json2) {
@@ -3185,6 +3263,9 @@ var init_to_json = __esm({
             type: 4,
             liquidityPoolId: StrKey.decodeLiquidityPool(json2)
           };
+        }
+        if (json2.startsWith("W")) {
+          return { type: 5, muxedContract: muxedContractFromStrkey(json2) };
         }
         throw new XdrError(`ScAddress: unsupported strkey prefix in ${json2}`);
       }
@@ -3332,10 +3413,10 @@ var init_to_json = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/xdr-value.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/xdr-value.js
 function decodeStream(type, input3, format) {
   assertXdrType(type, "decodeStream", true);
-  const reader = new Reader(decodeBytes(input3, format));
+  const reader = new Reader(decodeBytes(input3, format), MAX_XDR_DEPTH);
   const path = type.schema.name ?? type.name;
   const out = [];
   while (reader.remaining > 0) {
@@ -3349,7 +3430,7 @@ function encodeArray(type, values, formatOrOptions, maybeOptions) {
   const codec2 = array2(type.schema, options.maxLength ?? UNBOUNDED_MAX_LENGTH);
   const bytes = codec2.encode(
     values.map((v) => v.toXdrObject()),
-    { maxDepth: options.maxDepth }
+    { maxDepth: options.maxDepth ?? MAX_XDR_DEPTH }
   );
   return encodeBytes(bytes, format ?? "raw");
 }
@@ -3359,7 +3440,7 @@ function decodeArray(type, input3, formatOrOptions, maybeOptions) {
   const codec2 = array2(type.schema, options.maxLength ?? UNBOUNDED_MAX_LENGTH);
   const wires = codec2.decode(
     decodeBytes(input3, format),
-    { maxDepth: options.maxDepth }
+    { maxDepth: options.maxDepth ?? MAX_XDR_DEPTH }
   );
   return wires.map((w) => type.fromXdrObject(w));
 }
@@ -3421,20 +3502,22 @@ function decodeBytes(input3, format) {
   }
   throw new XdrError(`fromXdr: unknown format "${String(format)}"`);
 }
-var XdrValue;
+var MAX_XDR_DEPTH, DEPTH_OPTIONS, XdrValue;
 var init_xdr_value = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/xdr-value.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/xdr-value.js"() {
     init_uint8array_extras();
     init_base64();
     init_js_xdr();
     init_to_json();
+    MAX_XDR_DEPTH = 1550;
+    DEPTH_OPTIONS = { maxDepth: MAX_XDR_DEPTH };
     XdrValue = class _XdrValue {
       toXdr(format = "raw") {
         const ctor = this.constructor;
         if (!ctor.schema) {
           throw new XdrError(`${ctor.name}: missing static schema`);
         }
-        const bytes = ctor.schema.encode(this.toXdrObject());
+        const bytes = ctor.schema.encode(this.toXdrObject(), DEPTH_OPTIONS);
         return encodeBytes(bytes, format);
       }
       toXDR(format = "raw") {
@@ -3472,7 +3555,7 @@ var init_xdr_value = __esm({
       static fromXdr(input3, format) {
         assertXdrType(this, "fromXdr", true);
         const bytes = decodeBytes(input3, format);
-        return this.fromXdrObject(this.schema.decode(bytes));
+        return this.fromXdrObject(this.schema.decode(bytes, DEPTH_OPTIONS));
       }
       /**
        * @deprecated Use {@link XdrValue.fromXdr} instead.
@@ -3480,7 +3563,7 @@ var init_xdr_value = __esm({
        */
       static fromXDR(input3, format) {
         const bytes = decodeBytes(input3, format);
-        return this.fromXdrObject(this.schema.decode(bytes));
+        return this.fromXdrObject(this.schema.decode(bytes, DEPTH_OPTIONS));
       }
       static validateXdr(input3, format) {
         assertXdrType(this, "validateXdr");
@@ -3490,7 +3573,7 @@ var init_xdr_value = __esm({
         } catch {
           return false;
         }
-        return this.schema.validateXdr(bytes);
+        return this.schema.validateXdr(bytes, DEPTH_OPTIONS);
       }
       /**
        * @deprecated Use {@link XdrValue.validateXdr} instead.
@@ -3503,7 +3586,7 @@ var init_xdr_value = __esm({
         } catch {
           return false;
         }
-        return this.schema.validateXdr(bytes);
+        return this.schema.validateXdr(bytes, DEPTH_OPTIONS);
       }
       static fromJson(json2) {
         assertXdrType(this, "fromJson", true);
@@ -3513,7 +3596,7 @@ var init_xdr_value = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bytes-value.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bytes-value.js
 function decodeBytesInput(input3, encoding) {
   if (input3 instanceof Uint8Array) return input3;
   if (encoding === "ascii") return stringToUint8Array(input3);
@@ -3525,7 +3608,7 @@ function encodeBytesOutput(bytes, encoding) {
 }
 var BytesValue;
 var init_bytes_value = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bytes-value.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bytes-value.js"() {
     init_uint8array_extras();
     init_js_xdr();
     init_xdr_value();
@@ -3572,7 +3655,7 @@ var init_bytes_value = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/enum-value.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/enum-value.js
 function withMemberPrefix(schema, memberPrefix) {
   return Object.assign(schema, { memberPrefix });
 }
@@ -3592,7 +3675,7 @@ function enumFromName(className, instances, name) {
 }
 var EnumValue;
 var init_enum_value = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/enum-value.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/enum-value.js"() {
     init_js_xdr();
     init_xdr_value();
     EnumValue = class extends XdrValue {
@@ -3610,10 +3693,10 @@ var init_enum_value = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bigint-value.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bigint-value.js
 var BigIntValue;
 var init_bigint_value = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bigint-value.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/bigint-value.js"() {
     init_bigint_parts();
     init_xdr_value();
     BigIntValue = class extends XdrValue {
@@ -3637,10 +3720,10 @@ var init_bigint_value = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/public-key-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/public-key-type.js
 var PublicKeyType;
 var init_public_key_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/public-key-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/public-key-type.js"() {
     init_js_xdr();
     init_enum_value();
     PublicKeyType = class _PublicKeyType extends EnumValue {
@@ -3669,10 +3752,10 @@ var init_public_key_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint256-bytes.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint256-bytes.js
 var Uint256Bytes;
 var init_uint256_bytes = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint256-bytes.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint256-bytes.js"() {
     init_js_xdr();
     init_bytes_value();
     Uint256Bytes = class _Uint256Bytes extends BytesValue {
@@ -3686,10 +3769,10 @@ var init_uint256_bytes = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/public-key.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/public-key.js
 var PublicKeyBase, PublicKeyEd25519, PublicKey;
 var init_public_key = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/public-key.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/public-key.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key_type();
@@ -3749,10 +3832,10 @@ var init_public_key = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/thresholds.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/thresholds.js
 var Thresholds;
 var init_thresholds = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/thresholds.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/thresholds.js"() {
     init_js_xdr();
     init_bytes_value();
     Thresholds = class _Thresholds extends BytesValue {
@@ -3766,10 +3849,10 @@ var init_thresholds = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key-type.js
 var SignerKeyType;
 var init_signer_key_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key-type.js"() {
     init_js_xdr();
     init_enum_value();
     SignerKeyType = class _SignerKeyType extends EnumValue {
@@ -3816,10 +3899,10 @@ var init_signer_key_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key-ed25519-signed-payload.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key-ed25519-signed-payload.js
 var SignerKeyEd25519SignedPayload;
 var init_signer_key_ed25519_signed_payload = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key-ed25519-signed-payload.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key-ed25519-signed-payload.js"() {
     init_js_xdr();
     init_xdr_value();
     init_uint256_bytes();
@@ -3854,10 +3937,10 @@ var init_signer_key_ed25519_signed_payload = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key.js
 var SignerKeyBase, SignerKeyEd25519, SignerKeyPreAuthTx, SignerKeyHashX, SignerKeyEd25519SignedPayloadArm, SignerKey$1;
 var init_signer_key = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer-key.js"() {
     init_js_xdr();
     init_xdr_value();
     init_signer_key_type();
@@ -3995,10 +4078,10 @@ var init_signer_key = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer.js
 var Signer;
 var init_signer = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signer.js"() {
     init_js_xdr();
     init_xdr_value();
     init_signer_key();
@@ -4030,10 +4113,10 @@ var init_signer = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liabilities.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liabilities.js
 var Liabilities;
 var init_liabilities = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liabilities.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liabilities.js"() {
     init_js_xdr();
     init_xdr_value();
     Liabilities = class _Liabilities extends XdrValue {
@@ -4064,10 +4147,10 @@ var init_liabilities = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extension-point.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extension-point.js
 var ExtensionPointBase, ExtensionPointV0, ExtensionPoint;
 var init_extension_point = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extension-point.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extension-point.js"() {
     init_js_xdr();
     init_xdr_value();
     ExtensionPointBase = class _ExtensionPointBase extends XdrValue {
@@ -4122,10 +4205,10 @@ var init_extension_point = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v3.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v3.js
 var AccountEntryExtensionV3;
 var init_account_entry_extension_v3 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v3.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v3.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -4165,10 +4248,10 @@ var init_account_entry_extension_v3 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v2-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v2-ext.js
 var AccountEntryExtensionV2ExtBase, AccountEntryExtensionV2ExtV0, AccountEntryExtensionV2ExtV3, AccountEntryExtensionV2Ext;
 var init_account_entry_extension_v2_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v2-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v2-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_account_entry_extension_v3();
@@ -4248,10 +4331,10 @@ var init_account_entry_extension_v2_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v2.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v2.js
 var AccountEntryExtensionV2;
 var init_account_entry_extension_v2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v2.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v2.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -4301,10 +4384,10 @@ var init_account_entry_extension_v2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v1-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v1-ext.js
 var AccountEntryExtensionV1ExtBase, AccountEntryExtensionV1ExtV0, AccountEntryExtensionV1ExtV2, AccountEntryExtensionV1Ext;
 var init_account_entry_extension_v1_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v1-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v1-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_account_entry_extension_v2();
@@ -4384,10 +4467,10 @@ var init_account_entry_extension_v1_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v1.js
 var AccountEntryExtensionV1;
 var init_account_entry_extension_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-extension-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_liabilities();
@@ -4423,10 +4506,10 @@ var init_account_entry_extension_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-ext.js
 var AccountEntryExtBase, AccountEntryExtV0, AccountEntryExtV1, AccountEntryExt;
 var init_account_entry_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_account_entry_extension_v1();
@@ -4506,10 +4589,10 @@ var init_account_entry_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry.js
 var AccountEntry;
 var init_account_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -4585,10 +4668,10 @@ var init_account_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-flags.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-flags.js
 var AccountFlags;
 var init_account_flags = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-flags.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-flags.js"() {
     init_js_xdr();
     init_enum_value();
     AccountFlags = class _AccountFlags extends EnumValue {
@@ -4626,19 +4709,19 @@ var init_account_flags = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-id.js
 var AccountId;
 var init_account_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-id.js"() {
     init_public_key();
     AccountId = PublicKey;
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-merge-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-merge-result-code.js
 var AccountMergeResultCode;
 var init_account_merge_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-merge-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-merge-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     AccountMergeResultCode = class _AccountMergeResultCode extends EnumValue {
@@ -4705,10 +4788,10 @@ var init_account_merge_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-merge-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-merge-result.js
 var AccountMergeResultBase, AccountMergeResultSuccess, AccountMergeResultMalformed, AccountMergeResultNoAccount, AccountMergeResultImmutableSet, AccountMergeResultHasSubEntries, AccountMergeResultSeqnumTooFar, AccountMergeResultDestFull, AccountMergeResultIsSponsor, AccountMergeResult;
 var init_account_merge_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-merge-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/account-merge-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_account_merge_result_code();
@@ -4876,10 +4959,10 @@ var init_account_merge_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-type.js
 var AssetType;
 var init_asset_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-type.js"() {
     init_js_xdr();
     init_enum_value();
     AssetType = class _AssetType extends EnumValue {
@@ -4915,10 +4998,10 @@ var init_asset_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code4.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code4.js
 var AssetCode4;
 var init_asset_code4 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code4.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code4.js"() {
     init_js_xdr();
     init_bytes_value();
     AssetCode4 = class _AssetCode4 extends BytesValue {
@@ -4933,10 +5016,10 @@ var init_asset_code4 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code12.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code12.js
 var AssetCode12;
 var init_asset_code12 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code12.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code12.js"() {
     init_js_xdr();
     init_bytes_value();
     AssetCode12 = class _AssetCode12 extends BytesValue {
@@ -4951,10 +5034,10 @@ var init_asset_code12 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code.js
 var AssetCodeBase, AssetCodeCreditAlphanum4, AssetCodeCreditAlphanum12, AssetCode;
 var init_asset_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset-code.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset_type();
@@ -5047,10 +5130,10 @@ var init_asset_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-op.js
 var AllowTrustOp;
 var init_allow_trust_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -5088,10 +5171,10 @@ var init_allow_trust_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-result-code.js
 var AllowTrustResultCode;
 var init_allow_trust_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     AllowTrustResultCode = class _AllowTrustResultCode extends EnumValue {
@@ -5153,10 +5236,10 @@ var init_allow_trust_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-result.js
 var AllowTrustResultBase, AllowTrustResultSuccess, AllowTrustResultMalformed, AllowTrustResultNoTrustLine, AllowTrustResultTrustNotRequired, AllowTrustResultCantRevoke, AllowTrustResultSelfNotAllowed, AllowTrustResultLowReserve, AllowTrustResult;
 var init_allow_trust_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/allow-trust-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_allow_trust_result_code();
@@ -5304,10 +5387,10 @@ var init_allow_trust_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/alpha-num12.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/alpha-num12.js
 var AlphaNum12;
 var init_alpha_num12 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/alpha-num12.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/alpha-num12.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset_code12();
@@ -5340,10 +5423,10 @@ var init_alpha_num12 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/alpha-num4.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/alpha-num4.js
 var AlphaNum4;
 var init_alpha_num4 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/alpha-num4.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/alpha-num4.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset_code4();
@@ -5376,10 +5459,10 @@ var init_alpha_num4 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset.js
 var AssetBase, AssetNative, AssetCreditAlphanum4, AssetCreditAlphanum12, Asset$1;
 var init_asset = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/asset.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset_type();
@@ -5487,10 +5570,10 @@ var init_asset = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/auth.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/auth.js
 var Auth;
 var init_auth = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/auth.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/auth.js"() {
     init_js_xdr();
     init_xdr_value();
     Auth = class _Auth extends XdrValue {
@@ -5516,10 +5599,10 @@ var init_auth = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/curve25519-public.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/curve25519-public.js
 var Curve25519Public;
 var init_curve25519_public = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/curve25519-public.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/curve25519-public.js"() {
     init_js_xdr();
     init_xdr_value();
     Curve25519Public = class _Curve25519Public extends XdrValue {
@@ -5548,10 +5631,10 @@ var init_curve25519_public = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signature.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signature.js
 var Signature;
 var init_signature = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signature.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signature.js"() {
     init_js_xdr();
     init_bytes_value();
     Signature = class _Signature extends BytesValue {
@@ -5564,10 +5647,10 @@ var init_signature = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/auth-cert.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/auth-cert.js
 var AuthCert;
 var init_auth_cert = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/auth-cert.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/auth-cert.js"() {
     init_js_xdr();
     init_xdr_value();
     init_curve25519_public();
@@ -5605,10 +5688,10 @@ var init_auth_cert = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/message-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/message-type.js
 var MessageType;
 var init_message_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/message-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/message-type.js"() {
     init_js_xdr();
     init_enum_value();
     MessageType = class _MessageType extends EnumValue {
@@ -5681,10 +5764,10 @@ var init_message_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/error-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/error-code.js
 var ErrorCode;
 var init_error_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/error-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/error-code.js"() {
     init_js_xdr();
     init_enum_value();
     ErrorCode = class _ErrorCode extends EnumValue {
@@ -5716,10 +5799,10 @@ var init_error_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/error.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/error.js
 var Error2;
 var init_error = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/error.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/error.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -5752,10 +5835,10 @@ var init_error = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash.js
 var Hash;
 var init_hash = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash.js"() {
     init_js_xdr();
     init_bytes_value();
     Hash = class _Hash extends BytesValue {
@@ -5769,10 +5852,10 @@ var init_hash = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hello.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hello.js
 var Hello;
 var init_hello = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hello.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hello.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -5843,10 +5926,10 @@ var init_hello = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/dont-have.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/dont-have.js
 var DontHave;
 var init_dont_have = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/dont-have.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/dont-have.js"() {
     init_js_xdr();
     init_xdr_value();
     init_message_type();
@@ -5879,10 +5962,10 @@ var init_dont_have = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ip-addr-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ip-addr-type.js
 var IpAddrType;
 var init_ip_addr_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ip-addr-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ip-addr-type.js"() {
     init_js_xdr();
     init_enum_value();
     IpAddrType = class _IpAddrType extends EnumValue {
@@ -5905,10 +5988,10 @@ var init_ip_addr_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-address-ip.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-address-ip.js
 var PeerAddressIpBase, PeerAddressIpIPv4, PeerAddressIpIPv6, PeerAddressIp;
 var init_peer_address_ip = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-address-ip.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-address-ip.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ip_addr_type();
@@ -5987,10 +6070,10 @@ var init_peer_address_ip = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-address.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-address.js
 var PeerAddress;
 var init_peer_address = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-address.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-address.js"() {
     init_js_xdr();
     init_xdr_value();
     init_peer_address_ip();
@@ -6027,10 +6110,10 @@ var init_peer_address = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/envelope-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/envelope-type.js
 var EnvelopeType;
 var init_envelope_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/envelope-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/envelope-type.js"() {
     init_js_xdr();
     init_enum_value();
     EnvelopeType = class _EnvelopeType extends EnumValue {
@@ -6094,10 +6177,10 @@ var init_envelope_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-bounds.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-bounds.js
 var TimeBounds;
 var init_time_bounds = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-bounds.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-bounds.js"() {
     init_js_xdr();
     init_xdr_value();
     TimeBounds = class _TimeBounds extends XdrValue {
@@ -6128,10 +6211,10 @@ var init_time_bounds = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/memo-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/memo-type.js
 var MemoType;
 var init_memo_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/memo-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/memo-type.js"() {
     init_js_xdr();
     init_enum_value();
     MemoType = class _MemoType extends EnumValue {
@@ -6163,10 +6246,10 @@ var init_memo_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/memo.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/memo.js
 var MemoBase, MemoNone, MemoText, MemoId, MemoHash, MemoReturn, Memo$1;
 var init_memo = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/memo.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/memo.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -6249,6 +6332,11 @@ var init_memo = __esm({
         super();
         this.text = text instanceof XdrString ? text : new XdrString(text);
       }
+      /**
+       * Decodes `text` leniently: invalid bytes become U+FFFD, so a
+       * value rebuilt from this string can differ on the wire. Use
+       * `text` to keep the bytes.
+       */
       get value() {
         return this.text.toString();
       }
@@ -6302,10 +6390,10 @@ var init_memo = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/crypto-key-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/crypto-key-type.js
 var CryptoKeyType;
 var init_crypto_key_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/crypto-key-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/crypto-key-type.js"() {
     init_js_xdr();
     init_enum_value();
     CryptoKeyType = class _CryptoKeyType extends EnumValue {
@@ -6348,10 +6436,10 @@ var init_crypto_key_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-account-med25519.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-account-med25519.js
 var MuxedAccountMed25519;
 var init_muxed_account_med25519 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-account-med25519.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-account-med25519.js"() {
     init_js_xdr();
     init_xdr_value();
     init_uint256_bytes();
@@ -6386,10 +6474,10 @@ var init_muxed_account_med25519 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-account.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-account.js
 var MuxedAccountBase, MuxedAccountEd25519, MuxedAccountMuxedEd25519, MuxedAccount;
 var init_muxed_account = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-account.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-account.js"() {
     init_js_xdr();
     init_xdr_value();
     init_crypto_key_type();
@@ -6478,10 +6566,10 @@ var init_muxed_account = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-type.js
 var OperationType;
 var init_operation_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-type.js"() {
     init_js_xdr();
     init_enum_value();
     OperationType = class _OperationType extends EnumValue {
@@ -6601,10 +6689,10 @@ var init_operation_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-op.js
 var CreateAccountOp;
 var init_create_account_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -6639,10 +6727,10 @@ var init_create_account_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-op.js
 var PaymentOp;
 var init_payment_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_muxed_account();
@@ -6680,10 +6768,10 @@ var init_payment_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-op.js
 var PathPaymentStrictReceiveOp;
 var init_path_payment_strict_receive_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset();
@@ -6739,10 +6827,10 @@ var init_path_payment_strict_receive_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/price.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/price.js
 var Price;
 var init_price = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/price.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/price.js"() {
     init_js_xdr();
     init_xdr_value();
     Price = class _Price extends XdrValue {
@@ -6773,10 +6861,10 @@ var init_price = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-op.js
 var ManageSellOfferOp;
 var init_manage_sell_offer_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset();
@@ -6827,10 +6915,10 @@ var init_manage_sell_offer_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-passive-sell-offer-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-passive-sell-offer-op.js
 var CreatePassiveSellOfferOp;
 var init_create_passive_sell_offer_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-passive-sell-offer-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-passive-sell-offer-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset();
@@ -6876,10 +6964,10 @@ var init_create_passive_sell_offer_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-op.js
 var SetOptionsOp;
 var init_set_options_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -6948,10 +7036,10 @@ var init_set_options_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-type.js
 var LiquidityPoolType;
 var init_liquidity_pool_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-type.js"() {
     init_js_xdr();
     init_enum_value();
     LiquidityPoolType = class _LiquidityPoolType extends EnumValue {
@@ -6980,10 +7068,10 @@ var init_liquidity_pool_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-constant-product-parameters.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-constant-product-parameters.js
 var LiquidityPoolConstantProductParameters;
 var init_liquidity_pool_constant_product_parameters = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-constant-product-parameters.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-constant-product-parameters.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset();
@@ -7020,10 +7108,10 @@ var init_liquidity_pool_constant_product_parameters = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-parameters.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-parameters.js
 var LiquidityPoolParametersBase, LiquidityPoolParametersLiquidityPoolConstantProduct, LiquidityPoolParameters;
 var init_liquidity_pool_parameters = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-parameters.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-parameters.js"() {
     init_js_xdr();
     init_xdr_value();
     init_liquidity_pool_type();
@@ -7099,10 +7187,10 @@ var init_liquidity_pool_parameters = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-asset.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-asset.js
 var ChangeTrustAssetBase, ChangeTrustAssetNative, ChangeTrustAssetCreditAlphanum4, ChangeTrustAssetCreditAlphanum12, ChangeTrustAssetPoolShare, ChangeTrustAsset;
 var init_change_trust_asset = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-asset.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-asset.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset_type();
@@ -7240,10 +7328,10 @@ var init_change_trust_asset = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-op.js
 var ChangeTrustOp;
 var init_change_trust_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_change_trust_asset();
@@ -7275,10 +7363,10 @@ var init_change_trust_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-value.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-value.js
 var DataValue;
 var init_data_value = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-value.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-value.js"() {
     init_js_xdr();
     init_bytes_value();
     DataValue = class _DataValue extends BytesValue {
@@ -7291,10 +7379,10 @@ var init_data_value = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-op.js
 var ManageDataOp;
 var init_manage_data_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -7327,10 +7415,10 @@ var init_manage_data_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-op.js
 var BumpSequenceOp;
 var init_bump_sequence_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-op.js"() {
     init_js_xdr();
     init_xdr_value();
     BumpSequenceOp = class _BumpSequenceOp extends XdrValue {
@@ -7359,10 +7447,10 @@ var init_bump_sequence_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-op.js
 var ManageBuyOfferOp;
 var init_manage_buy_offer_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset();
@@ -7413,10 +7501,10 @@ var init_manage_buy_offer_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-op.js
 var PathPaymentStrictSendOp;
 var init_path_payment_strict_send_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset();
@@ -7472,10 +7560,10 @@ var init_path_payment_strict_send_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant-type.js
 var ClaimantType;
 var init_claimant_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant-type.js"() {
     init_js_xdr();
     init_enum_value();
     ClaimantType = class _ClaimantType extends EnumValue {
@@ -7501,10 +7589,10 @@ var init_claimant_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-predicate-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-predicate-type.js
 var ClaimPredicateType;
 var init_claim_predicate_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-predicate-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-predicate-type.js"() {
     init_js_xdr();
     init_enum_value();
     ClaimPredicateType = class _ClaimPredicateType extends EnumValue {
@@ -7561,10 +7649,10 @@ var init_claim_predicate_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-predicate.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-predicate.js
 var ClaimPredicateBase, ClaimPredicateUnconditional, ClaimPredicateAnd, ClaimPredicateOr, ClaimPredicateNot, ClaimPredicateBeforeAbsoluteTime, ClaimPredicateBeforeRelativeTime, ClaimPredicate;
 var init_claim_predicate = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-predicate.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-predicate.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claim_predicate_type();
@@ -7768,10 +7856,10 @@ var init_claim_predicate = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant-v0.js
 var ClaimantV0;
 var init_claimant_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -7804,10 +7892,10 @@ var init_claimant_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant.js
 var ClaimantBase, ClaimantV0Arm, Claimant$1;
 var init_claimant = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimant.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claimant_type();
@@ -7865,10 +7953,10 @@ var init_claimant = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-op.js
 var CreateClaimableBalanceOp;
 var init_create_claimable_balance_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset();
@@ -7909,10 +7997,10 @@ var init_create_claimable_balance_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-id-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-id-type.js
 var ClaimableBalanceIdType;
 var init_claimable_balance_id_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-id-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-id-type.js"() {
     init_js_xdr();
     init_enum_value();
     ClaimableBalanceIdType = class _ClaimableBalanceIdType extends EnumValue {
@@ -7941,10 +8029,10 @@ var init_claimable_balance_id_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-id.js
 var ClaimableBalanceIdBase, ClaimableBalanceIdV0, ClaimableBalanceId;
 var init_claimable_balance_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-id.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claimable_balance_id_type();
@@ -8005,10 +8093,10 @@ var init_claimable_balance_id = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-op.js
 var ClaimClaimableBalanceOp;
 var init_claim_claimable_balance_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claimable_balance_id();
@@ -8038,10 +8126,10 @@ var init_claim_claimable_balance_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-op.js
 var BeginSponsoringFutureReservesOp;
 var init_begin_sponsoring_future_reserves_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -8071,10 +8159,10 @@ var init_begin_sponsoring_future_reserves_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-type.js
 var RevokeSponsorshipType;
 var init_revoke_sponsorship_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-type.js"() {
     init_js_xdr();
     init_enum_value();
     RevokeSponsorshipType = class _RevokeSponsorshipType extends EnumValue {
@@ -8111,10 +8199,10 @@ var init_revoke_sponsorship_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-type.js
 var LedgerEntryType;
 var init_ledger_entry_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-type.js"() {
     init_js_xdr();
     init_enum_value();
     LedgerEntryType = class _LedgerEntryType extends EnumValue {
@@ -8158,10 +8246,10 @@ var init_ledger_entry_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-account.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-account.js
 var LedgerKeyAccount;
 var init_ledger_key_account = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-account.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-account.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -8191,10 +8279,10 @@ var init_ledger_key_account = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/pool-id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/pool-id.js
 var PoolId;
 var init_pool_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/pool-id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/pool-id.js"() {
     init_js_xdr();
     init_bytes_value();
     PoolId = class _PoolId extends BytesValue {
@@ -8208,10 +8296,10 @@ var init_pool_id = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-asset.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-asset.js
 var TrustLineAssetBase, TrustLineAssetNative, TrustLineAssetCreditAlphanum4, TrustLineAssetCreditAlphanum12, TrustLineAssetPoolShare, TrustLineAsset;
 var init_trust_line_asset = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-asset.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-asset.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset_type();
@@ -8345,10 +8433,10 @@ var init_trust_line_asset = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-trust-line.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-trust-line.js
 var LedgerKeyTrustLine;
 var init_ledger_key_trust_line = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-trust-line.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-trust-line.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -8384,10 +8472,10 @@ var init_ledger_key_trust_line = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-offer.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-offer.js
 var LedgerKeyOffer;
 var init_ledger_key_offer = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-offer.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-offer.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -8422,10 +8510,10 @@ var init_ledger_key_offer = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-data.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-data.js
 var LedgerKeyData;
 var init_ledger_key_data = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-data.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-data.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -8458,10 +8546,10 @@ var init_ledger_key_data = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-claimable-balance.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-claimable-balance.js
 var LedgerKeyClaimableBalance;
 var init_ledger_key_claimable_balance = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-claimable-balance.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-claimable-balance.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claimable_balance_id();
@@ -8491,10 +8579,10 @@ var init_ledger_key_claimable_balance = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-liquidity-pool.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-liquidity-pool.js
 var LedgerKeyLiquidityPool;
 var init_ledger_key_liquidity_pool = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-liquidity-pool.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-liquidity-pool.js"() {
     init_js_xdr();
     init_xdr_value();
     init_pool_id();
@@ -8524,10 +8612,10 @@ var init_ledger_key_liquidity_pool = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-address-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-address-type.js
 var ScAddressType;
 var init_sc_address_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-address-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-address-type.js"() {
     init_js_xdr();
     init_enum_value();
     ScAddressType = class _ScAddressType extends EnumValue {
@@ -8551,13 +8639,18 @@ var init_sc_address_type = __esm({
         "scAddressTypeLiquidityPool",
         4
       );
+      static scAddressTypeMuxedContract = new _ScAddressType(
+        "scAddressTypeMuxedContract",
+        5
+      );
       static schema = withMemberPrefix(
         enumType("ScAddressType", {
           scAddressTypeAccount: 0,
           scAddressTypeContract: 1,
           scAddressTypeMuxedAccount: 2,
           scAddressTypeClaimableBalance: 3,
-          scAddressTypeLiquidityPool: 4
+          scAddressTypeLiquidityPool: 4,
+          scAddressTypeMuxedContract: 5
         }),
         "scAddressType"
       );
@@ -8579,10 +8672,10 @@ var init_sc_address_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id.js
 var ContractId;
 var init_contract_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id.js"() {
     init_js_xdr();
     init_bytes_value();
     ContractId = class _ContractId extends BytesValue {
@@ -8596,10 +8689,10 @@ var init_contract_id = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-ed25519-account.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-ed25519-account.js
 var MuxedEd25519Account;
 var init_muxed_ed25519_account = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-ed25519-account.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-ed25519-account.js"() {
     init_js_xdr();
     init_xdr_value();
     init_uint256_bytes();
@@ -8634,10 +8727,45 @@ var init_muxed_ed25519_account = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-address.js
-var ScAddressBase, ScAddressAccount, ScAddressContract, ScAddressMuxedAccount, ScAddressClaimableBalance, ScAddressLiquidityPool, ScAddress;
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-contract.js
+var MuxedContract;
+var init_muxed_contract = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/muxed-contract.js"() {
+    init_js_xdr();
+    init_xdr_value();
+    init_contract_id();
+    MuxedContract = class _MuxedContract extends XdrValue {
+      id;
+      contractId;
+      static schema = struct("MuxedContract", {
+        id: uint642(),
+        contractId: ContractId.schema
+      });
+      constructor(input3) {
+        super();
+        this.id = input3.id;
+        this.contractId = input3.contractId;
+      }
+      toXdrObject() {
+        return {
+          id: this.id,
+          contractId: this.contractId.toXdrObject()
+        };
+      }
+      static fromXdrObject(wire) {
+        return new _MuxedContract({
+          id: wire.id,
+          contractId: ContractId.fromXdrObject(wire.contractId)
+        });
+      }
+    };
+  }
+});
+
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-address.js
+var ScAddressBase, ScAddressAccount, ScAddressContract, ScAddressMuxedAccount, ScAddressClaimableBalance, ScAddressLiquidityPool, ScAddressMuxedContract, ScAddress;
 var init_sc_address = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-address.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-address.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_address_type();
@@ -8646,6 +8774,7 @@ var init_sc_address = __esm({
     init_muxed_ed25519_account();
     init_claimable_balance_id();
     init_pool_id();
+    init_muxed_contract();
     ScAddressBase = class _ScAddressBase extends XdrValue {
       constructor() {
         super();
@@ -8674,6 +8803,11 @@ var init_sc_address = __esm({
             "scAddressTypeLiquidityPool",
             4,
             field("liquidityPoolId", PoolId.schema)
+          ),
+          case_(
+            "scAddressTypeMuxedContract",
+            5,
+            field("muxedContract", MuxedContract.schema)
           )
         ]
       });
@@ -8692,6 +8826,9 @@ var init_sc_address = __esm({
       static scAddressTypeLiquidityPool(liquidityPoolId) {
         return new ScAddressLiquidityPool(liquidityPoolId);
       }
+      static scAddressTypeMuxedContract(muxedContract) {
+        return new ScAddressMuxedContract(muxedContract);
+      }
       static fromXdrObject(wire) {
         switch (wire.type) {
           case 0:
@@ -8709,6 +8846,10 @@ var init_sc_address = __esm({
           case 4:
             return new ScAddressLiquidityPool(
               PoolId.fromXdrObject(wire.liquidityPoolId)
+            );
+          case 5:
+            return new ScAddressMuxedContract(
+              MuxedContract.fromXdrObject(wire.muxedContract)
             );
         }
         throw new XdrError(
@@ -8798,14 +8939,28 @@ var init_sc_address = __esm({
         return { type: 4, liquidityPoolId: this.liquidityPoolId.toXdrObject() };
       }
     };
+    ScAddressMuxedContract = class extends ScAddressBase {
+      type = "scAddressTypeMuxedContract";
+      muxedContract;
+      constructor(muxedContract) {
+        super();
+        this.muxedContract = muxedContract;
+      }
+      get value() {
+        return this.muxedContract;
+      }
+      toXdrObject() {
+        return { type: 5, muxedContract: this.muxedContract.toXdrObject() };
+      }
+    };
     ScAddress = ScAddressBase;
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable-type.js
 var ContractExecutableType;
 var init_contract_executable_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable-type.js"() {
     init_js_xdr();
     init_enum_value();
     ContractExecutableType = class _ContractExecutableType extends EnumValue {
@@ -8847,10 +9002,10 @@ var init_contract_executable_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable-external-ref.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable-external-ref.js
 var ContractExecutableExternalRef;
 var init_contract_executable_external_ref = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable-external-ref.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable-external-ref.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -8886,10 +9041,10 @@ var init_contract_executable_external_ref = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable.js
 var ContractExecutableBase, ContractExecutableWasm, ContractExecutableStellarAsset, ContractExecutableExternalRefArm, ContractExecutable;
 var init_contract_executable = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-executable.js"() {
     init_js_xdr();
     init_xdr_value();
     init_contract_executable_type();
@@ -8994,10 +9149,10 @@ var init_contract_executable = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-val-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-val-type.js
 var ScValType;
 var init_sc_val_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-val-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-val-type.js"() {
     init_js_xdr();
     init_enum_value();
     ScValType = class _ScValType extends EnumValue {
@@ -9071,10 +9226,10 @@ var init_sc_val_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error-type.js
 var ScErrorType;
 var init_sc_error_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error-type.js"() {
     init_js_xdr();
     init_enum_value();
     ScErrorType = class _ScErrorType extends EnumValue {
@@ -9116,10 +9271,10 @@ var init_sc_error_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error-code.js
 var ScErrorCode;
 var init_sc_error_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error-code.js"() {
     init_js_xdr();
     init_enum_value();
     ScErrorCode = class _ScErrorCode extends EnumValue {
@@ -9161,10 +9316,10 @@ var init_sc_error_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error.js
 var ScErrorBase, ScErrorContract, ScErrorWasmVm, ScErrorContext, ScErrorStorage, ScErrorObject, ScErrorCrypto, ScErrorEvents, ScErrorBudget, ScErrorValue, ScErrorAuth, ScError;
 var init_sc_error = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-error.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_error_type();
@@ -9404,10 +9559,10 @@ var init_sc_error = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint128-parts.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint128-parts.js
 var Uint128Parts;
 var init_uint128_parts = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint128-parts.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint128-parts.js"() {
     init_js_xdr();
     init_xdr_value();
     Uint128Parts = class _Uint128Parts extends XdrValue {
@@ -9438,10 +9593,10 @@ var init_uint128_parts = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/int128-parts.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/int128-parts.js
 var Int128Parts;
 var init_int128_parts = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/int128-parts.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/int128-parts.js"() {
     init_js_xdr();
     init_xdr_value();
     Int128Parts = class _Int128Parts extends XdrValue {
@@ -9472,10 +9627,10 @@ var init_int128_parts = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint256-parts.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint256-parts.js
 var Uint256Parts;
 var init_uint256_parts = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint256-parts.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/uint256-parts.js"() {
     init_js_xdr();
     init_xdr_value();
     Uint256Parts = class _Uint256Parts extends XdrValue {
@@ -9516,10 +9671,10 @@ var init_uint256_parts = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/int256-parts.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/int256-parts.js
 var Int256Parts;
 var init_int256_parts = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/int256-parts.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/int256-parts.js"() {
     init_js_xdr();
     init_xdr_value();
     Int256Parts = class _Int256Parts extends XdrValue {
@@ -9560,10 +9715,10 @@ var init_int256_parts = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-bytes.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-bytes.js
 var ScBytes;
 var init_sc_bytes = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-bytes.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-bytes.js"() {
     init_js_xdr();
     init_bytes_value();
     ScBytes = class _ScBytes extends BytesValue {
@@ -9576,10 +9731,10 @@ var init_sc_bytes = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-nonce-key.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-nonce-key.js
 var ScNonceKey;
 var init_sc_nonce_key = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-nonce-key.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-nonce-key.js"() {
     init_js_xdr();
     init_xdr_value();
     ScNonceKey = class _ScNonceKey extends XdrValue {
@@ -9605,10 +9760,10 @@ var init_sc_nonce_key = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-val.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-val.js
 var ScContractInstance, ScMapEntry, ScValBase, ScValBool, ScValVoid, ScValError, ScValU32, ScValI32, ScValU64, ScValI64, ScValTimepoint, ScValDuration, ScValU128, ScValI128, ScValU256, ScValI256, ScValBytes, ScValString, ScValSymbol, ScValVec, ScValMap, ScValAddress, ScValContractInstance, ScValLedgerKeyContractInstance, ScValLedgerKeyNonce, ScValExecutableTag, ScVal;
 var init_sc_val = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-val.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-val.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -10088,6 +10243,11 @@ var init_sc_val = __esm({
         super();
         this.str = str instanceof XdrString ? str : new XdrString(str);
       }
+      /**
+       * Decodes `str` leniently: invalid bytes become U+FFFD, so a
+       * value rebuilt from this string can differ on the wire. Use
+       * `str` to keep the bytes.
+       */
       get value() {
         return this.str.toString();
       }
@@ -10102,6 +10262,11 @@ var init_sc_val = __esm({
         super();
         this.sym = sym instanceof XdrString ? sym : new XdrString(sym);
       }
+      /**
+       * Decodes `sym` leniently: invalid bytes become U+FFFD, so a
+       * value rebuilt from this string can differ on the wire. Use
+       * `sym` to keep the bytes.
+       */
       get value() {
         return this.sym.toString();
       }
@@ -10201,6 +10366,11 @@ var init_sc_val = __esm({
         super();
         this.executableTag = executableTag instanceof XdrString ? executableTag : new XdrString(executableTag);
       }
+      /**
+       * Decodes `executableTag` leniently: invalid bytes become U+FFFD, so a
+       * value rebuilt from this string can differ on the wire. Use
+       * `executableTag` to keep the bytes.
+       */
       get value() {
         return this.executableTag.toString();
       }
@@ -10212,10 +10382,10 @@ var init_sc_val = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-data-durability.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-data-durability.js
 var ContractDataDurability;
 var init_contract_data_durability = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-data-durability.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-data-durability.js"() {
     init_js_xdr();
     init_enum_value();
     ContractDataDurability = class _ContractDataDurability extends EnumValue {
@@ -10243,10 +10413,10 @@ var init_contract_data_durability = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-contract-data.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-contract-data.js
 var LedgerKeyContractData;
 var init_ledger_key_contract_data = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-contract-data.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-contract-data.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_address();
@@ -10288,10 +10458,10 @@ var init_ledger_key_contract_data = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-contract-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-contract-code.js
 var LedgerKeyContractCode;
 var init_ledger_key_contract_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-contract-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-contract-code.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -10321,10 +10491,10 @@ var init_ledger_key_contract_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-id.js
 var ConfigSettingId;
 var init_config_setting_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-id.js"() {
     init_js_xdr();
     init_enum_value();
     ConfigSettingId = class _ConfigSettingId extends EnumValue {
@@ -10450,10 +10620,10 @@ var init_config_setting_id = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-config-setting.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-config-setting.js
 var LedgerKeyConfigSetting;
 var init_ledger_key_config_setting = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-config-setting.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-config-setting.js"() {
     init_js_xdr();
     init_xdr_value();
     init_config_setting_id();
@@ -10483,10 +10653,10 @@ var init_ledger_key_config_setting = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-ttl.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-ttl.js
 var LedgerKeyTtl;
 var init_ledger_key_ttl = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-ttl.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key-ttl.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -10513,10 +10683,10 @@ var init_ledger_key_ttl = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key.js
 var LedgerKeyBase, LedgerKeyAccountArm, LedgerKeyTrustline, LedgerKeyOfferArm, LedgerKeyDataArm, LedgerKeyClaimableBalanceArm, LedgerKeyLiquidityPoolArm, LedgerKeyContractDataArm, LedgerKeyContractCodeArm, LedgerKeyConfigSettingArm, LedgerKeyTtlArm, LedgerKey;
 var init_ledger_key = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-key.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_entry_type();
@@ -10799,10 +10969,10 @@ var init_ledger_key = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-op-signer.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-op-signer.js
 var RevokeSponsorshipOpSigner;
 var init_revoke_sponsorship_op_signer = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-op-signer.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-op-signer.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -10838,10 +11008,10 @@ var init_revoke_sponsorship_op_signer = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-op.js
 var RevokeSponsorshipOpBase, RevokeSponsorshipOpLedgerEntry, RevokeSponsorshipOpSignerArm, RevokeSponsorshipOp;
 var init_revoke_sponsorship_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_revoke_sponsorship_type();
@@ -10937,10 +11107,10 @@ var init_revoke_sponsorship_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-op.js
 var ClawbackOp;
 var init_clawback_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_asset();
@@ -10978,10 +11148,10 @@ var init_clawback_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-op.js
 var ClawbackClaimableBalanceOp;
 var init_clawback_claimable_balance_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claimable_balance_id();
@@ -11011,10 +11181,10 @@ var init_clawback_claimable_balance_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-op.js
 var SetTrustLineFlagsOp;
 var init_set_trust_line_flags_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -11060,10 +11230,10 @@ var init_set_trust_line_flags_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-op.js
 var LiquidityPoolDepositOp;
 var init_liquidity_pool_deposit_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_pool_id();
@@ -11114,10 +11284,10 @@ var init_liquidity_pool_deposit_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-op.js
 var LiquidityPoolWithdrawOp;
 var init_liquidity_pool_withdraw_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_pool_id();
@@ -11162,10 +11332,10 @@ var init_liquidity_pool_withdraw_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/host-function-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/host-function-type.js
 var HostFunctionType;
 var init_host_function_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/host-function-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/host-function-type.js"() {
     init_js_xdr();
     init_enum_value();
     HostFunctionType = class _HostFunctionType extends EnumValue {
@@ -11212,10 +11382,10 @@ var init_host_function_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-contract-args.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-contract-args.js
 var InvokeContractArgs;
 var init_invoke_contract_args = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-contract-args.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-contract-args.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -11257,10 +11427,10 @@ var init_invoke_contract_args = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage-type.js
 var ContractIdPreimageType;
 var init_contract_id_preimage_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage-type.js"() {
     init_js_xdr();
     init_enum_value();
     ContractIdPreimageType = class _ContractIdPreimageType extends EnumValue {
@@ -11297,10 +11467,10 @@ var init_contract_id_preimage_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage-from-address.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage-from-address.js
 var ContractIdPreimageFromAddress;
 var init_contract_id_preimage_from_address = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage-from-address.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage-from-address.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_address();
@@ -11336,10 +11506,10 @@ var init_contract_id_preimage_from_address = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage.js
 var ContractIdPreimageBase, ContractIdPreimageAddress, ContractIdPreimageAsset, ContractIdPreimage;
 var init_contract_id_preimage = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-id-preimage.js"() {
     init_js_xdr();
     init_xdr_value();
     init_contract_id_preimage_type();
@@ -11433,10 +11603,10 @@ var init_contract_id_preimage = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-contract-args.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-contract-args.js
 var CreateContractArgs;
 var init_create_contract_args = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-contract-args.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-contract-args.js"() {
     init_js_xdr();
     init_xdr_value();
     init_contract_id_preimage();
@@ -11474,10 +11644,10 @@ var init_create_contract_args = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-contract-args-v2.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-contract-args-v2.js
 var CreateContractArgsV2;
 var init_create_contract_args_v2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-contract-args-v2.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-contract-args-v2.js"() {
     init_js_xdr();
     init_xdr_value();
     init_contract_id_preimage();
@@ -11521,10 +11691,10 @@ var init_create_contract_args_v2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/host-function.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/host-function.js
 var HostFunctionBase, HostFunctionInvokeContract, HostFunctionCreateContract, HostFunctionUploadContractWasm, HostFunctionCreateContractV2, HostFunction;
 var init_host_function = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/host-function.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/host-function.js"() {
     init_js_xdr();
     init_xdr_value();
     init_host_function_type();
@@ -11668,10 +11838,10 @@ var init_host_function = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-credentials-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-credentials-type.js
 var SorobanCredentialsType;
 var init_soroban_credentials_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-credentials-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-credentials-type.js"() {
     init_js_xdr();
     init_enum_value();
     SorobanCredentialsType = class _SorobanCredentialsType extends EnumValue {
@@ -11715,10 +11885,10 @@ var init_soroban_credentials_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-address-credentials.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-address-credentials.js
 var SorobanAddressCredentials;
 var init_soroban_address_credentials = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-address-credentials.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-address-credentials.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_address();
@@ -11764,10 +11934,10 @@ var init_soroban_address_credentials = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-delegate-signature.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-delegate-signature.js
 var SorobanDelegateSignature;
 var init_soroban_delegate_signature = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-delegate-signature.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-delegate-signature.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_address();
@@ -11813,10 +11983,10 @@ var init_soroban_delegate_signature = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-address-credentials-with-delegates.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-address-credentials-with-delegates.js
 var SorobanAddressCredentialsWithDelegates;
 var init_soroban_address_credentials_with_delegates = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-address-credentials-with-delegates.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-address-credentials-with-delegates.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_address_credentials();
@@ -11853,10 +12023,10 @@ var init_soroban_address_credentials_with_delegates = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-credentials.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-credentials.js
 var SorobanCredentialsBase, SorobanCredentialsSourceAccount, SorobanCredentialsAddress, SorobanCredentialsAddressV2, SorobanCredentialsAddressWithDelegates, SorobanCredentials;
 var init_soroban_credentials = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-credentials.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-credentials.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_credentials_type();
@@ -12001,10 +12171,10 @@ var init_soroban_credentials = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-function-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-function-type.js
 var SorobanAuthorizedFunctionType;
 var init_soroban_authorized_function_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-function-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-function-type.js"() {
     init_js_xdr();
     init_enum_value();
     SorobanAuthorizedFunctionType = class _SorobanAuthorizedFunctionType extends EnumValue {
@@ -12050,10 +12220,10 @@ var init_soroban_authorized_function_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-function.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-function.js
 var SorobanAuthorizedFunctionBase, SorobanAuthorizedFunctionContractFn, SorobanAuthorizedFunctionCreateContractHostFn, SorobanAuthorizedFunctionCreateContractV2HostFn, SorobanAuthorizedFunction;
 var init_soroban_authorized_function = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-function.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-function.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_authorized_function_type();
@@ -12186,10 +12356,10 @@ var init_soroban_authorized_function = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-invocation.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-invocation.js
 var SorobanAuthorizedInvocation;
 var init_soroban_authorized_invocation = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-invocation.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorized-invocation.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_authorized_function();
@@ -12229,10 +12399,10 @@ var init_soroban_authorized_invocation = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorization-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorization-entry.js
 var SorobanAuthorizationEntry;
 var init_soroban_authorization_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorization-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-authorization-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_credentials();
@@ -12270,10 +12440,10 @@ var init_soroban_authorization_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-op.js
 var InvokeHostFunctionOp;
 var init_invoke_host_function_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_host_function();
@@ -12309,10 +12479,10 @@ var init_invoke_host_function_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-op.js
 var ExtendFootprintTtlOp;
 var init_extend_footprint_ttl_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -12347,10 +12517,10 @@ var init_extend_footprint_ttl_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-op.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-op.js
 var RestoreFootprintOp;
 var init_restore_footprint_op = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-op.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-op.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -12380,10 +12550,10 @@ var init_restore_footprint_op = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-body.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-body.js
 var OperationBodyBase, OperationBodyCreateAccount, OperationBodyPayment, OperationBodyPathPaymentStrictReceive, OperationBodyManageSellOffer, OperationBodyCreatePassiveSellOffer, OperationBodySetOptions, OperationBodyChangeTrust, OperationBodyAllowTrust, OperationBodyAccountMerge, OperationBodyInflation, OperationBodyManageData, OperationBodyBumpSequence, OperationBodyManageBuyOffer, OperationBodyPathPaymentStrictSend, OperationBodyCreateClaimableBalance, OperationBodyClaimClaimableBalance, OperationBodyBeginSponsoringFutureReserves, OperationBodyEndSponsoringFutureReserves, OperationBodyRevokeSponsorship, OperationBodyClawback, OperationBodyClawbackClaimableBalance, OperationBodySetTrustLineFlags, OperationBodyLiquidityPoolDeposit, OperationBodyLiquidityPoolWithdraw, OperationBodyInvokeHostFunction, OperationBodyExtendFootprintTtl, OperationBodyRestoreFootprint, OperationBody;
 var init_operation_body = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-body.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-body.js"() {
     init_js_xdr();
     init_xdr_value();
     init_operation_type();
@@ -13152,10 +13322,10 @@ var init_operation_body = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation.js
 var Operation;
 var init_operation = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation.js"() {
     init_js_xdr();
     init_xdr_value();
     init_muxed_account();
@@ -13188,10 +13358,10 @@ var init_operation = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0-ext.js
 var TransactionV0ExtBase, TransactionV0ExtV0, TransactionV0Ext;
 var init_transaction_v0_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     TransactionV0ExtBase = class _TransactionV0ExtBase extends XdrValue {
@@ -13246,10 +13416,10 @@ var init_transaction_v0_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0.js
 var TransactionV0;
 var init_transaction_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_uint256_bytes();
@@ -13312,10 +13482,10 @@ var init_transaction_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signature-hint.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signature-hint.js
 var SignatureHint;
 var init_signature_hint = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signature-hint.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signature-hint.js"() {
     init_js_xdr();
     init_bytes_value();
     SignatureHint = class _SignatureHint extends BytesValue {
@@ -13329,10 +13499,10 @@ var init_signature_hint = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/decorated-signature.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/decorated-signature.js
 var DecoratedSignature;
 var init_decorated_signature = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/decorated-signature.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/decorated-signature.js"() {
     init_js_xdr();
     init_xdr_value();
     init_signature_hint();
@@ -13368,10 +13538,10 @@ var init_decorated_signature = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0-envelope.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0-envelope.js
 var TransactionV0Envelope;
 var init_transaction_v0_envelope = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0-envelope.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v0-envelope.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_v0();
@@ -13409,10 +13579,10 @@ var init_transaction_v0_envelope = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/precondition-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/precondition-type.js
 var PreconditionType;
 var init_precondition_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/precondition-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/precondition-type.js"() {
     init_js_xdr();
     init_enum_value();
     PreconditionType = class _PreconditionType extends EnumValue {
@@ -13445,10 +13615,10 @@ var init_precondition_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-bounds.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-bounds.js
 var LedgerBounds;
 var init_ledger_bounds = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-bounds.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-bounds.js"() {
     init_js_xdr();
     init_xdr_value();
     LedgerBounds = class _LedgerBounds extends XdrValue {
@@ -13479,10 +13649,10 @@ var init_ledger_bounds = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/preconditions-v2.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/preconditions-v2.js
 var PreconditionsV2;
 var init_preconditions_v2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/preconditions-v2.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/preconditions-v2.js"() {
     init_js_xdr();
     init_xdr_value();
     init_time_bounds();
@@ -13539,10 +13709,10 @@ var init_preconditions_v2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/preconditions.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/preconditions.js
 var PreconditionsBase, PreconditionsNone, PreconditionsTime, PreconditionsV2Arm, Preconditions;
 var init_preconditions = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/preconditions.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/preconditions.js"() {
     init_js_xdr();
     init_xdr_value();
     init_precondition_type();
@@ -13638,10 +13808,10 @@ var init_preconditions = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-resources-ext-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-resources-ext-v0.js
 var SorobanResourcesExtV0;
 var init_soroban_resources_ext_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-resources-ext-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-resources-ext-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     SorobanResourcesExtV0 = class _SorobanResourcesExtV0 extends XdrValue {
@@ -13670,10 +13840,10 @@ var init_soroban_resources_ext_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-data-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-data-ext.js
 var SorobanTransactionDataExtBase, SorobanTransactionDataExtV0, SorobanTransactionDataExtResourceExt, SorobanTransactionDataExt;
 var init_soroban_transaction_data_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-data-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-data-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_resources_ext_v0();
@@ -13757,10 +13927,10 @@ var init_soroban_transaction_data_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-footprint.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-footprint.js
 var LedgerFootprint;
 var init_ledger_footprint = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-footprint.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-footprint.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_key();
@@ -13795,10 +13965,10 @@ var init_ledger_footprint = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-resources.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-resources.js
 var SorobanResources;
 var init_soroban_resources = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-resources.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-resources.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_footprint();
@@ -13843,10 +14013,10 @@ var init_soroban_resources = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-data.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-data.js
 var SorobanTransactionData;
 var init_soroban_transaction_data = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-data.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-data.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_transaction_data_ext();
@@ -13887,10 +14057,10 @@ var init_soroban_transaction_data = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-ext.js
 var TransactionExtBase, TransactionExtV0, TransactionExtSorobanData, TransactionExt;
 var init_transaction_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_transaction_data();
@@ -13974,10 +14144,10 @@ var init_transaction_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction.js
 var Transaction$1;
 var init_transaction = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction.js"() {
     init_js_xdr();
     init_xdr_value();
     init_muxed_account();
@@ -14038,10 +14208,10 @@ var init_transaction = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v1-envelope.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v1-envelope.js
 var TransactionV1Envelope;
 var init_transaction_v1_envelope = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v1-envelope.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-v1-envelope.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction();
@@ -14079,10 +14249,10 @@ var init_transaction_v1_envelope = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-inner-tx.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-inner-tx.js
 var FeeBumpTransactionInnerTxBase, FeeBumpTransactionInnerTxTx, FeeBumpTransactionInnerTx;
 var init_fee_bump_transaction_inner_tx = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-inner-tx.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-inner-tx.js"() {
     init_js_xdr();
     init_xdr_value();
     init_envelope_type();
@@ -14147,10 +14317,10 @@ var init_fee_bump_transaction_inner_tx = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-ext.js
 var FeeBumpTransactionExtBase, FeeBumpTransactionExtV0, FeeBumpTransactionExt;
 var init_fee_bump_transaction_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     FeeBumpTransactionExtBase = class _FeeBumpTransactionExtBase extends XdrValue {
@@ -14205,10 +14375,10 @@ var init_fee_bump_transaction_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction.js
 var FeeBumpTransaction$1;
 var init_fee_bump_transaction = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction.js"() {
     init_js_xdr();
     init_xdr_value();
     init_muxed_account();
@@ -14255,10 +14425,10 @@ var init_fee_bump_transaction = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-envelope.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-envelope.js
 var FeeBumpTransactionEnvelope;
 var init_fee_bump_transaction_envelope = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-envelope.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/fee-bump-transaction-envelope.js"() {
     init_js_xdr();
     init_xdr_value();
     init_fee_bump_transaction();
@@ -14296,10 +14466,10 @@ var init_fee_bump_transaction_envelope = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-envelope.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-envelope.js
 var TransactionEnvelopeBase, TransactionEnvelopeTxV0, TransactionEnvelopeTx, TransactionEnvelopeTxFeeBump, TransactionEnvelope;
 var init_transaction_envelope = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-envelope.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-envelope.js"() {
     init_js_xdr();
     init_xdr_value();
     init_envelope_type();
@@ -14414,10 +14584,10 @@ var init_transaction_envelope = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-set.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-set.js
 var TransactionSet;
 var init_transaction_set = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-set.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-set.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -14453,10 +14623,10 @@ var init_transaction_set = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component-type.js
 var TxSetComponentType;
 var init_tx_set_component_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component-type.js"() {
     init_js_xdr();
     init_enum_value();
     TxSetComponentType = class _TxSetComponentType extends EnumValue {
@@ -14485,10 +14655,10 @@ var init_tx_set_component_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component-txs-maybe-discounted-fee.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component-txs-maybe-discounted-fee.js
 var TxSetComponentTxsMaybeDiscountedFee;
 var init_tx_set_component_txs_maybe_discounted_fee = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component-txs-maybe-discounted-fee.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component-txs-maybe-discounted-fee.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_envelope();
@@ -14520,10 +14690,10 @@ var init_tx_set_component_txs_maybe_discounted_fee = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component.js
 var TxSetComponentBase, TxSetComponentTxsetCompTxsMaybeDiscountedFee, TxSetComponent;
 var init_tx_set_component = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/tx-set-component.js"() {
     init_js_xdr();
     init_xdr_value();
     init_tx_set_component_type();
@@ -14602,10 +14772,10 @@ var init_tx_set_component = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/parallel-txs-component.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/parallel-txs-component.js
 var ParallelTxsComponent;
 var init_parallel_txs_component = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/parallel-txs-component.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/parallel-txs-component.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_envelope();
@@ -14650,10 +14820,10 @@ var init_parallel_txs_component = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-phase.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-phase.js
 var TransactionPhaseBase, TransactionPhaseV0Components, TransactionPhaseParallelTxsComponent, TransactionPhase;
 var init_transaction_phase = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-phase.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-phase.js"() {
     init_js_xdr();
     init_xdr_value();
     init_tx_set_component();
@@ -14758,10 +14928,10 @@ var init_transaction_phase = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-set-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-set-v1.js
 var TransactionSetV1;
 var init_transaction_set_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-set-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-set-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -14797,10 +14967,10 @@ var init_transaction_set_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/generalized-transaction-set.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/generalized-transaction-set.js
 var GeneralizedTransactionSetBase, GeneralizedTransactionSetV1TxSet, GeneralizedTransactionSet;
 var init_generalized_transaction_set = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/generalized-transaction-set.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/generalized-transaction-set.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_set_v1();
@@ -14863,10 +15033,10 @@ var init_generalized_transaction_set = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-message-command-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-message-command-type.js
 var SurveyMessageCommandType;
 var init_survey_message_command_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-message-command-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-message-command-type.js"() {
     init_js_xdr();
     init_enum_value();
     SurveyMessageCommandType = class _SurveyMessageCommandType extends EnumValue {
@@ -14899,10 +15069,10 @@ var init_survey_message_command_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-request-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-request-message.js
 var SurveyRequestMessage;
 var init_survey_request_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-request-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-request-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -14954,10 +15124,10 @@ var init_survey_request_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-request-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-request-message.js
 var TimeSlicedSurveyRequestMessage;
 var init_time_sliced_survey_request_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-request-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-request-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_survey_request_message();
@@ -15002,10 +15172,10 @@ var init_time_sliced_survey_request_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-request-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-request-message.js
 var SignedTimeSlicedSurveyRequestMessage;
 var init_signed_time_sliced_survey_request_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-request-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-request-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_signature();
@@ -15038,10 +15208,10 @@ var init_signed_time_sliced_survey_request_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/encrypted-body.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/encrypted-body.js
 var EncryptedBody;
 var init_encrypted_body = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/encrypted-body.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/encrypted-body.js"() {
     init_js_xdr();
     init_bytes_value();
     EncryptedBody = class _EncryptedBody extends BytesValue {
@@ -15054,10 +15224,10 @@ var init_encrypted_body = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-response-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-response-message.js
 var SurveyResponseMessage;
 var init_survey_response_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-response-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-response-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -15109,10 +15279,10 @@ var init_survey_response_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-response-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-response-message.js
 var TimeSlicedSurveyResponseMessage;
 var init_time_sliced_survey_response_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-response-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-response-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_survey_response_message();
@@ -15147,10 +15317,10 @@ var init_time_sliced_survey_response_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-response-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-response-message.js
 var SignedTimeSlicedSurveyResponseMessage;
 var init_signed_time_sliced_survey_response_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-response-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-response-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_signature();
@@ -15183,10 +15353,10 @@ var init_signed_time_sliced_survey_response_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-start-collecting-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-start-collecting-message.js
 var TimeSlicedSurveyStartCollectingMessage;
 var init_time_sliced_survey_start_collecting_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-start-collecting-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-start-collecting-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -15223,10 +15393,10 @@ var init_time_sliced_survey_start_collecting_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-start-collecting-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-start-collecting-message.js
 var SignedTimeSlicedSurveyStartCollectingMessage;
 var init_signed_time_sliced_survey_start_collecting_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-start-collecting-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-start-collecting-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_signature();
@@ -15261,10 +15431,10 @@ var init_signed_time_sliced_survey_start_collecting_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-stop-collecting-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-stop-collecting-message.js
 var TimeSlicedSurveyStopCollectingMessage;
 var init_time_sliced_survey_stop_collecting_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-stop-collecting-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-survey-stop-collecting-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -15301,10 +15471,10 @@ var init_time_sliced_survey_stop_collecting_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-stop-collecting-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-stop-collecting-message.js
 var SignedTimeSlicedSurveyStopCollectingMessage;
 var init_signed_time_sliced_survey_stop_collecting_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-stop-collecting-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/signed-time-sliced-survey-stop-collecting-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_signature();
@@ -15339,10 +15509,10 @@ var init_signed_time_sliced_survey_stop_collecting_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-quorum-set.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-quorum-set.js
 var ScpQuorumSet;
 var init_scp_quorum_set = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-quorum-set.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-quorum-set.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -15382,10 +15552,10 @@ var init_scp_quorum_set = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-type.js
 var ScpStatementType;
 var init_scp_statement_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-type.js"() {
     init_js_xdr();
     init_enum_value();
     ScpStatementType = class _ScpStatementType extends EnumValue {
@@ -15423,10 +15593,10 @@ var init_scp_statement_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/value.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/value.js
 var Value;
 var init_value = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/value.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/value.js"() {
     init_js_xdr();
     init_bytes_value();
     Value = class _Value extends BytesValue {
@@ -15439,10 +15609,10 @@ var init_value = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-ballot.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-ballot.js
 var ScpBallot;
 var init_scp_ballot = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-ballot.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-ballot.js"() {
     init_js_xdr();
     init_xdr_value();
     init_value();
@@ -15474,10 +15644,10 @@ var init_scp_ballot = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-prepare.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-prepare.js
 var ScpStatementPrepare;
 var init_scp_statement_prepare = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-prepare.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-prepare.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -15533,10 +15703,10 @@ var init_scp_statement_prepare = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-confirm.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-confirm.js
 var ScpStatementConfirm;
 var init_scp_statement_confirm = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-confirm.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-confirm.js"() {
     init_js_xdr();
     init_xdr_value();
     init_scp_ballot();
@@ -15587,10 +15757,10 @@ var init_scp_statement_confirm = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-externalize.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-externalize.js
 var ScpStatementExternalize;
 var init_scp_statement_externalize = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-externalize.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-externalize.js"() {
     init_js_xdr();
     init_xdr_value();
     init_scp_ballot();
@@ -15631,10 +15801,10 @@ var init_scp_statement_externalize = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-nomination.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-nomination.js
 var ScpNomination;
 var init_scp_nomination = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-nomination.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-nomination.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -15676,10 +15846,10 @@ var init_scp_nomination = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-pledges.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-pledges.js
 var ScpStatementPledgesBase, ScpStatementPledgesPrepare, ScpStatementPledgesConfirm, ScpStatementPledgesExternalize, ScpStatementPledgesNominate, ScpStatementPledges;
 var init_scp_statement_pledges = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-pledges.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement-pledges.js"() {
     init_js_xdr();
     init_xdr_value();
     init_scp_statement_type();
@@ -15817,10 +15987,10 @@ var init_scp_statement_pledges = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement.js
 var ScpStatement;
 var init_scp_statement = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-statement.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -15858,10 +16028,10 @@ var init_scp_statement = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-envelope.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-envelope.js
 var ScpEnvelope;
 var init_scp_envelope = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-envelope.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-envelope.js"() {
     init_js_xdr();
     init_xdr_value();
     init_scp_statement();
@@ -15894,10 +16064,10 @@ var init_scp_envelope = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/send-more.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/send-more.js
 var SendMore;
 var init_send_more = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/send-more.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/send-more.js"() {
     init_js_xdr();
     init_xdr_value();
     SendMore = class _SendMore extends XdrValue {
@@ -15923,10 +16093,10 @@ var init_send_more = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/send-more-extended.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/send-more-extended.js
 var SendMoreExtended;
 var init_send_more_extended = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/send-more-extended.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/send-more-extended.js"() {
     init_js_xdr();
     init_xdr_value();
     SendMoreExtended = class _SendMoreExtended extends XdrValue {
@@ -15960,10 +16130,10 @@ var init_send_more_extended = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/flood-advert.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/flood-advert.js
 var FloodAdvert;
 var init_flood_advert = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/flood-advert.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/flood-advert.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -15990,10 +16160,10 @@ var init_flood_advert = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/flood-demand.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/flood-demand.js
 var FloodDemand;
 var init_flood_demand = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/flood-demand.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/flood-demand.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -16020,10 +16190,10 @@ var init_flood_demand = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-message.js
 var StellarMessageBase, StellarMessageErrorMsg, StellarMessageHello, StellarMessageAuth, StellarMessageDontHave, StellarMessagePeers, StellarMessageGetTxSet, StellarMessageTxSet, StellarMessageGeneralizedTxSet, StellarMessageTransaction, StellarMessageTimeSlicedSurveyRequest, StellarMessageTimeSlicedSurveyResponse, StellarMessageTimeSlicedSurveyStartCollecting, StellarMessageTimeSlicedSurveyStopCollecting, StellarMessageGetScpQuorumset, StellarMessageScpQuorumset, StellarMessageScpMessage, StellarMessageGetScpState, StellarMessageSendMore, StellarMessageSendMoreExtended, StellarMessageFloodAdvert, StellarMessageFloodDemand, StellarMessage;
 var init_stellar_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_message_type();
@@ -16609,10 +16779,10 @@ var init_stellar_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hmac-sha256-mac.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hmac-sha256-mac.js
 var HmacSha256Mac;
 var init_hmac_sha256_mac = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hmac-sha256-mac.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hmac-sha256-mac.js"() {
     init_js_xdr();
     init_xdr_value();
     HmacSha256Mac = class _HmacSha256Mac extends XdrValue {
@@ -16638,10 +16808,10 @@ var init_hmac_sha256_mac = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/authenticated-message-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/authenticated-message-v0.js
 var AuthenticatedMessageV0;
 var init_authenticated_message_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/authenticated-message-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/authenticated-message-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_stellar_message();
@@ -16682,10 +16852,10 @@ var init_authenticated_message_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/authenticated-message.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/authenticated-message.js
 var AuthenticatedMessageBase, AuthenticatedMessageV0Arm, AuthenticatedMessage;
 var init_authenticated_message = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/authenticated-message.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/authenticated-message.js"() {
     init_js_xdr();
     init_xdr_value();
     init_authenticated_message_v0();
@@ -16748,10 +16918,10 @@ var init_authenticated_message = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-result-code.js
 var BeginSponsoringFutureReservesResultCode;
 var init_begin_sponsoring_future_reserves_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     BeginSponsoringFutureReservesResultCode = class _BeginSponsoringFutureReservesResultCode extends EnumValue {
@@ -16802,10 +16972,10 @@ var init_begin_sponsoring_future_reserves_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-result.js
 var BeginSponsoringFutureReservesResultBase, BeginSponsoringFutureReservesResultSuccess, BeginSponsoringFutureReservesResultMalformed, BeginSponsoringFutureReservesResultAlreadySponsored, BeginSponsoringFutureReservesResultRecursive, BeginSponsoringFutureReservesResult;
 var init_begin_sponsoring_future_reserves_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/begin-sponsoring-future-reserves-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_begin_sponsoring_future_reserves_result_code();
@@ -16905,10 +17075,10 @@ var init_begin_sponsoring_future_reserves_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/binary-fuse-filter-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/binary-fuse-filter-type.js
 var BinaryFuseFilterType;
 var init_binary_fuse_filter_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/binary-fuse-filter-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/binary-fuse-filter-type.js"() {
     init_js_xdr();
     init_enum_value();
     BinaryFuseFilterType = class _BinaryFuseFilterType extends EnumValue {
@@ -16950,10 +17120,10 @@ var init_binary_fuse_filter_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-entry-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-entry-type.js
 var BucketEntryType;
 var init_bucket_entry_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-entry-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-entry-type.js"() {
     init_js_xdr();
     init_enum_value();
     BucketEntryType = class _BucketEntryType extends EnumValue {
@@ -16985,10 +17155,10 @@ var init_bucket_entry_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-extension-v2-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-extension-v2-ext.js
 var TrustLineEntryExtensionV2ExtBase, TrustLineEntryExtensionV2ExtV0, TrustLineEntryExtensionV2Ext;
 var init_trust_line_entry_extension_v2_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-extension-v2-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-extension-v2-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     TrustLineEntryExtensionV2ExtBase = class _TrustLineEntryExtensionV2ExtBase extends XdrValue {
@@ -17043,10 +17213,10 @@ var init_trust_line_entry_extension_v2_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-extension-v2.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-extension-v2.js
 var TrustLineEntryExtensionV2;
 var init_trust_line_entry_extension_v2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-extension-v2.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-extension-v2.js"() {
     init_js_xdr();
     init_xdr_value();
     init_trust_line_entry_extension_v2_ext();
@@ -17081,10 +17251,10 @@ var init_trust_line_entry_extension_v2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-v1-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-v1-ext.js
 var TrustLineEntryV1ExtBase, TrustLineEntryV1ExtV0, TrustLineEntryV1ExtV2, TrustLineEntryV1Ext;
 var init_trust_line_entry_v1_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-v1-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-v1-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_trust_line_entry_extension_v2();
@@ -17164,10 +17334,10 @@ var init_trust_line_entry_v1_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-v1.js
 var TrustLineEntryV1;
 var init_trust_line_entry_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_liabilities();
@@ -17203,10 +17373,10 @@ var init_trust_line_entry_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-ext.js
 var TrustLineEntryExtBase, TrustLineEntryExtV0, TrustLineEntryExtV1, TrustLineEntryExt;
 var init_trust_line_entry_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_trust_line_entry_v1();
@@ -17284,10 +17454,10 @@ var init_trust_line_entry_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry.js
 var TrustLineEntry;
 var init_trust_line_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -17344,10 +17514,10 @@ var init_trust_line_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry-ext.js
 var OfferEntryExtBase, OfferEntryExtV0, OfferEntryExt;
 var init_offer_entry_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     OfferEntryExtBase = class _OfferEntryExtBase extends XdrValue {
@@ -17399,10 +17569,10 @@ var init_offer_entry_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry.js
 var OfferEntry;
 var init_offer_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -17467,10 +17637,10 @@ var init_offer_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-entry-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-entry-ext.js
 var DataEntryExtBase, DataEntryExtV0, DataEntryExt;
 var init_data_entry_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-entry-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-entry-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     DataEntryExtBase = class _DataEntryExtBase extends XdrValue {
@@ -17520,10 +17690,10 @@ var init_data_entry_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-entry.js
 var DataEntry;
 var init_data_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/data-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -17568,10 +17738,10 @@ var init_data_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-extension-v1-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-extension-v1-ext.js
 var ClaimableBalanceEntryExtensionV1ExtBase, ClaimableBalanceEntryExtensionV1ExtV0, ClaimableBalanceEntryExtensionV1Ext;
 var init_claimable_balance_entry_extension_v1_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-extension-v1-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-extension-v1-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     ClaimableBalanceEntryExtensionV1ExtBase = class _ClaimableBalanceEntryExtensionV1ExtBase extends XdrValue {
@@ -17623,10 +17793,10 @@ var init_claimable_balance_entry_extension_v1_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-extension-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-extension-v1.js
 var ClaimableBalanceEntryExtensionV1;
 var init_claimable_balance_entry_extension_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-extension-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-extension-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claimable_balance_entry_extension_v1_ext();
@@ -17658,10 +17828,10 @@ var init_claimable_balance_entry_extension_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-ext.js
 var ClaimableBalanceEntryExtBase, ClaimableBalanceEntryExtV0, ClaimableBalanceEntryExtV1, ClaimableBalanceEntryExt;
 var init_claimable_balance_entry_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claimable_balance_entry_extension_v1();
@@ -17741,10 +17911,10 @@ var init_claimable_balance_entry_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry.js
 var ClaimableBalanceEntry;
 var init_claimable_balance_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claimable_balance_id();
@@ -17797,10 +17967,10 @@ var init_claimable_balance_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry-constant-product.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry-constant-product.js
 var LiquidityPoolEntryConstantProduct;
 var init_liquidity_pool_entry_constant_product = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry-constant-product.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry-constant-product.js"() {
     init_js_xdr();
     init_xdr_value();
     init_liquidity_pool_constant_product_parameters();
@@ -17847,10 +18017,10 @@ var init_liquidity_pool_entry_constant_product = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry-body.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry-body.js
 var LiquidityPoolEntryBodyBase, LiquidityPoolEntryBodyLiquidityPoolConstantProduct, LiquidityPoolEntryBody;
 var init_liquidity_pool_entry_body = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry-body.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry-body.js"() {
     init_js_xdr();
     init_xdr_value();
     init_liquidity_pool_type();
@@ -17921,10 +18091,10 @@ var init_liquidity_pool_entry_body = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry.js
 var LiquidityPoolEntry;
 var init_liquidity_pool_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_pool_id();
@@ -17960,10 +18130,10 @@ var init_liquidity_pool_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-data-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-data-entry.js
 var ContractDataEntry;
 var init_contract_data_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-data-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-data-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -18016,10 +18186,10 @@ var init_contract_data_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-cost-inputs.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-cost-inputs.js
 var ContractCodeCostInputs;
 var init_contract_code_cost_inputs = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-cost-inputs.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-cost-inputs.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -18099,10 +18269,10 @@ var init_contract_code_cost_inputs = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry-v1.js
 var ContractCodeEntryV1;
 var init_contract_code_entry_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -18138,10 +18308,10 @@ var init_contract_code_entry_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry-ext.js
 var ContractCodeEntryExtBase, ContractCodeEntryExtV0, ContractCodeEntryExtV1, ContractCodeEntryExt;
 var init_contract_code_entry_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_contract_code_entry_v1();
@@ -18221,10 +18391,10 @@ var init_contract_code_entry_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry.js
 var ContractCodeEntry;
 var init_contract_code_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-code-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_contract_code_entry_ext();
@@ -18265,10 +18435,10 @@ var init_contract_code_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-compute-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-compute-v0.js
 var ConfigSettingContractComputeV0;
 var init_config_setting_contract_compute_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-compute-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-compute-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     ConfigSettingContractComputeV0 = class _ConfigSettingContractComputeV0 extends XdrValue {
@@ -18312,10 +18482,10 @@ var init_config_setting_contract_compute_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-ledger-cost-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-ledger-cost-v0.js
 var ConfigSettingContractLedgerCostV0;
 var init_config_setting_contract_ledger_cost_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-ledger-cost-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-ledger-cost-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     ConfigSettingContractLedgerCostV0 = class _ConfigSettingContractLedgerCostV0 extends XdrValue {
@@ -18411,10 +18581,10 @@ var init_config_setting_contract_ledger_cost_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-historical-data-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-historical-data-v0.js
 var ConfigSettingContractHistoricalDataV0;
 var init_config_setting_contract_historical_data_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-historical-data-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-historical-data-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     ConfigSettingContractHistoricalDataV0 = class _ConfigSettingContractHistoricalDataV0 extends XdrValue {
@@ -18440,10 +18610,10 @@ var init_config_setting_contract_historical_data_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-events-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-events-v0.js
 var ConfigSettingContractEventsV0;
 var init_config_setting_contract_events_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-events-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-events-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     ConfigSettingContractEventsV0 = class _ConfigSettingContractEventsV0 extends XdrValue {
@@ -18477,10 +18647,10 @@ var init_config_setting_contract_events_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-bandwidth-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-bandwidth-v0.js
 var ConfigSettingContractBandwidthV0;
 var init_config_setting_contract_bandwidth_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-bandwidth-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-bandwidth-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     ConfigSettingContractBandwidthV0 = class _ConfigSettingContractBandwidthV0 extends XdrValue {
@@ -18516,10 +18686,10 @@ var init_config_setting_contract_bandwidth_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-cost-param-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-cost-param-entry.js
 var ContractCostParamEntry;
 var init_contract_cost_param_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-cost-param-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-cost-param-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -18559,10 +18729,10 @@ var init_contract_cost_param_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/state-archival-settings.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/state-archival-settings.js
 var StateArchivalSettings;
 var init_state_archival_settings = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/state-archival-settings.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/state-archival-settings.js"() {
     init_js_xdr();
     init_xdr_value();
     StateArchivalSettings = class _StateArchivalSettings extends XdrValue {
@@ -18636,10 +18806,10 @@ var init_state_archival_settings = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-execution-lanes-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-execution-lanes-v0.js
 var ConfigSettingContractExecutionLanesV0;
 var init_config_setting_contract_execution_lanes_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-execution-lanes-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-execution-lanes-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     ConfigSettingContractExecutionLanesV0 = class _ConfigSettingContractExecutionLanesV0 extends XdrValue {
@@ -18665,10 +18835,10 @@ var init_config_setting_contract_execution_lanes_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/eviction-iterator.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/eviction-iterator.js
 var EvictionIterator;
 var init_eviction_iterator = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/eviction-iterator.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/eviction-iterator.js"() {
     init_js_xdr();
     init_xdr_value();
     EvictionIterator = class _EvictionIterator extends XdrValue {
@@ -18707,10 +18877,10 @@ var init_eviction_iterator = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-parallel-compute-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-parallel-compute-v0.js
 var ConfigSettingContractParallelComputeV0;
 var init_config_setting_contract_parallel_compute_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-parallel-compute-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-parallel-compute-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     ConfigSettingContractParallelComputeV0 = class _ConfigSettingContractParallelComputeV0 extends XdrValue {
@@ -18736,10 +18906,10 @@ var init_config_setting_contract_parallel_compute_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-ledger-cost-ext-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-ledger-cost-ext-v0.js
 var ConfigSettingContractLedgerCostExtV0;
 var init_config_setting_contract_ledger_cost_ext_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-ledger-cost-ext-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-contract-ledger-cost-ext-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     ConfigSettingContractLedgerCostExtV0 = class _ConfigSettingContractLedgerCostExtV0 extends XdrValue {
@@ -18770,10 +18940,10 @@ var init_config_setting_contract_ledger_cost_ext_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-scp-timing.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-scp-timing.js
 var ConfigSettingScpTiming;
 var init_config_setting_scp_timing = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-scp-timing.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-scp-timing.js"() {
     init_js_xdr();
     init_xdr_value();
     ConfigSettingScpTiming = class _ConfigSettingScpTiming extends XdrValue {
@@ -18822,10 +18992,10 @@ var init_config_setting_scp_timing = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/encoded-ledger-key.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/encoded-ledger-key.js
 var EncodedLedgerKey;
 var init_encoded_ledger_key = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/encoded-ledger-key.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/encoded-ledger-key.js"() {
     init_js_xdr();
     init_bytes_value();
     EncodedLedgerKey = class _EncodedLedgerKey extends BytesValue {
@@ -18838,10 +19008,10 @@ var init_encoded_ledger_key = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/frozen-ledger-keys.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/frozen-ledger-keys.js
 var FrozenLedgerKeys;
 var init_frozen_ledger_keys = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/frozen-ledger-keys.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/frozen-ledger-keys.js"() {
     init_js_xdr();
     init_xdr_value();
     init_encoded_ledger_key();
@@ -18873,10 +19043,10 @@ var init_frozen_ledger_keys = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/frozen-ledger-keys-delta.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/frozen-ledger-keys-delta.js
 var FrozenLedgerKeysDelta;
 var init_frozen_ledger_keys_delta = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/frozen-ledger-keys-delta.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/frozen-ledger-keys-delta.js"() {
     init_js_xdr();
     init_xdr_value();
     init_encoded_ledger_key();
@@ -18919,10 +19089,10 @@ var init_frozen_ledger_keys_delta = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/freeze-bypass-txs.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/freeze-bypass-txs.js
 var FreezeBypassTxs;
 var init_freeze_bypass_txs = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/freeze-bypass-txs.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/freeze-bypass-txs.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -18954,10 +19124,10 @@ var init_freeze_bypass_txs = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/freeze-bypass-txs-delta.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/freeze-bypass-txs-delta.js
 var FreezeBypassTxsDelta;
 var init_freeze_bypass_txs_delta = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/freeze-bypass-txs-delta.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/freeze-bypass-txs-delta.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -18996,10 +19166,10 @@ var init_freeze_bypass_txs_delta = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-entry.js
 var ConfigSettingEntryBase, ConfigSettingEntryContractMaxSizeBytes, ConfigSettingEntryContractComputeV0, ConfigSettingEntryContractLedgerCostV0, ConfigSettingEntryContractHistoricalDataV0, ConfigSettingEntryContractEventsV0, ConfigSettingEntryContractBandwidthV0, ConfigSettingEntryContractCostParamsCpuInstructions, ConfigSettingEntryContractCostParamsMemoryBytes, ConfigSettingEntryContractDataKeySizeBytes, ConfigSettingEntryContractDataEntrySizeBytes, ConfigSettingEntryStateArchival, ConfigSettingEntryContractExecutionLanes, ConfigSettingEntryLiveSorobanStateSizeWindow, ConfigSettingEntryEvictionIterator, ConfigSettingEntryContractParallelComputeV0, ConfigSettingEntryContractLedgerCostExtV0, ConfigSettingEntryScpTiming, ConfigSettingEntryFrozenLedgerKeys, ConfigSettingEntryFrozenLedgerKeysDelta, ConfigSettingEntryFreezeBypassTxs, ConfigSettingEntryFreezeBypassTxsDelta, ConfigSettingEntry;
 var init_config_setting_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-setting-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_config_setting_id();
@@ -19722,10 +19892,10 @@ var init_config_setting_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ttl-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ttl-entry.js
 var TtlEntry;
 var init_ttl_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ttl-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ttl-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -19757,10 +19927,10 @@ var init_ttl_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-data.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-data.js
 var LedgerEntryDataBase, LedgerEntryDataAccount, LedgerEntryDataTrustline, LedgerEntryDataOffer, LedgerEntryDataData, LedgerEntryDataClaimableBalance, LedgerEntryDataLiquidityPool, LedgerEntryDataContractData, LedgerEntryDataContractCode, LedgerEntryDataConfigSetting, LedgerEntryDataTtl, LedgerEntryData;
 var init_ledger_entry_data = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-data.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-data.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_entry_type();
@@ -20046,10 +20216,10 @@ var init_ledger_entry_data = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-extension-v1-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-extension-v1-ext.js
 var LedgerEntryExtensionV1ExtBase, LedgerEntryExtensionV1ExtV0, LedgerEntryExtensionV1Ext;
 var init_ledger_entry_extension_v1_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-extension-v1-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-extension-v1-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     LedgerEntryExtensionV1ExtBase = class _LedgerEntryExtensionV1ExtBase extends XdrValue {
@@ -20104,10 +20274,10 @@ var init_ledger_entry_extension_v1_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-extension-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-extension-v1.js
 var LedgerEntryExtensionV1;
 var init_ledger_entry_extension_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-extension-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-extension-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -20143,10 +20313,10 @@ var init_ledger_entry_extension_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-ext.js
 var LedgerEntryExtBase, LedgerEntryExtV0, LedgerEntryExtV1, LedgerEntryExt;
 var init_ledger_entry_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_entry_extension_v1();
@@ -20226,10 +20396,10 @@ var init_ledger_entry_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry.js
 var LedgerEntry;
 var init_ledger_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_entry_data();
@@ -20267,10 +20437,10 @@ var init_ledger_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-list-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-list-type.js
 var BucketListType;
 var init_bucket_list_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-list-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-list-type.js"() {
     init_js_xdr();
     init_enum_value();
     BucketListType = class _BucketListType extends EnumValue {
@@ -20298,10 +20468,10 @@ var init_bucket_list_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-metadata-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-metadata-ext.js
 var BucketMetadataExtBase, BucketMetadataExtV0, BucketMetadataExtBucketListType, BucketMetadataExt;
 var init_bucket_metadata_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-metadata-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-metadata-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_bucket_list_type();
@@ -20385,10 +20555,10 @@ var init_bucket_metadata_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-metadata.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-metadata.js
 var BucketMetadata;
 var init_bucket_metadata = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-metadata.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-metadata.js"() {
     init_js_xdr();
     init_xdr_value();
     init_bucket_metadata_ext();
@@ -20423,10 +20593,10 @@ var init_bucket_metadata = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-entry.js
 var BucketEntryBase, BucketEntryLiveentry, BucketEntryInitentry, BucketEntryDeadentry, BucketEntryMetaentry, BucketEntry;
 var init_bucket_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bucket-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_bucket_entry_type();
@@ -20556,10 +20726,10 @@ var init_bucket_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-result-code.js
 var BumpSequenceResultCode;
 var init_bump_sequence_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     BumpSequenceResultCode = class _BumpSequenceResultCode extends EnumValue {
@@ -20596,10 +20766,10 @@ var init_bump_sequence_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-result.js
 var BumpSequenceResultBase, BumpSequenceResultSuccess, BumpSequenceResultBadSeq, BumpSequenceResult;
 var init_bump_sequence_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/bump-sequence-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_bump_sequence_result_code();
@@ -20672,10 +20842,10 @@ var init_bump_sequence_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-result-code.js
 var ChangeTrustResultCode;
 var init_change_trust_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     ChangeTrustResultCode = class _ChangeTrustResultCode extends EnumValue {
@@ -20744,10 +20914,10 @@ var init_change_trust_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-result.js
 var ChangeTrustResultBase, ChangeTrustResultSuccess, ChangeTrustResultMalformed, ChangeTrustResultNoIssuer, ChangeTrustResultInvalidLimit, ChangeTrustResultLowReserve, ChangeTrustResultSelfNotAllowed, ChangeTrustResultTrustLineMissing, ChangeTrustResultCannotDelete, ChangeTrustResultNotAuthMaintainLiabilities, ChangeTrustResult;
 var init_change_trust_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/change-trust-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_change_trust_result_code();
@@ -20925,10 +21095,10 @@ var init_change_trust_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-atom-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-atom-type.js
 var ClaimAtomType;
 var init_claim_atom_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-atom-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-atom-type.js"() {
     init_js_xdr();
     init_enum_value();
     ClaimAtomType = class _ClaimAtomType extends EnumValue {
@@ -20967,10 +21137,10 @@ var init_claim_atom_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-offer-atom-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-offer-atom-v0.js
 var ClaimOfferAtomV0;
 var init_claim_offer_atom_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-offer-atom-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-offer-atom-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_uint256_bytes();
@@ -21026,10 +21196,10 @@ var init_claim_offer_atom_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-offer-atom.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-offer-atom.js
 var ClaimOfferAtom;
 var init_claim_offer_atom = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-offer-atom.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-offer-atom.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -21085,10 +21255,10 @@ var init_claim_offer_atom = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-liquidity-atom.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-liquidity-atom.js
 var ClaimLiquidityAtom;
 var init_claim_liquidity_atom = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-liquidity-atom.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-liquidity-atom.js"() {
     init_js_xdr();
     init_xdr_value();
     init_pool_id();
@@ -21139,10 +21309,10 @@ var init_claim_liquidity_atom = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-atom.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-atom.js
 var ClaimAtomBase, ClaimAtomV0, ClaimAtomOrderBook, ClaimAtomLiquidityPool, ClaimAtom;
 var init_claim_atom = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-atom.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-atom.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claim_atom_type();
@@ -21256,10 +21426,10 @@ var init_claim_atom = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-result-code.js
 var ClaimClaimableBalanceResultCode;
 var init_claim_claimable_balance_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     ClaimClaimableBalanceResultCode = class _ClaimClaimableBalanceResultCode extends EnumValue {
@@ -21313,10 +21483,10 @@ var init_claim_claimable_balance_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-result.js
 var ClaimClaimableBalanceResultBase, ClaimClaimableBalanceResultSuccess, ClaimClaimableBalanceResultDoesNotExist, ClaimClaimableBalanceResultCannotClaim, ClaimClaimableBalanceResultLineFull, ClaimClaimableBalanceResultNoTrust, ClaimClaimableBalanceResultNotAuthorized, ClaimClaimableBalanceResultTrustlineFrozen, ClaimClaimableBalanceResult;
 var init_claim_claimable_balance_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claim-claimable-balance-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claim_claimable_balance_result_code();
@@ -21464,10 +21634,10 @@ var init_claim_claimable_balance_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-flags.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-flags.js
 var ClaimableBalanceFlags;
 var init_claimable_balance_flags = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-flags.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/claimable-balance-flags.js"() {
     init_js_xdr();
     init_enum_value();
     ClaimableBalanceFlags = class _ClaimableBalanceFlags extends EnumValue {
@@ -21493,10 +21663,10 @@ var init_claimable_balance_flags = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-result-code.js
 var ClawbackClaimableBalanceResultCode;
 var init_clawback_claimable_balance_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     ClawbackClaimableBalanceResultCode = class _ClawbackClaimableBalanceResultCode extends EnumValue {
@@ -21547,10 +21717,10 @@ var init_clawback_claimable_balance_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-result.js
 var ClawbackClaimableBalanceResultBase, ClawbackClaimableBalanceResultSuccess, ClawbackClaimableBalanceResultDoesNotExist, ClawbackClaimableBalanceResultNotIssuer, ClawbackClaimableBalanceResultNotClawbackEnabled, ClawbackClaimableBalanceResult;
 var init_clawback_claimable_balance_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-claimable-balance-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_clawback_claimable_balance_result_code();
@@ -21653,10 +21823,10 @@ var init_clawback_claimable_balance_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-result-code.js
 var ClawbackResultCode;
 var init_clawback_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     ClawbackResultCode = class _ClawbackResultCode extends EnumValue {
@@ -21708,10 +21878,10 @@ var init_clawback_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-result.js
 var ClawbackResultBase, ClawbackResultSuccess, ClawbackResultMalformed, ClawbackResultNotClawbackEnabled, ClawbackResultNoTrust, ClawbackResultUnderfunded, ClawbackResult;
 var init_clawback_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/clawback-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_clawback_result_code();
@@ -21829,10 +21999,10 @@ var init_clawback_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-upgrade-set.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-upgrade-set.js
 var ConfigUpgradeSet;
 var init_config_upgrade_set = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-upgrade-set.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-upgrade-set.js"() {
     init_js_xdr();
     init_xdr_value();
     init_config_setting_entry();
@@ -21864,10 +22034,10 @@ var init_config_upgrade_set = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-upgrade-set-key.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-upgrade-set-key.js
 var ConfigUpgradeSetKey;
 var init_config_upgrade_set_key = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-upgrade-set-key.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/config-upgrade-set-key.js"() {
     init_js_xdr();
     init_xdr_value();
     init_contract_id();
@@ -21903,10 +22073,10 @@ var init_config_upgrade_set_key = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-cost-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-cost-type.js
 var ContractCostType;
 var init_contract_cost_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-cost-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-cost-type.js"() {
     init_js_xdr();
     init_enum_value();
     ContractCostType = class _ContractCostType extends EnumValue {
@@ -22146,6 +22316,42 @@ var init_contract_cost_type = __esm({
       static bn254FrPow = new _ContractCostType("bn254FrPow", 83);
       static bn254FrInv = new _ContractCostType("bn254FrInv", 84);
       static bn254G1Msm = new _ContractCostType("bn254G1Msm", 85);
+      static mlDsa44DecodeVerifyingKey = new _ContractCostType(
+        "mlDsa44DecodeVerifyingKey",
+        86
+      );
+      static mlDsa65DecodeVerifyingKey = new _ContractCostType(
+        "mlDsa65DecodeVerifyingKey",
+        87
+      );
+      static mlDsa87DecodeVerifyingKey = new _ContractCostType(
+        "mlDsa87DecodeVerifyingKey",
+        88
+      );
+      static mlDsa44DecodeSignature = new _ContractCostType(
+        "mlDsa44DecodeSignature",
+        89
+      );
+      static mlDsa65DecodeSignature = new _ContractCostType(
+        "mlDsa65DecodeSignature",
+        90
+      );
+      static mlDsa87DecodeSignature = new _ContractCostType(
+        "mlDsa87DecodeSignature",
+        91
+      );
+      static verifyMlDsa44Sig = new _ContractCostType(
+        "verifyMlDsa44Sig",
+        92
+      );
+      static verifyMlDsa65Sig = new _ContractCostType(
+        "verifyMlDsa65Sig",
+        93
+      );
+      static verifyMlDsa87Sig = new _ContractCostType(
+        "verifyMlDsa87Sig",
+        94
+      );
       static schema = enumType("ContractCostType", {
         wasmInsnExec: 0,
         memAlloc: 1,
@@ -22232,7 +22438,16 @@ var init_contract_cost_type = __esm({
         bn254FrMul: 82,
         bn254FrPow: 83,
         bn254FrInv: 84,
-        bn254G1Msm: 85
+        bn254G1Msm: 85,
+        mlDsa44DecodeVerifyingKey: 86,
+        mlDsa65DecodeVerifyingKey: 87,
+        mlDsa87DecodeVerifyingKey: 88,
+        mlDsa44DecodeSignature: 89,
+        mlDsa65DecodeSignature: 90,
+        mlDsa87DecodeSignature: 91,
+        verifyMlDsa44Sig: 92,
+        verifyMlDsa65Sig: 93,
+        verifyMlDsa87Sig: 94
       });
       static fromValue(value) {
         return enumFromValue(
@@ -22252,10 +22467,10 @@ var init_contract_cost_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-type.js
 var ContractEventType;
 var init_contract_event_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-type.js"() {
     init_js_xdr();
     init_enum_value();
     ContractEventType = class _ContractEventType extends EnumValue {
@@ -22285,10 +22500,10 @@ var init_contract_event_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-v0.js
 var ContractEventV0;
 var init_contract_event_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_val();
@@ -22323,10 +22538,10 @@ var init_contract_event_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-body.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-body.js
 var ContractEventBodyBase, ContractEventBodyV0, ContractEventBody;
 var init_contract_event_body = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-body.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event-body.js"() {
     init_js_xdr();
     init_xdr_value();
     init_contract_event_v0();
@@ -22387,10 +22602,10 @@ var init_contract_event_body = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event.js
 var ContractEvent;
 var init_contract_event = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/contract-event.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -22435,10 +22650,10 @@ var init_contract_event = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-result-code.js
 var CreateAccountResultCode;
 var init_create_account_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     CreateAccountResultCode = class _CreateAccountResultCode extends EnumValue {
@@ -22494,10 +22709,10 @@ var init_create_account_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-result.js
 var CreateAccountResultBase, CreateAccountResultSuccess, CreateAccountResultMalformed, CreateAccountResultUnderfunded, CreateAccountResultLowReserve, CreateAccountResultAlreadyExist, CreateAccountResult;
 var init_create_account_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-account-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_create_account_result_code();
@@ -22615,10 +22830,10 @@ var init_create_account_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-result-code.js
 var CreateClaimableBalanceResultCode;
 var init_create_claimable_balance_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     CreateClaimableBalanceResultCode = class _CreateClaimableBalanceResultCode extends EnumValue {
@@ -22670,10 +22885,10 @@ var init_create_claimable_balance_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-result.js
 var CreateClaimableBalanceResultBase, CreateClaimableBalanceResultSuccess, CreateClaimableBalanceResultMalformed, CreateClaimableBalanceResultLowReserve, CreateClaimableBalanceResultNoTrust, CreateClaimableBalanceResultNotAuthorized, CreateClaimableBalanceResultUnderfunded, CreateClaimableBalanceResult;
 var init_create_claimable_balance_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/create-claimable-balance-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_create_claimable_balance_result_code();
@@ -22818,10 +23033,10 @@ var init_create_claimable_balance_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/curve25519-secret.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/curve25519-secret.js
 var Curve25519Secret;
 var init_curve25519_secret = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/curve25519-secret.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/curve25519-secret.js"() {
     init_js_xdr();
     init_xdr_value();
     Curve25519Secret = class _Curve25519Secret extends XdrValue {
@@ -22850,10 +23065,10 @@ var init_curve25519_secret = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/diagnostic-event.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/diagnostic-event.js
 var DiagnosticEvent;
 var init_diagnostic_event = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/diagnostic-event.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/diagnostic-event.js"() {
     init_js_xdr();
     init_xdr_value();
     init_contract_event();
@@ -22888,10 +23103,10 @@ var init_diagnostic_event = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/end-sponsoring-future-reserves-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/end-sponsoring-future-reserves-result-code.js
 var EndSponsoringFutureReservesResultCode;
 var init_end_sponsoring_future_reserves_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/end-sponsoring-future-reserves-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/end-sponsoring-future-reserves-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     EndSponsoringFutureReservesResultCode = class _EndSponsoringFutureReservesResultCode extends EnumValue {
@@ -22932,10 +23147,10 @@ var init_end_sponsoring_future_reserves_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/end-sponsoring-future-reserves-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/end-sponsoring-future-reserves-result.js
 var EndSponsoringFutureReservesResultBase, EndSponsoringFutureReservesResultSuccess, EndSponsoringFutureReservesResultNotSponsored, EndSponsoringFutureReservesResult;
 var init_end_sponsoring_future_reserves_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/end-sponsoring-future-reserves-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/end-sponsoring-future-reserves-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_end_sponsoring_future_reserves_result_code();
@@ -23005,10 +23220,10 @@ var init_end_sponsoring_future_reserves_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-result-code.js
 var ExtendFootprintTtlResultCode;
 var init_extend_footprint_ttl_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     ExtendFootprintTtlResultCode = class _ExtendFootprintTtlResultCode extends EnumValue {
@@ -23056,10 +23271,10 @@ var init_extend_footprint_ttl_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-result.js
 var ExtendFootprintTtlResultBase, ExtendFootprintTtlResultSuccess, ExtendFootprintTtlResultMalformed, ExtendFootprintTtlResultResourceLimitExceeded, ExtendFootprintTtlResultInsufficientRefundableFee, ExtendFootprintTtlResult;
 var init_extend_footprint_ttl_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/extend-footprint-ttl-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extend_footprint_ttl_result_code();
@@ -23162,10 +23377,10 @@ var init_extend_footprint_ttl_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-operation-id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-operation-id.js
 var HashIdPreimageOperationId;
 var init_hash_id_preimage_operation_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-operation-id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-operation-id.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -23205,10 +23420,10 @@ var init_hash_id_preimage_operation_id = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-revoke-id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-revoke-id.js
 var HashIdPreimageRevokeId;
 var init_hash_id_preimage_revoke_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-revoke-id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-revoke-id.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -23260,10 +23475,10 @@ var init_hash_id_preimage_revoke_id = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-contract-id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-contract-id.js
 var HashIdPreimageContractId;
 var init_hash_id_preimage_contract_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-contract-id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-contract-id.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -23301,10 +23516,10 @@ var init_hash_id_preimage_contract_id = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-soroban-authorization.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-soroban-authorization.js
 var HashIdPreimageSorobanAuthorization;
 var init_hash_id_preimage_soroban_authorization = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-soroban-authorization.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-soroban-authorization.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -23347,10 +23562,10 @@ var init_hash_id_preimage_soroban_authorization = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-soroban-authorization-with-address.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-soroban-authorization-with-address.js
 var HashIdPreimageSorobanAuthorizationWithAddress;
 var init_hash_id_preimage_soroban_authorization_with_address = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-soroban-authorization-with-address.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage-soroban-authorization-with-address.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -23399,10 +23614,10 @@ var init_hash_id_preimage_soroban_authorization_with_address = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage.js
 var HashIdPreimageBase, HashIdPreimageOpId, HashIdPreimagePoolRevokeOpId, HashIdPreimageContractIdArm, HashIdPreimageSorobanAuthorizationArm, HashIdPreimageSorobanAuthorizationWithAddressArm, HashIdPreimage;
 var init_hash_id_preimage = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hash-id-preimage.js"() {
     init_js_xdr();
     init_xdr_value();
     init_envelope_type();
@@ -23597,10 +23812,10 @@ var init_hash_id_preimage = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hmac-sha256-key.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hmac-sha256-key.js
 var HmacSha256Key;
 var init_hmac_sha256_key = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hmac-sha256-key.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hmac-sha256-key.js"() {
     init_js_xdr();
     init_xdr_value();
     HmacSha256Key = class _HmacSha256Key extends XdrValue {
@@ -23626,10 +23841,10 @@ var init_hmac_sha256_key = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hot-archive-bucket-entry-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hot-archive-bucket-entry-type.js
 var HotArchiveBucketEntryType;
 var init_hot_archive_bucket_entry_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hot-archive-bucket-entry-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hot-archive-bucket-entry-type.js"() {
     init_js_xdr();
     init_enum_value();
     HotArchiveBucketEntryType = class _HotArchiveBucketEntryType extends EnumValue {
@@ -23675,10 +23890,10 @@ var init_hot_archive_bucket_entry_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hot-archive-bucket-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hot-archive-bucket-entry.js
 var HotArchiveBucketEntryBase, HotArchiveBucketEntryArchived, HotArchiveBucketEntryLive, HotArchiveBucketEntryMetaentry, HotArchiveBucketEntry;
 var init_hot_archive_bucket_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hot-archive-bucket-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/hot-archive-bucket-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hot_archive_bucket_entry_type();
@@ -23795,10 +24010,10 @@ var init_hot_archive_bucket_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-payout.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-payout.js
 var InflationPayout;
 var init_inflation_payout = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-payout.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-payout.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -23833,10 +24048,10 @@ var init_inflation_payout = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-result-code.js
 var InflationResultCode;
 var init_inflation_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     InflationResultCode = class _InflationResultCode extends EnumValue {
@@ -23873,10 +24088,10 @@ var init_inflation_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-result.js
 var InflationResultBase, InflationResultSuccess, InflationResultNotTime, InflationResult;
 var init_inflation_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inflation-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_inflation_result_code();
@@ -23961,10 +24176,10 @@ var init_inflation_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-code.js
 var TransactionResultCode;
 var init_transaction_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     TransactionResultCode = class _TransactionResultCode extends EnumValue {
@@ -24064,10 +24279,10 @@ var init_transaction_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result-code.js
 var OperationResultCode;
 var init_operation_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     OperationResultCode = class _OperationResultCode extends EnumValue {
@@ -24117,10 +24332,10 @@ var init_operation_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-result-code.js
 var PaymentResultCode;
 var init_payment_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     PaymentResultCode = class _PaymentResultCode extends EnumValue {
@@ -24191,10 +24406,10 @@ var init_payment_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-result.js
 var PaymentResultBase, PaymentResultSuccess, PaymentResultMalformed, PaymentResultUnderfunded, PaymentResultSrcNoTrust, PaymentResultSrcNotAuthorized, PaymentResultNoDestination, PaymentResultNoTrust, PaymentResultNotAuthorized, PaymentResultLineFull, PaymentResultNoIssuer, PaymentResult;
 var init_payment_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/payment-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_payment_result_code();
@@ -24384,10 +24599,10 @@ var init_payment_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result-code.js
 var PathPaymentStrictReceiveResultCode;
 var init_path_payment_strict_receive_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     PathPaymentStrictReceiveResultCode = class _PathPaymentStrictReceiveResultCode extends EnumValue {
@@ -24483,10 +24698,10 @@ var init_path_payment_strict_receive_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/simple-payment-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/simple-payment-result.js
 var SimplePaymentResult;
 var init_simple_payment_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/simple-payment-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/simple-payment-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -24527,10 +24742,10 @@ var init_simple_payment_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result-success.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result-success.js
 var PathPaymentStrictReceiveResultSuccess;
 var init_path_payment_strict_receive_result_success = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result-success.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result-success.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claim_atom();
@@ -24563,10 +24778,10 @@ var init_path_payment_strict_receive_result_success = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result.js
 var PathPaymentStrictReceiveResultBase, PathPaymentStrictReceiveResultSuccessArm, PathPaymentStrictReceiveResultMalformed, PathPaymentStrictReceiveResultUnderfunded, PathPaymentStrictReceiveResultSrcNoTrust, PathPaymentStrictReceiveResultSrcNotAuthorized, PathPaymentStrictReceiveResultNoDestination, PathPaymentStrictReceiveResultNoTrust, PathPaymentStrictReceiveResultNotAuthorized, PathPaymentStrictReceiveResultLineFull, PathPaymentStrictReceiveResultNoIssuer, PathPaymentStrictReceiveResultTooFewOffers, PathPaymentStrictReceiveResultOfferCrossSelf, PathPaymentStrictReceiveResultOverSendmax, PathPaymentStrictReceiveResult;
 var init_path_payment_strict_receive_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-receive-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_path_payment_strict_receive_result_code();
@@ -24828,10 +25043,10 @@ var init_path_payment_strict_receive_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-result-code.js
 var ManageSellOfferResultCode;
 var init_manage_sell_offer_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     ManageSellOfferResultCode = class _ManageSellOfferResultCode extends EnumValue {
@@ -24921,10 +25136,10 @@ var init_manage_sell_offer_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-effect.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-effect.js
 var ManageOfferEffect;
 var init_manage_offer_effect = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-effect.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-effect.js"() {
     init_js_xdr();
     init_enum_value();
     ManageOfferEffect = class _ManageOfferEffect extends EnumValue {
@@ -24966,10 +25181,10 @@ var init_manage_offer_effect = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-success-result-offer.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-success-result-offer.js
 var ManageOfferSuccessResultOfferBase, ManageOfferSuccessResultOfferCreated, ManageOfferSuccessResultOfferUpdated, ManageOfferSuccessResultOfferDeleted, ManageOfferSuccessResultOffer;
 var init_manage_offer_success_result_offer = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-success-result-offer.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-success-result-offer.js"() {
     init_js_xdr();
     init_xdr_value();
     init_manage_offer_effect();
@@ -25072,10 +25287,10 @@ var init_manage_offer_success_result_offer = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-success-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-success-result.js
 var ManageOfferSuccessResult;
 var init_manage_offer_success_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-success-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-offer-success-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claim_atom();
@@ -25111,10 +25326,10 @@ var init_manage_offer_success_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-result.js
 var ManageSellOfferResultBase, ManageSellOfferResultSuccess, ManageSellOfferResultMalformed, ManageSellOfferResultSellNoTrust, ManageSellOfferResultBuyNoTrust, ManageSellOfferResultSellNotAuthorized, ManageSellOfferResultBuyNotAuthorized, ManageSellOfferResultLineFull, ManageSellOfferResultUnderfunded, ManageSellOfferResultCrossSelf, ManageSellOfferResultSellNoIssuer, ManageSellOfferResultBuyNoIssuer, ManageSellOfferResultNotFound, ManageSellOfferResultLowReserve, ManageSellOfferResult;
 var init_manage_sell_offer_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-sell-offer-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_manage_sell_offer_result_code();
@@ -25364,10 +25579,10 @@ var init_manage_sell_offer_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-result-code.js
 var SetOptionsResultCode;
 var init_set_options_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     SetOptionsResultCode = class _SetOptionsResultCode extends EnumValue {
@@ -25449,10 +25664,10 @@ var init_set_options_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-result.js
 var SetOptionsResultBase, SetOptionsResultSuccess, SetOptionsResultLowReserve, SetOptionsResultTooManySigners, SetOptionsResultBadFlags, SetOptionsResultInvalidInflation, SetOptionsResultCantChange, SetOptionsResultUnknownFlag, SetOptionsResultThresholdOutOfRange, SetOptionsResultBadSigner, SetOptionsResultInvalidHomeDomain, SetOptionsResultAuthRevocableRequired, SetOptionsResult;
 var init_set_options_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-options-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_set_options_result_code();
@@ -25660,10 +25875,10 @@ var init_set_options_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-result-code.js
 var ManageDataResultCode;
 var init_manage_data_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     ManageDataResultCode = class _ManageDataResultCode extends EnumValue {
@@ -25715,10 +25930,10 @@ var init_manage_data_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-result.js
 var ManageDataResultBase, ManageDataResultSuccess, ManageDataResultNotSupportedYet, ManageDataResultNameNotFound, ManageDataResultLowReserve, ManageDataResultInvalidName, ManageDataResult;
 var init_manage_data_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-data-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_manage_data_result_code();
@@ -25836,10 +26051,10 @@ var init_manage_data_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-result-code.js
 var ManageBuyOfferResultCode;
 var init_manage_buy_offer_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     ManageBuyOfferResultCode = class _ManageBuyOfferResultCode extends EnumValue {
@@ -25932,10 +26147,10 @@ var init_manage_buy_offer_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-result.js
 var ManageBuyOfferResultBase, ManageBuyOfferResultSuccess, ManageBuyOfferResultMalformed, ManageBuyOfferResultSellNoTrust, ManageBuyOfferResultBuyNoTrust, ManageBuyOfferResultSellNotAuthorized, ManageBuyOfferResultBuyNotAuthorized, ManageBuyOfferResultLineFull, ManageBuyOfferResultUnderfunded, ManageBuyOfferResultCrossSelf, ManageBuyOfferResultSellNoIssuer, ManageBuyOfferResultBuyNoIssuer, ManageBuyOfferResultNotFound, ManageBuyOfferResultLowReserve, ManageBuyOfferResult;
 var init_manage_buy_offer_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/manage-buy-offer-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_manage_buy_offer_result_code();
@@ -26185,10 +26400,10 @@ var init_manage_buy_offer_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result-code.js
 var PathPaymentStrictSendResultCode;
 var init_path_payment_strict_send_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     PathPaymentStrictSendResultCode = class _PathPaymentStrictSendResultCode extends EnumValue {
@@ -26263,10 +26478,10 @@ var init_path_payment_strict_send_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result-success.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result-success.js
 var PathPaymentStrictSendResultSuccess;
 var init_path_payment_strict_send_result_success = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result-success.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result-success.js"() {
     init_js_xdr();
     init_xdr_value();
     init_claim_atom();
@@ -26299,10 +26514,10 @@ var init_path_payment_strict_send_result_success = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result.js
 var PathPaymentStrictSendResultBase, PathPaymentStrictSendResultSuccessArm, PathPaymentStrictSendResultMalformed, PathPaymentStrictSendResultUnderfunded, PathPaymentStrictSendResultSrcNoTrust, PathPaymentStrictSendResultSrcNotAuthorized, PathPaymentStrictSendResultNoDestination, PathPaymentStrictSendResultNoTrust, PathPaymentStrictSendResultNotAuthorized, PathPaymentStrictSendResultLineFull, PathPaymentStrictSendResultNoIssuer, PathPaymentStrictSendResultTooFewOffers, PathPaymentStrictSendResultOfferCrossSelf, PathPaymentStrictSendResultUnderDestmin, PathPaymentStrictSendResult;
 var init_path_payment_strict_send_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/path-payment-strict-send-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_path_payment_strict_send_result_code();
@@ -26564,10 +26779,10 @@ var init_path_payment_strict_send_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-result-code.js
 var RevokeSponsorshipResultCode;
 var init_revoke_sponsorship_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     RevokeSponsorshipResultCode = class _RevokeSponsorshipResultCode extends EnumValue {
@@ -26622,10 +26837,10 @@ var init_revoke_sponsorship_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-result.js
 var RevokeSponsorshipResultBase, RevokeSponsorshipResultSuccess, RevokeSponsorshipResultDoesNotExist, RevokeSponsorshipResultNotSponsor, RevokeSponsorshipResultLowReserve, RevokeSponsorshipResultOnlyTransferable, RevokeSponsorshipResultMalformed, RevokeSponsorshipResult;
 var init_revoke_sponsorship_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/revoke-sponsorship-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_revoke_sponsorship_result_code();
@@ -26758,10 +26973,10 @@ var init_revoke_sponsorship_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-result-code.js
 var SetTrustLineFlagsResultCode;
 var init_set_trust_line_flags_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     SetTrustLineFlagsResultCode = class _SetTrustLineFlagsResultCode extends EnumValue {
@@ -26816,10 +27031,10 @@ var init_set_trust_line_flags_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-result.js
 var SetTrustLineFlagsResultBase, SetTrustLineFlagsResultSuccess, SetTrustLineFlagsResultMalformed, SetTrustLineFlagsResultNoTrustLine, SetTrustLineFlagsResultCantRevoke, SetTrustLineFlagsResultInvalidState, SetTrustLineFlagsResultLowReserve, SetTrustLineFlagsResult;
 var init_set_trust_line_flags_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/set-trust-line-flags-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_set_trust_line_flags_result_code();
@@ -26952,10 +27167,10 @@ var init_set_trust_line_flags_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-result-code.js
 var LiquidityPoolDepositResultCode;
 var init_liquidity_pool_deposit_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     LiquidityPoolDepositResultCode = class _LiquidityPoolDepositResultCode extends EnumValue {
@@ -27007,10 +27222,10 @@ var init_liquidity_pool_deposit_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-result.js
 var LiquidityPoolDepositResultBase, LiquidityPoolDepositResultSuccess, LiquidityPoolDepositResultMalformed, LiquidityPoolDepositResultNoTrust, LiquidityPoolDepositResultNotAuthorized, LiquidityPoolDepositResultUnderfunded, LiquidityPoolDepositResultLineFull, LiquidityPoolDepositResultBadPrice, LiquidityPoolDepositResultPoolFull, LiquidityPoolDepositResultTrustlineFrozen, LiquidityPoolDepositResult;
 var init_liquidity_pool_deposit_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-deposit-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_liquidity_pool_deposit_result_code();
@@ -27188,10 +27403,10 @@ var init_liquidity_pool_deposit_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-result-code.js
 var LiquidityPoolWithdrawResultCode;
 var init_liquidity_pool_withdraw_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     LiquidityPoolWithdrawResultCode = class _LiquidityPoolWithdrawResultCode extends EnumValue {
@@ -27242,10 +27457,10 @@ var init_liquidity_pool_withdraw_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-result.js
 var LiquidityPoolWithdrawResultBase, LiquidityPoolWithdrawResultSuccess, LiquidityPoolWithdrawResultMalformed, LiquidityPoolWithdrawResultNoTrust, LiquidityPoolWithdrawResultUnderfunded, LiquidityPoolWithdrawResultLineFull, LiquidityPoolWithdrawResultUnderMinimum, LiquidityPoolWithdrawResultTrustlineFrozen, LiquidityPoolWithdrawResult;
 var init_liquidity_pool_withdraw_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/liquidity-pool-withdraw-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_liquidity_pool_withdraw_result_code();
@@ -27393,10 +27608,10 @@ var init_liquidity_pool_withdraw_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-result-code.js
 var InvokeHostFunctionResultCode;
 var init_invoke_host_function_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     InvokeHostFunctionResultCode = class _InvokeHostFunctionResultCode extends EnumValue {
@@ -27451,10 +27666,10 @@ var init_invoke_host_function_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-result.js
 var InvokeHostFunctionResultBase, InvokeHostFunctionResultSuccess, InvokeHostFunctionResultMalformed, InvokeHostFunctionResultTrapped, InvokeHostFunctionResultResourceLimitExceeded, InvokeHostFunctionResultEntryArchived, InvokeHostFunctionResultInsufficientRefundableFee, InvokeHostFunctionResult;
 var init_invoke_host_function_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_invoke_host_function_result_code();
@@ -27595,10 +27810,10 @@ var init_invoke_host_function_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-result-code.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-result-code.js
 var RestoreFootprintResultCode;
 var init_restore_footprint_result_code = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-result-code.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-result-code.js"() {
     init_js_xdr();
     init_enum_value();
     RestoreFootprintResultCode = class _RestoreFootprintResultCode extends EnumValue {
@@ -27646,10 +27861,10 @@ var init_restore_footprint_result_code = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-result.js
 var RestoreFootprintResultBase, RestoreFootprintResultSuccess, RestoreFootprintResultMalformed, RestoreFootprintResultResourceLimitExceeded, RestoreFootprintResultInsufficientRefundableFee, RestoreFootprintResult;
 var init_restore_footprint_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/restore-footprint-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_restore_footprint_result_code();
@@ -27752,10 +27967,10 @@ var init_restore_footprint_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result-tr.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result-tr.js
 var OperationResultTrBase, OperationResultTrCreateAccount, OperationResultTrPayment, OperationResultTrPathPaymentStrictReceive, OperationResultTrManageSellOffer, OperationResultTrCreatePassiveSellOffer, OperationResultTrSetOptions, OperationResultTrChangeTrust, OperationResultTrAllowTrust, OperationResultTrAccountMerge, OperationResultTrInflation, OperationResultTrManageData, OperationResultTrBumpSequence, OperationResultTrManageBuyOffer, OperationResultTrPathPaymentStrictSend, OperationResultTrCreateClaimableBalance, OperationResultTrClaimClaimableBalance, OperationResultTrBeginSponsoringFutureReserves, OperationResultTrEndSponsoringFutureReserves, OperationResultTrRevokeSponsorship, OperationResultTrClawback, OperationResultTrClawbackClaimableBalance, OperationResultTrSetTrustLineFlags, OperationResultTrLiquidityPoolDeposit, OperationResultTrLiquidityPoolWithdraw, OperationResultTrInvokeHostFunction, OperationResultTrExtendFootprintTtl, OperationResultTrRestoreFootprint, OperationResultTr;
 var init_operation_result_tr = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result-tr.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result-tr.js"() {
     init_js_xdr();
     init_xdr_value();
     init_operation_type();
@@ -28637,10 +28852,10 @@ var init_operation_result_tr = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result.js
 var OperationResultBase, OperationResultOpInner, OperationResultOpBadAuth, OperationResultOpNoAccount, OperationResultOpNotSupported, OperationResultOpTooManySubentries, OperationResultOpExceededWorkLimit, OperationResultOpTooManySponsoring, OperationResult;
 var init_operation_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_operation_result_code();
@@ -28796,10 +29011,10 @@ var init_operation_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-result.js
 var InnerTransactionResultResultBase, InnerTransactionResultResultTxSuccess, InnerTransactionResultResultTxFailed, InnerTransactionResultResultTxTooEarly, InnerTransactionResultResultTxTooLate, InnerTransactionResultResultTxMissingOperation, InnerTransactionResultResultTxBadSeq, InnerTransactionResultResultTxBadAuth, InnerTransactionResultResultTxInsufficientBalance, InnerTransactionResultResultTxNoAccount, InnerTransactionResultResultTxInsufficientFee, InnerTransactionResultResultTxBadAuthExtra, InnerTransactionResultResultTxInternalError, InnerTransactionResultResultTxNotSupported, InnerTransactionResultResultTxBadSponsorship, InnerTransactionResultResultTxBadMinSeqAgeOrGap, InnerTransactionResultResultTxMalformed, InnerTransactionResultResultTxSorobanInvalid, InnerTransactionResultResultTxFrozenKeyAccessed, InnerTransactionResultResult;
 var init_inner_transaction_result_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_result_code();
@@ -29135,10 +29350,10 @@ var init_inner_transaction_result_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-ext.js
 var InnerTransactionResultExtBase, InnerTransactionResultExtV0, InnerTransactionResultExt;
 var init_inner_transaction_result_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     InnerTransactionResultExtBase = class _InnerTransactionResultExtBase extends XdrValue {
@@ -29193,10 +29408,10 @@ var init_inner_transaction_result_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result.js
 var InnerTransactionResult;
 var init_inner_transaction_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_inner_transaction_result_result();
@@ -29237,10 +29452,10 @@ var init_inner_transaction_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-pair.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-pair.js
 var InnerTransactionResultPair;
 var init_inner_transaction_result_pair = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-pair.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/inner-transaction-result-pair.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -29276,10 +29491,10 @@ var init_inner_transaction_result_pair = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-success-pre-image.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-success-pre-image.js
 var InvokeHostFunctionSuccessPreImage;
 var init_invoke_host_function_success_pre_image = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-success-pre-image.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/invoke-host-function-success-pre-image.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_val();
@@ -29312,10 +29527,10 @@ var init_invoke_host_function_success_pre_image = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/upgrade-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/upgrade-type.js
 var UpgradeType;
 var init_upgrade_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/upgrade-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/upgrade-type.js"() {
     init_js_xdr();
     init_bytes_value();
     UpgradeType = class _UpgradeType extends BytesValue {
@@ -29328,10 +29543,10 @@ var init_upgrade_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-type.js
 var StellarValueType;
 var init_stellar_value_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-type.js"() {
     init_js_xdr();
     init_enum_value();
     StellarValueType = class _StellarValueType extends EnumValue {
@@ -29347,11 +29562,21 @@ var init_stellar_value_type = __esm({
         "stellarValueEmptyTxSet",
         2
       );
+      static stellarValueSignedMs = new _StellarValueType(
+        "stellarValueSignedMs",
+        3
+      );
+      static stellarValueEmptyTxSetMs = new _StellarValueType(
+        "stellarValueEmptyTxSetMs",
+        4
+      );
       static schema = withMemberPrefix(
         enumType("StellarValueType", {
           stellarValueBasic: 0,
           stellarValueSigned: 1,
-          stellarValueEmptyTxSet: 2
+          stellarValueEmptyTxSet: 2,
+          stellarValueSignedMs: 3,
+          stellarValueEmptyTxSetMs: 4
         }),
         "stellarValue"
       );
@@ -29373,10 +29598,10 @@ var init_stellar_value_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-value-signature.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-value-signature.js
 var LedgerCloseValueSignature;
 var init_ledger_close_value_signature = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-value-signature.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-value-signature.js"() {
     init_js_xdr();
     init_xdr_value();
     init_public_key();
@@ -29412,10 +29637,10 @@ var init_ledger_close_value_signature = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-proposed-value.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-proposed-value.js
 var StellarValueProposedValue;
 var init_stellar_value_proposed_value = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-proposed-value.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-proposed-value.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -29463,15 +29688,113 @@ var init_stellar_value_proposed_value = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-ext.js
-var StellarValueExtBase, StellarValueExtBasic, StellarValueExtSigned, StellarValueExtEmptyTxSet, StellarValueExt;
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-signed-ms-value.js
+var StellarValueSignedMsValue;
+var init_stellar_value_signed_ms_value = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-signed-ms-value.js"() {
+    init_js_xdr();
+    init_xdr_value();
+    init_ledger_close_value_signature();
+    StellarValueSignedMsValue = class _StellarValueSignedMsValue extends XdrValue {
+      closeTimeMs;
+      lcValueSignature;
+      static schema = struct(
+        "StellarValueSignedMsValue",
+        {
+          closeTimeMs: uint642(),
+          lcValueSignature: LedgerCloseValueSignature.schema
+        }
+      );
+      constructor(input3) {
+        super();
+        this.closeTimeMs = input3.closeTimeMs;
+        this.lcValueSignature = input3.lcValueSignature;
+      }
+      toXdrObject() {
+        return {
+          closeTimeMs: this.closeTimeMs,
+          lcValueSignature: this.lcValueSignature.toXdrObject()
+        };
+      }
+      static fromXdrObject(wire) {
+        return new _StellarValueSignedMsValue({
+          closeTimeMs: wire.closeTimeMs,
+          lcValueSignature: LedgerCloseValueSignature.fromXdrObject(
+            wire.lcValueSignature
+          )
+        });
+      }
+    };
+  }
+});
+
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-proposed-ms-value.js
+var StellarValueProposedMsValue;
+var init_stellar_value_proposed_ms_value = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-proposed-ms-value.js"() {
+    init_js_xdr();
+    init_xdr_value();
+    init_hash();
+    init_ledger_close_value_signature();
+    StellarValueProposedMsValue = class _StellarValueProposedMsValue extends XdrValue {
+      closeTimeMs;
+      txSetHash;
+      previousLedgerHash;
+      previousLedgerVersion;
+      lcValueSignature;
+      static schema = struct(
+        "StellarValueProposedMsValue",
+        {
+          closeTimeMs: uint642(),
+          txSetHash: Hash.schema,
+          previousLedgerHash: Hash.schema,
+          previousLedgerVersion: uint322(),
+          lcValueSignature: LedgerCloseValueSignature.schema
+        }
+      );
+      constructor(input3) {
+        super();
+        this.closeTimeMs = input3.closeTimeMs;
+        this.txSetHash = input3.txSetHash instanceof Hash ? input3.txSetHash : new Hash(input3.txSetHash);
+        this.previousLedgerHash = input3.previousLedgerHash instanceof Hash ? input3.previousLedgerHash : new Hash(input3.previousLedgerHash);
+        this.previousLedgerVersion = input3.previousLedgerVersion;
+        this.lcValueSignature = input3.lcValueSignature;
+      }
+      toXdrObject() {
+        return {
+          closeTimeMs: this.closeTimeMs,
+          txSetHash: this.txSetHash.toXdrObject(),
+          previousLedgerHash: this.previousLedgerHash.toXdrObject(),
+          previousLedgerVersion: this.previousLedgerVersion,
+          lcValueSignature: this.lcValueSignature.toXdrObject()
+        };
+      }
+      static fromXdrObject(wire) {
+        return new _StellarValueProposedMsValue({
+          closeTimeMs: wire.closeTimeMs,
+          txSetHash: Hash.fromXdrObject(wire.txSetHash),
+          previousLedgerHash: Hash.fromXdrObject(wire.previousLedgerHash),
+          previousLedgerVersion: wire.previousLedgerVersion,
+          lcValueSignature: LedgerCloseValueSignature.fromXdrObject(
+            wire.lcValueSignature
+          )
+        });
+      }
+    };
+  }
+});
+
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-ext.js
+var StellarValueExtBase, StellarValueExtBasic, StellarValueExtSigned, StellarValueExtEmptyTxSet, StellarValueExtSignedMs, StellarValueExtEmptyTxSetMs, StellarValueExt;
 var init_stellar_value_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_stellar_value_type();
     init_ledger_close_value_signature();
     init_stellar_value_proposed_value();
+    init_stellar_value_signed_ms_value();
+    init_stellar_value_proposed_ms_value();
     StellarValueExtBase = class _StellarValueExtBase extends XdrValue {
       constructor() {
         super();
@@ -29496,6 +29819,16 @@ var init_stellar_value_ext = __esm({
               "stellarValueEmptyTxSet",
               2,
               field("proposedValue", StellarValueProposedValue.schema)
+            ),
+            case_(
+              "stellarValueSignedMs",
+              3,
+              field("signedMsValue", StellarValueSignedMsValue.schema)
+            ),
+            case_(
+              "stellarValueEmptyTxSetMs",
+              4,
+              field("proposedMsValue", StellarValueProposedMsValue.schema)
             )
           ],
           switchKey: "v"
@@ -29510,6 +29843,12 @@ var init_stellar_value_ext = __esm({
       static stellarValueEmptyTxSet(proposedValue) {
         return new StellarValueExtEmptyTxSet(proposedValue);
       }
+      static stellarValueSignedMs(signedMsValue) {
+        return new StellarValueExtSignedMs(signedMsValue);
+      }
+      static stellarValueEmptyTxSetMs(proposedMsValue) {
+        return new StellarValueExtEmptyTxSetMs(proposedMsValue);
+      }
       static fromXdrObject(wire) {
         switch (wire.v) {
           case 0:
@@ -29521,6 +29860,14 @@ var init_stellar_value_ext = __esm({
           case 2:
             return new StellarValueExtEmptyTxSet(
               StellarValueProposedValue.fromXdrObject(wire.proposedValue)
+            );
+          case 3:
+            return new StellarValueExtSignedMs(
+              StellarValueSignedMsValue.fromXdrObject(wire.signedMsValue)
+            );
+          case 4:
+            return new StellarValueExtEmptyTxSetMs(
+              StellarValueProposedMsValue.fromXdrObject(wire.proposedMsValue)
             );
         }
         throw new XdrError(
@@ -29574,14 +29921,42 @@ var init_stellar_value_ext = __esm({
         return { v: 2, proposedValue: this.proposedValue.toXdrObject() };
       }
     };
+    StellarValueExtSignedMs = class extends StellarValueExtBase {
+      type = "stellarValueSignedMs";
+      signedMsValue;
+      constructor(signedMsValue) {
+        super();
+        this.signedMsValue = signedMsValue;
+      }
+      get value() {
+        return this.signedMsValue;
+      }
+      toXdrObject() {
+        return { v: 3, signedMsValue: this.signedMsValue.toXdrObject() };
+      }
+    };
+    StellarValueExtEmptyTxSetMs = class extends StellarValueExtBase {
+      type = "stellarValueEmptyTxSetMs";
+      proposedMsValue;
+      constructor(proposedMsValue) {
+        super();
+        this.proposedMsValue = proposedMsValue;
+      }
+      get value() {
+        return this.proposedMsValue;
+      }
+      toXdrObject() {
+        return { v: 4, proposedMsValue: this.proposedMsValue.toXdrObject() };
+      }
+    };
     StellarValueExt = StellarValueExtBase;
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value.js
 var StellarValue;
 var init_stellar_value = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stellar-value.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -29627,10 +30002,10 @@ var init_stellar_value = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-extension-v1-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-extension-v1-ext.js
 var LedgerHeaderExtensionV1ExtBase, LedgerHeaderExtensionV1ExtV0, LedgerHeaderExtensionV1Ext;
 var init_ledger_header_extension_v1_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-extension-v1-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-extension-v1-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     LedgerHeaderExtensionV1ExtBase = class _LedgerHeaderExtensionV1ExtBase extends XdrValue {
@@ -29685,10 +30060,10 @@ var init_ledger_header_extension_v1_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-extension-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-extension-v1.js
 var LedgerHeaderExtensionV1;
 var init_ledger_header_extension_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-extension-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-extension-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_header_extension_v1_ext();
@@ -29723,10 +30098,10 @@ var init_ledger_header_extension_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-ext.js
 var LedgerHeaderExtBase, LedgerHeaderExtV0, LedgerHeaderExtV1, LedgerHeaderExt;
 var init_ledger_header_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_header_extension_v1();
@@ -29806,10 +30181,10 @@ var init_ledger_header_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header.js
 var LedgerHeader;
 var init_ledger_header = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -29910,10 +30285,10 @@ var init_ledger_header = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-history-entry-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-history-entry-ext.js
 var LedgerHeaderHistoryEntryExtBase, LedgerHeaderHistoryEntryExtV0, LedgerHeaderHistoryEntryExt;
 var init_ledger_header_history_entry_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-history-entry-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-history-entry-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     LedgerHeaderHistoryEntryExtBase = class _LedgerHeaderHistoryEntryExtBase extends XdrValue {
@@ -29968,10 +30343,10 @@ var init_ledger_header_history_entry_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-history-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-history-entry.js
 var LedgerHeaderHistoryEntry;
 var init_ledger_header_history_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-history-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-history-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -30013,10 +30388,10 @@ var init_ledger_header_history_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-result.js
 var TransactionResultResultBase, TransactionResultResultTxFeeBumpInnerSuccess, TransactionResultResultTxFeeBumpInnerFailed, TransactionResultResultTxSuccess, TransactionResultResultTxFailed, TransactionResultResultTxTooEarly, TransactionResultResultTxTooLate, TransactionResultResultTxMissingOperation, TransactionResultResultTxBadSeq, TransactionResultResultTxBadAuth, TransactionResultResultTxInsufficientBalance, TransactionResultResultTxNoAccount, TransactionResultResultTxInsufficientFee, TransactionResultResultTxBadAuthExtra, TransactionResultResultTxInternalError, TransactionResultResultTxNotSupported, TransactionResultResultTxBadSponsorship, TransactionResultResultTxBadMinSeqAgeOrGap, TransactionResultResultTxMalformed, TransactionResultResultTxSorobanInvalid, TransactionResultResultTxFrozenKeyAccessed, TransactionResultResult;
 var init_transaction_result_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_result_code();
@@ -30405,10 +30780,10 @@ var init_transaction_result_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-ext.js
 var TransactionResultExtBase, TransactionResultExtV0, TransactionResultExt;
 var init_transaction_result_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     TransactionResultExtBase = class _TransactionResultExtBase extends XdrValue {
@@ -30463,10 +30838,10 @@ var init_transaction_result_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result.js
 var TransactionResult;
 var init_transaction_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_result_result();
@@ -30507,10 +30882,10 @@ var init_transaction_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-pair.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-pair.js
 var TransactionResultPair;
 var init_transaction_result_pair = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-pair.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-pair.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -30546,10 +30921,10 @@ var init_transaction_result_pair = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-change-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-change-type.js
 var LedgerEntryChangeType;
 var init_ledger_entry_change_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-change-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-change-type.js"() {
     init_js_xdr();
     init_enum_value();
     LedgerEntryChangeType = class _LedgerEntryChangeType extends EnumValue {
@@ -30601,10 +30976,10 @@ var init_ledger_entry_change_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-change.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-change.js
 var LedgerEntryChangeBase, LedgerEntryChangeCreated, LedgerEntryChangeUpdated, LedgerEntryChangeRemoved, LedgerEntryChangeState, LedgerEntryChangeRestored, LedgerEntryChange;
 var init_ledger_entry_change = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-change.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-entry-change.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_entry_change_type();
@@ -30758,10 +31133,10 @@ var init_ledger_entry_change = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-meta.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-meta.js
 var OperationMeta;
 var init_operation_meta = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-meta.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-meta.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_entry_change();
@@ -30788,10 +31163,10 @@ var init_operation_meta = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v1.js
 var TransactionMetaV1;
 var init_transaction_meta_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_entry_change();
@@ -30827,10 +31202,10 @@ var init_transaction_meta_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v2.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v2.js
 var TransactionMetaV2;
 var init_transaction_meta_v2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v2.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v2.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_entry_change();
@@ -30875,10 +31250,10 @@ var init_transaction_meta_v2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-ext-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-ext-v1.js
 var SorobanTransactionMetaExtV1;
 var init_soroban_transaction_meta_ext_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-ext-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-ext-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -30923,10 +31298,10 @@ var init_soroban_transaction_meta_ext_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-ext.js
 var SorobanTransactionMetaExtBase, SorobanTransactionMetaExtV0, SorobanTransactionMetaExtV1Arm, SorobanTransactionMetaExt;
 var init_soroban_transaction_meta_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_transaction_meta_ext_v1();
@@ -31006,10 +31381,10 @@ var init_soroban_transaction_meta_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta.js
 var SorobanTransactionMeta;
 var init_soroban_transaction_meta = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_transaction_meta_ext();
@@ -31059,10 +31434,10 @@ var init_soroban_transaction_meta = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v3.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v3.js
 var TransactionMetaV3;
 var init_transaction_meta_v3 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v3.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v3.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -31119,10 +31494,10 @@ var init_transaction_meta_v3 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-meta-v2.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-meta-v2.js
 var OperationMetaV2;
 var init_operation_meta_v2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-meta-v2.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/operation-meta-v2.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -31164,10 +31539,10 @@ var init_operation_meta_v2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-v2.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-v2.js
 var SorobanTransactionMetaV2;
 var init_soroban_transaction_meta_v2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-v2.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/soroban-transaction-meta-v2.js"() {
     init_js_xdr();
     init_xdr_value();
     init_soroban_transaction_meta_ext();
@@ -31203,10 +31578,10 @@ var init_soroban_transaction_meta_v2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-event-stage.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-event-stage.js
 var TransactionEventStage;
 var init_transaction_event_stage = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-event-stage.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-event-stage.js"() {
     init_js_xdr();
     init_enum_value();
     TransactionEventStage = class _TransactionEventStage extends EnumValue {
@@ -31248,10 +31623,10 @@ var init_transaction_event_stage = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-event.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-event.js
 var TransactionEvent;
 var init_transaction_event = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-event.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-event.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_event_stage();
@@ -31287,10 +31662,10 @@ var init_transaction_event = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v4.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v4.js
 var TransactionMetaV4;
 var init_transaction_meta_v4 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v4.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta-v4.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -31361,10 +31736,10 @@ var init_transaction_meta_v4 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta.js
 var TransactionMetaBase, TransactionMetaOperations, TransactionMetaV1Arm, TransactionMetaV2Arm, TransactionMetaV3Arm, TransactionMetaV4Arm, TransactionMeta;
 var init_transaction_meta = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-meta.js"() {
     init_js_xdr();
     init_xdr_value();
     init_operation_meta();
@@ -31528,10 +31903,10 @@ var init_transaction_meta = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-meta.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-meta.js
 var TransactionResultMeta;
 var init_transaction_result_meta = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-meta.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-meta.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_result_pair();
@@ -31575,10 +31950,10 @@ var init_transaction_result_meta = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-upgrade-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-upgrade-type.js
 var LedgerUpgradeType;
 var init_ledger_upgrade_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-upgrade-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-upgrade-type.js"() {
     init_js_xdr();
     init_enum_value();
     LedgerUpgradeType = class _LedgerUpgradeType extends EnumValue {
@@ -31640,10 +32015,10 @@ var init_ledger_upgrade_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-upgrade.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-upgrade.js
 var LedgerUpgradeBase, LedgerUpgradeVersion, LedgerUpgradeBaseFee, LedgerUpgradeMaxTxSetSize, LedgerUpgradeBaseReserve, LedgerUpgradeFlags, LedgerUpgradeConfig, LedgerUpgradeMaxSorobanTxSetSize, LedgerUpgrade;
 var init_ledger_upgrade = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-upgrade.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-upgrade.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_upgrade_type();
@@ -31835,10 +32210,10 @@ var init_ledger_upgrade = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/upgrade-entry-meta.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/upgrade-entry-meta.js
 var UpgradeEntryMeta;
 var init_upgrade_entry_meta = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/upgrade-entry-meta.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/upgrade-entry-meta.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_upgrade();
@@ -31874,10 +32249,10 @@ var init_upgrade_entry_meta = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-scp-messages.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-scp-messages.js
 var LedgerScpMessages;
 var init_ledger_scp_messages = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-scp-messages.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-scp-messages.js"() {
     init_js_xdr();
     init_xdr_value();
     init_scp_envelope();
@@ -31912,10 +32287,10 @@ var init_ledger_scp_messages = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-history-entry-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-history-entry-v0.js
 var ScpHistoryEntryV0;
 var init_scp_history_entry_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-history-entry-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-history-entry-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_scp_quorum_set();
@@ -31951,10 +32326,10 @@ var init_scp_history_entry_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-history-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-history-entry.js
 var ScpHistoryEntryBase, ScpHistoryEntryV0Arm, ScpHistoryEntry;
 var init_scp_history_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-history-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/scp-history-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_scp_history_entry_v0();
@@ -32017,10 +32392,10 @@ var init_scp_history_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v0.js
 var LedgerCloseMetaV0;
 var init_ledger_close_meta_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_header_history_entry();
@@ -32078,10 +32453,10 @@ var init_ledger_close_meta_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-ext-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-ext-v1.js
 var LedgerCloseMetaExtV1;
 var init_ledger_close_meta_ext_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-ext-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-ext-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -32116,10 +32491,10 @@ var init_ledger_close_meta_ext_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-ext.js
 var LedgerCloseMetaExtBase, LedgerCloseMetaExtV0, LedgerCloseMetaExtV1Arm, LedgerCloseMetaExt;
 var init_ledger_close_meta_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_close_meta_ext_v1();
@@ -32199,10 +32574,10 @@ var init_ledger_close_meta_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v1.js
 var LedgerCloseMetaV1;
 var init_ledger_close_meta_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_close_meta_ext();
@@ -32283,10 +32658,10 @@ var init_ledger_close_meta_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-meta-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-meta-v1.js
 var TransactionResultMetaV1;
 var init_transaction_result_meta_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-meta-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-meta-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_extension_point();
@@ -32348,10 +32723,10 @@ var init_transaction_result_meta_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v2.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v2.js
 var LedgerCloseMetaV2;
 var init_ledger_close_meta_v2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v2.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-v2.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_close_meta_ext();
@@ -32426,10 +32801,10 @@ var init_ledger_close_meta_v2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta.js
 var LedgerCloseMetaBase, LedgerCloseMetaV0Arm, LedgerCloseMetaV1Arm, LedgerCloseMetaV2Arm, LedgerCloseMeta;
 var init_ledger_close_meta = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_close_meta_v0();
@@ -32540,10 +32915,10 @@ var init_ledger_close_meta = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-batch.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-batch.js
 var LedgerCloseMetaBatch;
 var init_ledger_close_meta_batch = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-batch.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-close-meta-batch.js"() {
     init_js_xdr();
     init_xdr_value();
     init_ledger_close_meta();
@@ -32585,10 +32960,10 @@ var init_ledger_close_meta_batch = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-flags.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-flags.js
 var LedgerHeaderFlags;
 var init_ledger_header_flags = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-flags.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/ledger-header-flags.js"() {
     init_js_xdr();
     init_enum_value();
     LedgerHeaderFlags = class _LedgerHeaderFlags extends EnumValue {
@@ -32630,19 +33005,19 @@ var init_ledger_header_flags = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/node-id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/node-id.js
 var NodeId;
 var init_node_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/node-id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/node-id.js"() {
     init_public_key();
     NodeId = PublicKey;
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry-flags.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry-flags.js
 var OfferEntryFlags;
 var init_offer_entry_flags = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry-flags.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/offer-entry-flags.js"() {
     init_js_xdr();
     init_enum_value();
     OfferEntryFlags = class _OfferEntryFlags extends EnumValue {
@@ -32668,10 +33043,10 @@ var init_offer_entry_flags = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-stats.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-stats.js
 var PeerStats;
 var init_peer_stats = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-stats.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/peer-stats.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -32769,10 +33144,10 @@ var init_peer_stats = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stored-transaction-set.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stored-transaction-set.js
 var StoredTransactionSetBase, StoredTransactionSetTxSet, StoredTransactionSetGeneralizedTxSet, StoredTransactionSet;
 var init_stored_transaction_set = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stored-transaction-set.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stored-transaction-set.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_set();
@@ -32864,10 +33239,10 @@ var init_stored_transaction_set = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state-v0.js
 var PersistedScpStateV0;
 var init_persisted_scp_state_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_scp_envelope();
@@ -32909,10 +33284,10 @@ var init_persisted_scp_state_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state-v1.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state-v1.js
 var PersistedScpStateV1;
 var init_persisted_scp_state_v1 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state-v1.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state-v1.js"() {
     init_js_xdr();
     init_xdr_value();
     init_scp_envelope();
@@ -32948,10 +33323,10 @@ var init_persisted_scp_state_v1 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state.js
 var PersistedScpStateBase, PersistedScpStateV0Arm, PersistedScpStateV1Arm, PersistedScpState;
 var init_persisted_scp_state = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/persisted-scp-state.js"() {
     init_js_xdr();
     init_xdr_value();
     init_persisted_scp_state_v0();
@@ -33039,10 +33414,10 @@ var init_persisted_scp_state = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-kind.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-kind.js
 var ScEnvMetaKind;
 var init_sc_env_meta_kind = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-kind.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-kind.js"() {
     init_js_xdr();
     init_enum_value();
     ScEnvMetaKind = class _ScEnvMetaKind extends EnumValue {
@@ -33071,10 +33446,10 @@ var init_sc_env_meta_kind = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-entry-interface-version.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-entry-interface-version.js
 var ScEnvMetaEntryInterfaceVersion;
 var init_sc_env_meta_entry_interface_version = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-entry-interface-version.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-entry-interface-version.js"() {
     init_js_xdr();
     init_xdr_value();
     ScEnvMetaEntryInterfaceVersion = class _ScEnvMetaEntryInterfaceVersion extends XdrValue {
@@ -33108,10 +33483,10 @@ var init_sc_env_meta_entry_interface_version = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-entry.js
 var ScEnvMetaEntryBase, ScEnvMetaEntryInterfaceVersionArm, ScEnvMetaEntry;
 var init_sc_env_meta_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-env-meta-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_env_meta_kind();
@@ -33181,10 +33556,10 @@ var init_sc_env_meta_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-kind.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-kind.js
 var ScMetaKind;
 var init_sc_meta_kind = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-kind.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-kind.js"() {
     init_js_xdr();
     init_enum_value();
     ScMetaKind = class _ScMetaKind extends EnumValue {
@@ -33205,10 +33580,10 @@ var init_sc_meta_kind = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-v0.js
 var ScMetaV0;
 var init_sc_meta_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -33240,10 +33615,10 @@ var init_sc_meta_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-entry.js
 var ScMetaEntryBase, ScMetaEntryScMetaV0, ScMetaEntry;
 var init_sc_meta_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-meta-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_meta_kind();
@@ -33302,10 +33677,10 @@ var init_sc_meta_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-entry-kind.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-entry-kind.js
 var ScSpecEntryKind;
 var init_sc_spec_entry_kind = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-entry-kind.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-entry-kind.js"() {
     init_js_xdr();
     init_enum_value();
     ScSpecEntryKind = class _ScSpecEntryKind extends EnumValue {
@@ -33362,10 +33737,10 @@ var init_sc_spec_entry_kind = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type.js
 var ScSpecType;
 var init_sc_spec_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type.js"() {
     init_js_xdr();
     init_enum_value();
     ScSpecType = class _ScSpecType extends EnumValue {
@@ -33445,10 +33820,10 @@ var init_sc_spec_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-bytes-n.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-bytes-n.js
 var ScSpecTypeBytesN;
 var init_sc_spec_type_bytes_n = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-bytes-n.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-bytes-n.js"() {
     init_js_xdr();
     init_xdr_value();
     ScSpecTypeBytesN = class _ScSpecTypeBytesN extends XdrValue {
@@ -33477,17 +33852,17 @@ var init_sc_spec_type_bytes_n = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-udt.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-udt.js
 var ScSpecTypeUdt;
 var init_sc_spec_type_udt = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-udt.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-udt.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
     ScSpecTypeUdt = class _ScSpecTypeUdt extends XdrValue {
       name;
       static schema = struct("ScSpecTypeUdt", {
-        name: xdrString(60)
+        name: xdrString(1024)
       });
       constructor(input3) {
         super();
@@ -33507,10 +33882,10 @@ var init_sc_spec_type_udt = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-def.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-def.js
 var ScSpecTypeDefBase, ScSpecTypeDefVal, ScSpecTypeDefBool, ScSpecTypeDefVoid, ScSpecTypeDefError, ScSpecTypeDefU32, ScSpecTypeDefI32, ScSpecTypeDefU64, ScSpecTypeDefI64, ScSpecTypeDefTimepoint, ScSpecTypeDefDuration, ScSpecTypeDefU128, ScSpecTypeDefI128, ScSpecTypeDefU256, ScSpecTypeDefI256, ScSpecTypeDefBytes, ScSpecTypeDefString, ScSpecTypeDefSymbol, ScSpecTypeDefAddress, ScSpecTypeDefMuxedAddress, ScSpecTypeDefOption, ScSpecTypeDefResult, ScSpecTypeDefVec, ScSpecTypeDefMap, ScSpecTypeDefTuple, ScSpecTypeDefBytesN, ScSpecTypeDefUdt, ScSpecTypeDef, ScSpecTypeMap, ScSpecTypeOption, ScSpecTypeResult, ScSpecTypeTuple, ScSpecTypeVec;
 var init_sc_spec_type_def = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-def.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-type-def.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_spec_type();
@@ -34141,10 +34516,10 @@ var init_sc_spec_type_def = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-function-input-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-function-input-v0.js
 var ScSpecFunctionInputV0;
 var init_sc_spec_function_input_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-function-input-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-function-input-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34185,10 +34560,10 @@ var init_sc_spec_function_input_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-function-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-function-v0.js
 var ScSpecFunctionV0;
 var init_sc_spec_function_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-function-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-function-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34235,10 +34610,10 @@ var init_sc_spec_function_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-struct-field-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-struct-field-v0.js
 var ScSpecUdtStructFieldV0;
 var init_sc_spec_udt_struct_field_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-struct-field-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-struct-field-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34279,10 +34654,10 @@ var init_sc_spec_udt_struct_field_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-struct-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-struct-v0.js
 var ScSpecUdtStructV0;
 var init_sc_spec_udt_struct_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-struct-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-struct-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34297,7 +34672,7 @@ var init_sc_spec_udt_struct_v0 = __esm({
         {
           doc: xdrString(1024),
           lib: xdrString(80),
-          name: xdrString(60),
+          name: xdrString(1024),
           fields: array2(ScSpecUdtStructFieldV0.schema, UNBOUNDED_MAX_LENGTH)
         }
       );
@@ -34328,10 +34703,10 @@ var init_sc_spec_udt_struct_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-v0-kind.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-v0-kind.js
 var ScSpecUdtUnionCaseV0Kind;
 var init_sc_spec_udt_union_case_v0_kind = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-v0-kind.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-v0-kind.js"() {
     init_js_xdr();
     init_enum_value();
     ScSpecUdtUnionCaseV0Kind = class _ScSpecUdtUnionCaseV0Kind extends EnumValue {
@@ -34372,10 +34747,10 @@ var init_sc_spec_udt_union_case_v0_kind = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-void-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-void-v0.js
 var ScSpecUdtUnionCaseVoidV0;
 var init_sc_spec_udt_union_case_void_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-void-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-void-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34410,10 +34785,10 @@ var init_sc_spec_udt_union_case_void_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-tuple-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-tuple-v0.js
 var ScSpecUdtUnionCaseTupleV0;
 var init_sc_spec_udt_union_case_tuple_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-tuple-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-tuple-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34454,10 +34829,10 @@ var init_sc_spec_udt_union_case_tuple_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-v0.js
 var ScSpecUdtUnionCaseV0Base, ScSpecUdtUnionCaseV0VoidV0, ScSpecUdtUnionCaseV0TupleV0, ScSpecUdtUnionCaseV0;
 var init_sc_spec_udt_union_case_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-case-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_spec_udt_union_case_v0_kind();
@@ -34554,10 +34929,10 @@ var init_sc_spec_udt_union_case_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-v0.js
 var ScSpecUdtUnionV0;
 var init_sc_spec_udt_union_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-union-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34572,7 +34947,7 @@ var init_sc_spec_udt_union_v0 = __esm({
         {
           doc: xdrString(1024),
           lib: xdrString(80),
-          name: xdrString(60),
+          name: xdrString(1024),
           cases: array2(ScSpecUdtUnionCaseV0.schema, UNBOUNDED_MAX_LENGTH)
         }
       );
@@ -34603,10 +34978,10 @@ var init_sc_spec_udt_union_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-enum-case-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-enum-case-v0.js
 var ScSpecUdtEnumCaseV0;
 var init_sc_spec_udt_enum_case_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-enum-case-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-enum-case-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34646,10 +35021,10 @@ var init_sc_spec_udt_enum_case_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-enum-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-enum-v0.js
 var ScSpecUdtEnumV0;
 var init_sc_spec_udt_enum_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-enum-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-enum-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34664,7 +35039,7 @@ var init_sc_spec_udt_enum_v0 = __esm({
         {
           doc: xdrString(1024),
           lib: xdrString(80),
-          name: xdrString(60),
+          name: xdrString(1024),
           cases: array2(ScSpecUdtEnumCaseV0.schema, UNBOUNDED_MAX_LENGTH)
         }
       );
@@ -34695,10 +35070,10 @@ var init_sc_spec_udt_enum_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-error-enum-case-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-error-enum-case-v0.js
 var ScSpecUdtErrorEnumCaseV0;
 var init_sc_spec_udt_error_enum_case_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-error-enum-case-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-error-enum-case-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34738,10 +35113,10 @@ var init_sc_spec_udt_error_enum_case_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-error-enum-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-error-enum-v0.js
 var ScSpecUdtErrorEnumV0;
 var init_sc_spec_udt_error_enum_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-error-enum-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-udt-error-enum-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34756,7 +35131,7 @@ var init_sc_spec_udt_error_enum_v0 = __esm({
         {
           doc: xdrString(1024),
           lib: xdrString(80),
-          name: xdrString(60),
+          name: xdrString(1024),
           cases: array2(ScSpecUdtErrorEnumCaseV0.schema, UNBOUNDED_MAX_LENGTH)
         }
       );
@@ -34787,10 +35162,10 @@ var init_sc_spec_udt_error_enum_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-param-location-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-param-location-v0.js
 var ScSpecEventParamLocationV0;
 var init_sc_spec_event_param_location_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-param-location-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-param-location-v0.js"() {
     init_js_xdr();
     init_enum_value();
     ScSpecEventParamLocationV0 = class _ScSpecEventParamLocationV0 extends EnumValue {
@@ -34828,10 +35203,10 @@ var init_sc_spec_event_param_location_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-param-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-param-v0.js
 var ScSpecEventParamV0;
 var init_sc_spec_event_param_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-param-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-param-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34878,10 +35253,10 @@ var init_sc_spec_event_param_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-data-format.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-data-format.js
 var ScSpecEventDataFormat;
 var init_sc_spec_event_data_format = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-data-format.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-data-format.js"() {
     init_js_xdr();
     init_enum_value();
     ScSpecEventDataFormat = class _ScSpecEventDataFormat extends EnumValue {
@@ -34923,10 +35298,10 @@ var init_sc_spec_event_data_format = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-v0.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-v0.js
 var ScSpecEventV0;
 var init_sc_spec_event_v0 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-v0.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-event-v0.js"() {
     init_js_xdr();
     init_xdr_value();
     init_xdr_string();
@@ -34942,7 +35317,7 @@ var init_sc_spec_event_v0 = __esm({
       static schema = struct("ScSpecEventV0", {
         doc: xdrString(1024),
         lib: xdrString(80),
-        name: xdrString(32),
+        name: xdrString(1024),
         prefixTopics: array2(xdrString(32), 2),
         params: array2(ScSpecEventParamV0.schema, UNBOUNDED_MAX_LENGTH),
         dataFormat: ScSpecEventDataFormat.schema
@@ -34982,10 +35357,10 @@ var init_sc_spec_event_v0 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-entry.js
 var ScSpecEntryBase, ScSpecEntryFunctionV0, ScSpecEntryUdtStructV0, ScSpecEntryUdtUnionV0, ScSpecEntryUdtEnumV0, ScSpecEntryUdtErrorEnumV0, ScSpecEntryEventV0, ScSpecEntry;
 var init_sc_spec_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/sc-spec-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_sc_spec_entry_kind();
@@ -35183,10 +35558,10 @@ var init_sc_spec_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/short-hash-seed.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/short-hash-seed.js
 var ShortHashSeed;
 var init_short_hash_seed = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/short-hash-seed.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/short-hash-seed.js"() {
     init_js_xdr();
     init_xdr_value();
     ShortHashSeed = class _ShortHashSeed extends XdrValue {
@@ -35212,10 +35587,10 @@ var init_short_hash_seed = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/serialized-binary-fuse-filter.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/serialized-binary-fuse-filter.js
 var SerializedBinaryFuseFilter;
 var init_serialized_binary_fuse_filter = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/serialized-binary-fuse-filter.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/serialized-binary-fuse-filter.js"() {
     init_js_xdr();
     init_xdr_value();
     init_binary_fuse_filter_type();
@@ -35286,10 +35661,10 @@ var init_serialized_binary_fuse_filter = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stored-debug-transaction-set.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stored-debug-transaction-set.js
 var StoredDebugTransactionSet;
 var init_stored_debug_transaction_set = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stored-debug-transaction-set.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/stored-debug-transaction-set.js"() {
     init_js_xdr();
     init_xdr_value();
     init_stored_transaction_set();
@@ -35330,10 +35705,10 @@ var init_stored_debug_transaction_set = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-message-response-type.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-message-response-type.js
 var SurveyMessageResponseType;
 var init_survey_message_response_type = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-message-response-type.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-message-response-type.js"() {
     init_js_xdr();
     init_enum_value();
     SurveyMessageResponseType = class _SurveyMessageResponseType extends EnumValue {
@@ -35366,10 +35741,10 @@ var init_survey_message_response_type = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-peer-data.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-peer-data.js
 var TimeSlicedPeerData;
 var init_time_sliced_peer_data = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-peer-data.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-peer-data.js"() {
     init_js_xdr();
     init_xdr_value();
     init_peer_stats();
@@ -35404,10 +35779,10 @@ var init_time_sliced_peer_data = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-node-data.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-node-data.js
 var TimeSlicedNodeData;
 var init_time_sliced_node_data = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-node-data.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/time-sliced-node-data.js"() {
     init_js_xdr();
     init_xdr_value();
     TimeSlicedNodeData = class _TimeSlicedNodeData extends XdrValue {
@@ -35481,10 +35856,10 @@ var init_time_sliced_node_data = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/topology-response-body-v2.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/topology-response-body-v2.js
 var TopologyResponseBodyV2;
 var init_topology_response_body_v2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/topology-response-body-v2.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/topology-response-body-v2.js"() {
     init_js_xdr();
     init_xdr_value();
     init_time_sliced_peer_data();
@@ -35529,10 +35904,10 @@ var init_topology_response_body_v2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-response-body.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-response-body.js
 var SurveyResponseBodyBase, SurveyResponseBodySurveyTopologyResponseV2, SurveyResponseBody;
 var init_survey_response_body = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-response-body.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/survey-response-body.js"() {
     init_js_xdr();
     init_xdr_value();
     init_survey_message_response_type();
@@ -35606,10 +35981,10 @@ var init_survey_response_body = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/threshold-indexes.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/threshold-indexes.js
 var ThresholdIndexes;
 var init_threshold_indexes = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/threshold-indexes.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/threshold-indexes.js"() {
     init_js_xdr();
     init_enum_value();
     ThresholdIndexes = class _ThresholdIndexes extends EnumValue {
@@ -35647,10 +36022,10 @@ var init_threshold_indexes = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-entry-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-entry-ext.js
 var TransactionHistoryEntryExtBase, TransactionHistoryEntryExtV0, TransactionHistoryEntryExtGeneralizedTxSet, TransactionHistoryEntryExt;
 var init_transaction_history_entry_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-entry-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-entry-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     init_generalized_transaction_set();
@@ -35734,10 +36109,10 @@ var init_transaction_history_entry_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-entry.js
 var TransactionHistoryEntry;
 var init_transaction_history_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_set();
@@ -35778,10 +36153,10 @@ var init_transaction_history_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-set.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-set.js
 var TransactionResultSet;
 var init_transaction_result_set = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-set.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-result-set.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_result_pair();
@@ -35811,10 +36186,10 @@ var init_transaction_result_set = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-result-entry-ext.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-result-entry-ext.js
 var TransactionHistoryResultEntryExtBase, TransactionHistoryResultEntryExtV0, TransactionHistoryResultEntryExt;
 var init_transaction_history_result_entry_ext = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-result-entry-ext.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-result-entry-ext.js"() {
     init_js_xdr();
     init_xdr_value();
     TransactionHistoryResultEntryExtBase = class _TransactionHistoryResultEntryExtBase extends XdrValue {
@@ -35869,10 +36244,10 @@ var init_transaction_history_result_entry_ext = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-result-entry.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-result-entry.js
 var TransactionHistoryResultEntry;
 var init_transaction_history_result_entry = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-result-entry.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-history-result-entry.js"() {
     init_js_xdr();
     init_xdr_value();
     init_transaction_result_set();
@@ -35913,10 +36288,10 @@ var init_transaction_history_result_entry = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-signature-payload-tagged-transaction.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-signature-payload-tagged-transaction.js
 var TransactionSignaturePayloadTaggedTransactionBase, TransactionSignaturePayloadTaggedTransactionTx, TransactionSignaturePayloadTaggedTransactionTxFeeBump, TransactionSignaturePayloadTaggedTransaction;
 var init_transaction_signature_payload_tagged_transaction = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-signature-payload-tagged-transaction.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-signature-payload-tagged-transaction.js"() {
     init_js_xdr();
     init_xdr_value();
     init_envelope_type();
@@ -36005,10 +36380,10 @@ var init_transaction_signature_payload_tagged_transaction = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-signature-payload.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-signature-payload.js
 var TransactionSignaturePayload;
 var init_transaction_signature_payload = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-signature-payload.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/transaction-signature-payload.js"() {
     init_js_xdr();
     init_xdr_value();
     init_hash();
@@ -36046,10 +36421,10 @@ var init_transaction_signature_payload = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-flags.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-flags.js
 var TrustLineFlags;
 var init_trust_line_flags = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-flags.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/trust-line-flags.js"() {
     init_js_xdr();
     init_enum_value();
     TrustLineFlags = class _TrustLineFlags extends EnumValue {
@@ -36085,12 +36460,13 @@ var init_trust_line_flags = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/constants.js
-var CONTRACT_COST_COUNT_LIMIT, SC_SPEC_DOC_LIMIT, SCSYMBOL_LIMIT, MASK_ACCOUNT_FLAGS, MASK_ACCOUNT_FLAGS_V17, MAX_SIGNERS, MASK_TRUSTLINE_FLAGS, MASK_TRUSTLINE_FLAGS_V13, MASK_TRUSTLINE_FLAGS_V17, MASK_OFFERENTRY_FLAGS, MASK_CLAIMABLE_BALANCE_FLAGS, MASK_LEDGER_HEADER_FLAGS, AUTH_MSG_FLAG_FLOW_CONTROL_BYTES_REQUESTED, TX_ADVERT_VECTOR_MAX_SIZE, TX_DEMAND_VECTOR_MAX_SIZE, MAX_OPS_PER_TX, LIQUIDITY_POOL_FEE_V18;
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/constants.js
+var CONTRACT_COST_COUNT_LIMIT, SC_SPEC_DOC_LIMIT, SC_SPEC_TYPE_NAME_LIMIT, SCSYMBOL_LIMIT, MASK_ACCOUNT_FLAGS, MASK_ACCOUNT_FLAGS_V17, MAX_SIGNERS, MASK_TRUSTLINE_FLAGS, MASK_TRUSTLINE_FLAGS_V13, MASK_TRUSTLINE_FLAGS_V17, MASK_OFFERENTRY_FLAGS, MASK_CLAIMABLE_BALANCE_FLAGS, MASK_LEDGER_HEADER_FLAGS, AUTH_MSG_FLAG_FLOW_CONTROL_BYTES_REQUESTED, TX_ADVERT_VECTOR_MAX_SIZE, TX_DEMAND_VECTOR_MAX_SIZE, MAX_OPS_PER_TX, LIQUIDITY_POOL_FEE_V18;
 var init_constants = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/constants.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/generated/constants.js"() {
     CONTRACT_COST_COUNT_LIMIT = 1024;
     SC_SPEC_DOC_LIMIT = 1024;
+    SC_SPEC_TYPE_NAME_LIMIT = 1024;
     SCSYMBOL_LIMIT = 32;
     MASK_ACCOUNT_FLAGS = 7;
     MASK_ACCOUNT_FLAGS_V17 = 15;
@@ -36109,10 +36485,10 @@ var init_constants = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/int128.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/int128.js
 var MIN, MAX, Int128;
 var init_int128 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/int128.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/int128.js"() {
     init_bigint_value();
     init_bigint_parts();
     init_int128_parts();
@@ -36140,10 +36516,10 @@ var init_int128 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/uint128.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/uint128.js
 var MIN2, MAX2, Uint128;
 var init_uint128 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/uint128.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/uint128.js"() {
     init_bigint_value();
     init_bigint_parts();
     init_uint128_parts();
@@ -36167,10 +36543,10 @@ var init_uint128 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/int256.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/int256.js
 var MIN3, MAX3, Int256;
 var init_int256 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/int256.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/int256.js"() {
     init_bigint_value();
     init_bigint_parts();
     init_int256_parts();
@@ -36194,10 +36570,10 @@ var init_int256 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/uint256.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/uint256.js
 var MIN4, MAX4, Uint256;
 var init_uint256 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/uint256.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/dx/uint256.js"() {
     init_bigint_value();
     init_bigint_parts();
     init_uint256_parts();
@@ -36221,7 +36597,7 @@ var init_uint256 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/util.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/util.js
 function expectUnionVariant(value, type) {
   if (value.type !== type) {
     throw new TypeError(
@@ -36234,11 +36610,11 @@ function isUnionVariant(value, type) {
   return value.type === type;
 }
 var init_util = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/util.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/util.js"() {
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/index.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/index.js
 var xdr_exports = {};
 __export(xdr_exports, {
   AUTH_MSG_FLAG_FLOW_CONTROL_BYTES_REQUESTED: () => AUTH_MSG_FLAG_FLOW_CONTROL_BYTES_REQUESTED,
@@ -36775,6 +37151,7 @@ __export(xdr_exports, {
   MuxedAccountEd25519: () => MuxedAccountEd25519,
   MuxedAccountMed25519: () => MuxedAccountMed25519,
   MuxedAccountMuxedEd25519: () => MuxedAccountMuxedEd25519,
+  MuxedContract: () => MuxedContract,
   MuxedEd25519Account: () => MuxedEd25519Account,
   NodeId: () => NodeId,
   OfferEntry: () => OfferEntry,
@@ -36941,12 +37318,14 @@ __export(xdr_exports, {
   RevokeSponsorshipType: () => RevokeSponsorshipType,
   SCSYMBOL_LIMIT: () => SCSYMBOL_LIMIT,
   SC_SPEC_DOC_LIMIT: () => SC_SPEC_DOC_LIMIT,
+  SC_SPEC_TYPE_NAME_LIMIT: () => SC_SPEC_TYPE_NAME_LIMIT,
   ScAddress: () => ScAddress,
   ScAddressAccount: () => ScAddressAccount,
   ScAddressClaimableBalance: () => ScAddressClaimableBalance,
   ScAddressContract: () => ScAddressContract,
   ScAddressLiquidityPool: () => ScAddressLiquidityPool,
   ScAddressMuxedAccount: () => ScAddressMuxedAccount,
+  ScAddressMuxedContract: () => ScAddressMuxedContract,
   ScAddressType: () => ScAddressType,
   ScBytes: () => ScBytes,
   ScContractInstance: () => ScContractInstance,
@@ -37174,8 +37553,12 @@ __export(xdr_exports, {
   StellarValueExt: () => StellarValueExt,
   StellarValueExtBasic: () => StellarValueExtBasic,
   StellarValueExtEmptyTxSet: () => StellarValueExtEmptyTxSet,
+  StellarValueExtEmptyTxSetMs: () => StellarValueExtEmptyTxSetMs,
   StellarValueExtSigned: () => StellarValueExtSigned,
+  StellarValueExtSignedMs: () => StellarValueExtSignedMs,
+  StellarValueProposedMsValue: () => StellarValueProposedMsValue,
   StellarValueProposedValue: () => StellarValueProposedValue,
+  StellarValueSignedMsValue: () => StellarValueSignedMsValue,
   StellarValueType: () => StellarValueType,
   StoredDebugTransactionSet: () => StoredDebugTransactionSet,
   StoredTransactionSet: () => StoredTransactionSet,
@@ -37401,7 +37784,7 @@ function makeIntShim(signed, bits) {
 }
 var Int64, Uint64, Int32, Uint32;
 var init_xdr = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/xdr/index.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/xdr/index.js"() {
     init_js_xdr();
     init_js_xdr();
     init_bigint_parts();
@@ -37650,6 +38033,7 @@ var init_xdr = __esm({
     init_message_type();
     init_muxed_account();
     init_muxed_account_med25519();
+    init_muxed_contract();
     init_muxed_ed25519_account();
     init_node_id();
     init_offer_entry();
@@ -37788,7 +38172,9 @@ var init_xdr = __esm({
     init_stellar_message();
     init_stellar_value();
     init_stellar_value_ext();
+    init_stellar_value_proposed_ms_value();
     init_stellar_value_proposed_value();
+    init_stellar_value_signed_ms_value();
     init_stellar_value_type();
     init_stored_debug_transaction_set();
     init_stored_transaction_set();
@@ -39051,7 +39437,7 @@ var init_ed25519 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/signing.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/signing.js
 function generate(secretKey) {
   return getPublicKey(secretKey);
 }
@@ -39064,26 +39450,124 @@ function verify2(data, signature, rawPublicKey) {
   });
 }
 var init_signing = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/signing.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/signing.js"() {
     init_ed25519();
     init_sha2();
     hashes.sha512 = sha512;
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/hashing.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/hashing.js
 function hash2(data) {
   const bytes = typeof data === "string" ? stringToUint8Array(data) : data;
   return sha256(bytes);
 }
 var init_hashing = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/hashing.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/hashing.js"() {
     init_sha2();
     init_uint8array_extras();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/keypair.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/decode_encode_muxed_account.js
+function canonicalUint64Id(id) {
+  return parseUint64Id(id).toString();
+}
+function parseUint64Id(id) {
+  if (typeof id !== "string") {
+    throw new Error("id should be a string representing a number (uint64)");
+  }
+  if (id.length > 22) {
+    throw new Error("id must have at most 22 digits");
+  }
+  if (!/^\d+$/.test(id)) {
+    throw new Error(`id is not a valid uint64 string: ${id}`);
+  }
+  const value = BigInt(id);
+  if (value > MAX_UINT64) {
+    throw new Error(
+      `id value out of range for uint64 [0, ${MAX_UINT64}]: ${id}`
+    );
+  }
+  return value;
+}
+function decodeAddressToMuxedAccount(address) {
+  if (StrKey.isValidMed25519PublicKey(address)) {
+    return _decodeAddressFullyToMuxedAccount(address);
+  }
+  return MuxedAccount.keyTypeEd25519(StrKey.decodeEd25519PublicKey(address));
+}
+function encodeMuxedAccountToAddress(muxedAccount) {
+  if (muxedAccount.type === "keyTypeMuxedEd25519") {
+    return _encodeMuxedAccountFullyToAddress(muxedAccount);
+  }
+  return StrKey.encodeEd25519PublicKey(muxedAccount.value.toBytes());
+}
+function encodeMuxedAccount(address, id) {
+  if (!StrKey.isValidEd25519PublicKey(address)) {
+    throw new Error("address should be a Stellar account ID (G...)");
+  }
+  return MuxedAccount.keyTypeMuxedEd25519(
+    new MuxedAccountMed25519({
+      id: Uint64.fromString(canonicalUint64Id(id)),
+      ed25519: StrKey.decodeEd25519PublicKey(address)
+    })
+  );
+}
+function extractBaseAddress(address) {
+  if (StrKey.isValidEd25519PublicKey(address) || StrKey.isValidContract(address)) {
+    return address;
+  }
+  if (StrKey.isValidMuxedContract(address)) {
+    return StrKey.encodeContract(
+      StrKey.decodeMuxedContract(address).subarray(0, 32)
+    );
+  }
+  if (!StrKey.isValidMed25519PublicKey(address)) {
+    throw new TypeError(
+      `expected an account or contract address (G..., M..., C... or W...), got ${address}`
+    );
+  }
+  const muxedAccount = decodeAddressToMuxedAccount(address);
+  if (muxedAccount.type !== "keyTypeMuxedEd25519") {
+    throw new TypeError(`expected muxed account (M...), got ${address}`);
+  }
+  return StrKey.encodeEd25519PublicKey(muxedAccount.value.ed25519.toBytes());
+}
+function _decodeAddressFullyToMuxedAccount(address) {
+  const rawBytes = StrKey.decodeMed25519PublicKey(address);
+  return MuxedAccount.keyTypeMuxedEd25519(
+    new MuxedAccountMed25519({
+      id: Uint64.fromXdr(rawBytes.subarray(-8)),
+      ed25519: rawBytes.subarray(0, -8)
+    })
+  );
+}
+function _encodeMuxedAccountFullyToAddress(muxedAccount) {
+  if (muxedAccount.type === "keyTypeEd25519") {
+    return encodeMuxedAccountToAddress(muxedAccount);
+  }
+  const muxed = muxedAccount.value;
+  return StrKey.encodeMed25519PublicKey(
+    concatUint8Arrays([
+      muxed.ed25519.toBytes(),
+      MuxedAccountMed25519.schema.encode(muxed.toXdrObject()).subarray(0, 8)
+    ])
+  );
+}
+var MAX_UINT64;
+var init_decode_encode_muxed_account = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/decode_encode_muxed_account.js"() {
+    init_uint8array_extras();
+    init_xdr();
+    init_strkey();
+    init_muxed_account();
+    init_muxed_account_med25519();
+    MAX_UINT64 = BigInt("18446744073709551615");
+  }
+});
+
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/keypair.js
 function isSignature(value) {
   if (value instanceof Signature) return true;
   if (typeof value !== "object" || value === null) return false;
@@ -39096,19 +39580,20 @@ function toBytes(input3) {
 }
 var MESSAGE_PREFIX, Keypair;
 var init_keypair = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/keypair.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/keypair.js"() {
     init_ed25519();
     init_sha2();
     init_uint8array_extras();
     init_signing();
     init_strkey();
     init_hashing();
+    init_decode_encode_muxed_account();
     init_xdr();
     init_public_key();
-    init_muxed_account();
-    init_muxed_account_med25519();
     init_decorated_signature();
     init_signature();
+    init_muxed_account();
+    init_muxed_account_med25519();
     hashes.sha512 = sha512;
     MESSAGE_PREFIX = stringToUint8Array("Stellar Signed Message:\n");
     Keypair = class {
@@ -39210,8 +39695,8 @@ var init_keypair = __esm({
        * You will get a different type of muxed account depending on whether or not
        * you pass an ID.
        *
-       * @param id - stringified integer indicating the underlying muxed
-       *     ID of the new account object
+       * @param id - the underlying muxed ID of the new account object, as a
+       *     uint64 in decimal digits. Leading zeros are removed. At most 22 digits.
        */
       xdrMuxedAccount(id) {
         if (typeof id !== "undefined") {
@@ -39220,7 +39705,7 @@ var init_keypair = __esm({
           }
           return MuxedAccount.keyTypeMuxedEd25519(
             new MuxedAccountMed25519({
-              id: Uint64.fromString(id),
+              id: Uint64.fromString(canonicalUint64Id(id)),
               ed25519: this._publicKey
             })
           );
@@ -40884,16 +41369,16 @@ var init_bignumber = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/bignumber.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/bignumber.js
 var BigNumber2;
 var init_bignumber2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/bignumber.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/bignumber.js"() {
     init_bignumber();
     BigNumber2 = bignumber_default.clone({ STRICT: true });
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/continued_fraction.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/continued_fraction.js
 function best_r(rawNumber) {
   let number4 = new BigNumber2(rawNumber);
   let a;
@@ -40970,282 +41455,68 @@ function best_r(rawNumber) {
 }
 var MAX_INT, MAX_INT_BN;
 var init_continued_fraction = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/continued_fraction.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/continued_fraction.js"() {
     init_bignumber2();
     MAX_INT = (1 << 31 >>> 0) - 1;
     MAX_INT_BN = new BigNumber2(MAX_INT);
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/account.js
-var Account;
-var init_account = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/account.js"() {
-    init_bignumber2();
-    init_strkey();
-    Account = class {
-      _accountId;
-      sequence;
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/config.js
+var defaultConfig, config2, Config;
+var init_config = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/config.js"() {
+    defaultConfig = {
+      allowHttp: false,
+      timeout: 0
+    };
+    config2 = { ...defaultConfig };
+    Config = class {
       /**
-       * @param accountId - ID of the account (ex.
-       *     `GB3KJPLFUYN5VL6R3GU3EGCGVCKFDSD7BEDX42HWG5BWFKB3KQGJJRMA`). If you
-       *     provide a muxed account address, this will throw; use {@link
-       *     MuxedAccount} instead.
-       * @param sequence - current sequence number of the account
+       * Sets `allowHttp` flag globally. When set to `true`, connections to insecure
+       * http protocol servers will be allowed. Must be set to `false` in
+       * production.
+       * @defaultValue false
        */
-      constructor(accountId, sequence) {
-        if (StrKey.isValidMed25519PublicKey(accountId)) {
-          throw new Error("accountId is an M-address; use MuxedAccount instead");
-        }
-        if (!StrKey.isValidEd25519PublicKey(accountId)) {
-          throw new Error("accountId is invalid");
-        }
-        if (!(typeof sequence === "string")) {
-          throw new Error("sequence must be of type string");
-        }
-        let parsed;
-        try {
-          parsed = new BigNumber2(sequence);
-        } catch {
-          throw new Error("sequence is not a valid number");
-        }
-        if (parsed.isNaN()) {
-          throw new Error("sequence is not a valid number");
-        }
-        this._accountId = accountId;
-        this.sequence = parsed;
+      static setAllowHttp(value) {
+        config2.allowHttp = value;
       }
       /**
-       * Returns Stellar account ID, ex.
-       * `GB3KJPLFUYN5VL6R3GU3EGCGVCKFDSD7BEDX42HWG5BWFKB3KQGJJRMA`.
+       * Sets `timeout` flag globally. When set to anything besides 0, the request
+       * will timeout after specified time (ms).
+       * @defaultValue 0
        */
-      accountId() {
-        return this._accountId;
+      static setTimeout(value) {
+        config2.timeout = value;
       }
       /**
-       * Returns sequence number for the account as a string
+       * Returns the configured `allowHttp` flag.
+       * @returns The allowHttp value.
        */
-      sequenceNumber() {
-        return this.sequence.toString();
+      static isAllowHttp() {
+        return config2.allowHttp;
       }
       /**
-       * Increments sequence number in this object by one.
+       * Returns the configured `timeout` flag.
+       * @returns The timeout value.
        */
-      incrementSequenceNumber() {
-        this.sequence = this.sequence.plus(1);
+      static getTimeout() {
+        return config2.timeout;
+      }
+      /**
+       * Sets all global config flags to default values.
+       */
+      static setDefault() {
+        config2 = { ...defaultConfig };
       }
     };
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/decode_encode_muxed_account.js
-function decodeAddressToMuxedAccount(address) {
-  if (StrKey.isValidMed25519PublicKey(address)) {
-    return _decodeAddressFullyToMuxedAccount(address);
-  }
-  return MuxedAccount.keyTypeEd25519(StrKey.decodeEd25519PublicKey(address));
-}
-function encodeMuxedAccountToAddress(muxedAccount) {
-  if (muxedAccount.type === "keyTypeMuxedEd25519") {
-    return _encodeMuxedAccountFullyToAddress(muxedAccount);
-  }
-  return StrKey.encodeEd25519PublicKey(muxedAccount.value.toBytes());
-}
-function encodeMuxedAccount(address, id) {
-  if (!StrKey.isValidEd25519PublicKey(address)) {
-    throw new Error("address should be a Stellar account ID (G...)");
-  }
-  if (typeof id !== "string") {
-    throw new Error("id should be a string representing a number (uint64)");
-  }
-  return MuxedAccount.keyTypeMuxedEd25519(
-    new MuxedAccountMed25519({
-      id: Uint64.fromString(id),
-      ed25519: StrKey.decodeEd25519PublicKey(address)
-    })
-  );
-}
-function extractBaseAddress(address) {
-  if (StrKey.isValidEd25519PublicKey(address)) {
-    return address;
-  }
-  if (!StrKey.isValidMed25519PublicKey(address)) {
-    throw new TypeError(`expected muxed account (M...), got ${address}`);
-  }
-  const muxedAccount = decodeAddressToMuxedAccount(address);
-  if (muxedAccount.type !== "keyTypeMuxedEd25519") {
-    throw new TypeError(`expected muxed account (M...), got ${address}`);
-  }
-  return StrKey.encodeEd25519PublicKey(muxedAccount.value.ed25519.toBytes());
-}
-function _decodeAddressFullyToMuxedAccount(address) {
-  const rawBytes = StrKey.decodeMed25519PublicKey(address);
-  return MuxedAccount.keyTypeMuxedEd25519(
-    new MuxedAccountMed25519({
-      id: Uint64.fromXdr(rawBytes.subarray(-8)),
-      ed25519: rawBytes.subarray(0, -8)
-    })
-  );
-}
-function _encodeMuxedAccountFullyToAddress(muxedAccount) {
-  if (muxedAccount.type === "keyTypeEd25519") {
-    return encodeMuxedAccountToAddress(muxedAccount);
-  }
-  const muxed = muxedAccount.value;
-  return StrKey.encodeMed25519PublicKey(
-    concatUint8Arrays([
-      muxed.ed25519.toBytes(),
-      MuxedAccountMed25519.schema.encode(muxed.toXdrObject()).subarray(0, 8)
-    ])
-  );
-}
-var init_decode_encode_muxed_account = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/decode_encode_muxed_account.js"() {
-    init_uint8array_extras();
-    init_xdr();
-    init_strkey();
-    init_muxed_account();
-    init_muxed_account_med25519();
-  }
-});
-
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/muxed_account.js
-function validateUint64Id(id) {
-  let value;
-  try {
-    value = BigInt(id);
-  } catch {
-    throw new Error(`id is not a valid uint64 string: ${id}`);
-  }
-  if (value < BigInt(0) || value > MAX_UINT64) {
-    throw new Error(
-      `id value out of range for uint64 [0, ${MAX_UINT64}]: ${id}`
-    );
-  }
-}
-var MAX_UINT64, MuxedAccount2;
-var init_muxed_account2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/muxed_account.js"() {
-    init_account();
-    init_strkey();
-    init_decode_encode_muxed_account();
-    MAX_UINT64 = BigInt("18446744073709551615");
-    MuxedAccount2 = class _MuxedAccount {
-      account;
-      _muxedXdr;
-      _mAddress;
-      _id;
-      /**
-       * @param baseAccount - the {@link Account} instance representing the
-       *     underlying G... address
-       * @param id - a stringified uint64 value that represents the ID of the
-       *     muxed account
-       */
-      constructor(baseAccount, id) {
-        const accountId = baseAccount.accountId();
-        if (!StrKey.isValidEd25519PublicKey(accountId)) {
-          throw new Error("accountId is invalid");
-        }
-        validateUint64Id(id);
-        this.account = baseAccount;
-        this._muxedXdr = encodeMuxedAccount(accountId, id);
-        this._mAddress = encodeMuxedAccountToAddress(this._muxedXdr);
-        this._id = id;
-      }
-      /**
-       * Parses an M-address into a MuxedAccount object.
-       *
-       * @param  mAddress    - an M-address to transform
-       * @param  sequenceNum - the sequence number of the underlying {@link
-       *     Account}, to use for the underlying base account {@link
-       *     MuxedAccount.baseAccount}. If you're using the SDK, you can use
-       *     `server.loadAccount` to fetch this if you don't know it.
-       */
-      static fromAddress(mAddress, sequenceNum) {
-        const muxedAccount = decodeAddressToMuxedAccount(mAddress);
-        const gAddress = extractBaseAddress(mAddress);
-        if (muxedAccount.type !== "keyTypeMuxedEd25519") {
-          throw new Error("accountId is invalid");
-        }
-        const id = muxedAccount.value.id.toString();
-        return new _MuxedAccount(new Account(gAddress, sequenceNum), id);
-      }
-      /**
-       * Returns the underlying account object shared among all muxed
-       * accounts with this Stellar address.
-       */
-      baseAccount() {
-        return this.account;
-      }
-      /**
-       * Returns the M-address representing this account's (G-address, ID).
-       */
-      accountId() {
-        return this._mAddress;
-      }
-      /**
-       * Returns the uint64 ID of this muxed account as a string.
-       */
-      id() {
-        return this._id;
-      }
-      /**
-       * Updates the muxed account's ID, regenerating the M-address accordingly.
-       *
-       * @param id - a stringified uint64 value to set as the new muxed account ID
-       */
-      setId(id) {
-        if (typeof id !== "string") {
-          throw new Error("id should be a string representing a number (uint64)");
-        }
-        validateUint64Id(id);
-        this._muxedXdr = encodeMuxedAccount(this.account.accountId(), id);
-        this._mAddress = encodeMuxedAccountToAddress(this._muxedXdr);
-        this._id = id;
-        return this;
-      }
-      /**
-       * Returns the stringified sequence number for the underlying account.
-       */
-      sequenceNumber() {
-        return this.account.sequenceNumber();
-      }
-      /**
-       * Increments the underlying account's sequence number by one.
-       */
-      incrementSequenceNumber() {
-        this.account.incrementSequenceNumber();
-      }
-      /**
-       * Returns the XDR object representing this muxed account's
-       * G-address and uint64 ID.
-       */
-      toXdrObject() {
-        return this._muxedXdr;
-      }
-      /**
-       * @deprecated Use {@link toXdrObject} instead.
-       * Deprecated in version v17.0.0
-       */
-      toXDRObject() {
-        return this.toXdrObject();
-      }
-      /**
-       * Checks whether two muxed accounts are equal by comparing their M-addresses.
-       *
-       * @param otherMuxedAccount - the MuxedAccount to compare against
-       */
-      equals(otherMuxedAccount) {
-        return this.accountId() === otherMuxedAccount.accountId();
-      }
-    };
-  }
-});
-
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/utils.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/utils.js
 var Utils;
 var init_utils3 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/utils.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/utils.js"() {
     Utils = class {
       /**
        * Verifies if the current date is within the transaction's timebounds
@@ -41415,13 +41686,13 @@ function defaultTransformer(data, headers) {
   }
   return data;
 }
-async function request(configOrUrl, config2, defaults, method, interceptors, data) {
+async function request(configOrUrl, config3, defaults, method, interceptors, data) {
   if (typeof configOrUrl === "string") {
-    config2 = config2 || {};
-    config2.url = configOrUrl;
+    config3 = config3 || {};
+    config3.url = configOrUrl;
   } else
-    config2 = configOrUrl || {};
-  const options = mergeAxiosOptions(config2, defaults || {});
+    config3 = configOrUrl || {};
+  const options = mergeAxiosOptions(config3, defaults || {});
   options.fetchOptions = options.fetchOptions || {};
   options.timeout = options.timeout || 0;
   options.headers = new Headers(options.headers || {});
@@ -41480,28 +41751,28 @@ function createAxiosInstance(defaults) {
     request: new AxiosInterceptorManager(),
     response: new AxiosInterceptorManager()
   };
-  const axios2 = (url2, config2) => request(url2, config2, defaults, void 0, interceptors);
+  const axios2 = (url2, config3) => request(url2, config3, defaults, void 0, interceptors);
   axios2.defaults = defaults;
   axios2.interceptors = interceptors;
-  axios2.getUri = (config2) => {
-    const merged = mergeAxiosOptions(config2 || {}, defaults);
+  axios2.getUri = (config3) => {
+    const merged = mergeAxiosOptions(config3 || {}, defaults);
     return buildURL(merged);
   };
-  axios2.request = (config2) => request(config2, void 0, defaults, void 0, interceptors);
+  axios2.request = (config3) => request(config3, void 0, defaults, void 0, interceptors);
   ["get", "delete", "head", "options"].forEach((method) => {
-    axios2[method] = (url2, config2) => request(url2, config2, defaults, method, interceptors);
+    axios2[method] = (url2, config3) => request(url2, config3, defaults, method, interceptors);
   });
   ["post", "put", "patch"].forEach((method) => {
-    axios2[method] = (url2, data, config2) => request(url2, config2, defaults, method, interceptors, data);
+    axios2[method] = (url2, data, config3) => request(url2, config3, defaults, method, interceptors, data);
   });
   ["postForm", "putForm", "patchForm"].forEach((method) => {
-    axios2[method] = (url2, data, config2) => {
-      config2 = config2 || {};
-      config2.headers = new Headers(config2.headers || {});
-      config2.headers.set("content-type", "application/x-www-form-urlencoded");
+    axios2[method] = (url2, data, config3) => {
+      config3 = config3 || {};
+      config3.headers = new Headers(config3.headers || {});
+      config3.headers.set("content-type", "application/x-www-form-urlencoded");
       return request(
         url2,
-        config2,
+        config3,
         defaults,
         method.replace("Form", ""),
         interceptors,
@@ -41543,7 +41814,7 @@ var init_dist = __esm({
       response;
       status;
       isAxiosError;
-      constructor(message, code, config2, request2, response) {
+      constructor(message, code, config3, request2, response) {
         super(message);
         if (Error.captureStackTrace) {
           Error.captureStackTrace(this, this.constructor);
@@ -41552,7 +41823,7 @@ var init_dist = __esm({
         }
         this.name = "AxiosError";
         this.code = code;
-        this.config = config2;
+        this.config = config3;
         this.request = request2;
         this.response = response;
         this.isAxiosError = true;
@@ -41568,11 +41839,11 @@ var init_dist = __esm({
       static ETIMEDOUT = "ETIMEDOUT";
     };
     CanceledError = class extends AxiosError {
-      constructor(message, config2, request2) {
+      constructor(message, config3, request2) {
         super(
           !message ? "canceled" : message,
           AxiosError.ERR_CANCELED,
-          config2,
+          config3,
           request2
         );
         this.name = "CanceledError";
@@ -41584,10 +41855,10 @@ var init_dist = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/http-client/types.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/http-client/types.js
 var CancelToken;
 var init_types = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/http-client/types.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/http-client/types.js"() {
     CancelToken = class {
       promise;
       reason;
@@ -41610,45 +41881,50 @@ var init_types = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/http-client/fetch-client.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/http-client/fetch-client.js
 function makeCanceledError(reason) {
   const err = new Error(reason || "Request canceled");
   err[CANCELED_MARKER] = true;
   return err;
 }
-function getFormConfig(config2) {
-  const formConfig = config2 || {};
+function getFormConfig(config3) {
+  const formConfig = config3 || {};
   formConfig.headers = new Headers(formConfig.headers || {});
   formConfig.headers.set("Content-Type", "application/x-www-form-urlencoded");
   return formConfig;
 }
-function mergeWithDefaults(defaults, config2) {
-  if (!config2) return { ...defaults };
-  const merged = { ...defaults, ...config2 };
-  if (defaults?.headers !== void 0 || config2.headers !== void 0) {
+function mergeWithDefaults(defaults, config3) {
+  if (!config3) return { ...defaults };
+  const merged = { ...defaults, ...config3 };
+  if (defaults?.headers !== void 0 || config3.headers !== void 0) {
     const headers = new Headers(defaults?.headers || {});
-    new Headers(config2.headers || {}).forEach((v, k) => {
+    new Headers(config3.headers || {}).forEach((v, k) => {
       headers.set(k, v);
     });
     merged.headers = headers;
   }
-  if (defaults?.params !== void 0 || config2.params !== void 0) {
-    merged.params = { ...defaults?.params || {}, ...config2.params || {} };
+  if (defaults?.params !== void 0 || config3.params !== void 0) {
+    merged.params = { ...defaults?.params || {}, ...config3.params || {} };
   }
   return merged;
 }
-function buildBoundedUrl(config2) {
-  let url2 = config2.url || "";
-  if (config2.baseURL && url2 && !/^https?:\/\//i.test(url2)) {
-    url2 = url2.replace(/^\/?/, `${config2.baseURL.replace(/\/$/, "")}/`);
+function buildBoundedUrl(config3) {
+  let url2 = config3.url || "";
+  if (config3.baseURL && url2 && !/^https?:\/\//i.test(url2)) {
+    url2 = url2.replace(/^\/?/, `${config3.baseURL.replace(/\/$/, "")}/`);
   }
-  if (config2.params && Object.keys(config2.params).length > 0) {
+  if (config3.params && Object.keys(config3.params).length > 0) {
     const qs = new URLSearchParams(
-      config2.params
+      config3.params
     ).toString();
+    url2 = stripFragment(url2);
     url2 += (url2.includes("?") ? "&" : "?") + qs;
   }
   return url2;
+}
+function stripFragment(url2) {
+  const hashIndex = url2.indexOf("#");
+  return hashIndex === -1 ? url2 : url2.slice(0, hashIndex);
 }
 function encodeRequestBody(data, headers) {
   if (data === void 0 || data === null) return void 0;
@@ -41746,24 +42022,23 @@ function applyRedirectSemantics(init, status) {
   headers.delete("content-type");
   headers.delete("content-length");
   headers.delete("transfer-encoding");
+  headers.delete("content-encoding");
+  headers.delete("content-language");
+  headers.delete("content-location");
+  headers.delete("content-range");
   next.headers = headers;
   return next;
 }
-function stripCrossOriginAuth(init, fromUrl, toUrl) {
-  let sameOrigin;
-  try {
-    sameOrigin = new URL(fromUrl).origin === new URL(toUrl).origin;
-  } catch {
-    sameOrigin = false;
-  }
-  if (sameOrigin) return init;
-  const headers = new Headers(init.headers || {});
-  headers.delete("authorization");
-  headers.delete("proxy-authorization");
-  headers.delete("cookie");
+function stripCrossOriginHeaders(init, fromUrl, toUrl) {
+  if (fromUrl.origin === toUrl.origin) return init;
+  const source = init.headers instanceof Headers ? init.headers : new Headers(init.headers || {});
+  const headers = new Headers();
+  source.forEach((value, name) => {
+    if (SAFE_CROSS_ORIGIN_HEADERS.has(name)) headers.set(name, value);
+  });
   return { ...init, headers };
 }
-function buildHttpError(response, config2, data) {
+function buildHttpError(response, config3, data) {
   const err = new Error(
     `Request failed with status code ${response.status}`
   );
@@ -41772,12 +42047,12 @@ function buildHttpError(response, config2, data) {
     statusText: response.statusText,
     headers: response.headers,
     data,
-    config: config2
+    config: config3
   };
   return err;
 }
-async function boundedFetchAdapter(config2) {
-  const { maxRedirects, maxContentLength, timeout } = config2;
+async function boundedFetchAdapter(config3) {
+  const { maxRedirects, maxContentLength, timeout } = config3;
   const signals = [];
   if (timeout && timeout > 0) {
     signals.push(createTimeoutSignal(timeout));
@@ -41795,40 +42070,48 @@ async function boundedFetchAdapter(config2) {
   } else {
     redirect = "follow";
   }
-  const headers = new Headers(config2.headers || {});
-  const body = encodeRequestBody(config2.data, headers);
+  const headers = new Headers(config3.headers || {});
+  const body = encodeRequestBody(config3.data, headers);
   let currentInit = {
-    ...config2.fetchOptions,
-    method: (config2.method || "get").toUpperCase(),
+    ...config3.fetchOptions,
+    method: (config3.method || "get").toUpperCase(),
     headers,
     body,
     redirect,
     ...signal ? { signal } : {}
   };
-  let currentUrl = buildBoundedUrl(config2);
+  const startUrl = buildBoundedUrl(config3);
+  let current;
   let redirectsRemaining = maxRedirects ?? 0;
   let response;
   while (true) {
     try {
-      response = await fetch(currentUrl, currentInit);
+      response = await fetch(current?.href ?? startUrl, currentInit);
     } catch (err) {
       if (err?.name === "TimeoutError") {
-        throw new Error(`timeout of ${config2.timeout}ms exceeded`);
+        throw new Error(`timeout of ${config3.timeout}ms exceeded`);
       }
       throw err;
     }
     const isManualRedirectResponse = redirect === "manual" && response.status >= 300 && response.status < 400;
     if (!isManualRedirectResponse) break;
     if (redirectsRemaining <= 0) {
-      if (maxRedirects === 0) throw buildHttpError(response, config2);
+      if (maxRedirects === 0) throw buildHttpError(response, config3);
       throw new Error("Maximum number of redirects exceeded");
     }
     const location = response.headers.get("location");
     if (!location) break;
-    const nextUrl = new URL(location, currentUrl).toString();
+    const from = current ?? new URL(startUrl);
+    const target = new URL(location, from);
+    if (target.protocol !== "http:" && target.protocol !== "https:") {
+      throw new Error(`Unsupported protocol ${target.protocol}`);
+    }
+    if (from.protocol === "https:" && target.protocol === "http:") {
+      throw new Error("Redirect from https: to http: is not allowed");
+    }
     currentInit = applyRedirectSemantics(currentInit, response.status);
-    currentInit = stripCrossOriginAuth(currentInit, currentUrl, nextUrl);
-    currentUrl = nextUrl;
+    currentInit = stripCrossOriginHeaders(currentInit, from, target);
+    current = target;
     redirectsRemaining -= 1;
   }
   if (!response.ok) {
@@ -41844,10 +42127,16 @@ async function boundedFetchAdapter(config2) {
     } catch (readErr) {
       throw readErr;
     }
-    throw buildHttpError(response, config2, errBody);
+    throw buildHttpError(response, config3, errBody);
   }
   const bytes = await readBodyBounded(response, maxContentLength);
-  const text = new TextDecoder().decode(bytes);
+  strictUtf8Decoder ??= new TextDecoder("utf-8", { fatal: true });
+  let text;
+  try {
+    text = strictUtf8Decoder.decode(bytes);
+  } catch (err) {
+    throw new Error("Response body is not valid UTF-8", { cause: err });
+  }
   let data = text;
   try {
     data = JSON.parse(text);
@@ -41856,7 +42145,7 @@ async function boundedFetchAdapter(config2) {
   return {
     data,
     headers: response.headers,
-    config: config2,
+    config: config3,
     status: response.status,
     statusText: response.statusText
   };
@@ -41877,17 +42166,23 @@ function createFetchClient(fetchConfig = {}) {
     },
     defaults: {
       ...defaults,
-      adapter: (config2) => {
-        if (config2.maxRedirects !== void 0 || config2.maxContentLength !== void 0) {
-          return boundedFetchAdapter(config2);
+      adapter: (config3) => {
+        if (config3.maxRedirects !== void 0 || config3.maxContentLength !== void 0) {
+          return boundedFetchAdapter(config3);
         }
-        return instance.request(config2);
+        if (config3.url?.includes("#") && config3.params && Object.keys(config3.params).length > 0) {
+          return instance.request({
+            ...config3,
+            url: stripFragment(config3.url)
+          });
+        }
+        return instance.request(config3);
       }
     },
-    create(config2) {
-      return createFetchClient({ ...this.defaults, ...config2 });
+    create(config3) {
+      return createFetchClient({ ...this.defaults, ...config3 });
     },
-    makeRequest(config2) {
+    makeRequest(config3) {
       return new Promise((resolve4, reject) => {
         function processRequest(finalConfig, res, rej) {
           const adapter = finalConfig.adapter || this.defaults.adapter;
@@ -41933,15 +42228,15 @@ function createFetchClient(fetchConfig = {}) {
           responsePromise.then(res).catch(rej);
         }
         const abortController = new AbortController();
-        config2.signal = abortController.signal;
-        if (config2.cancelToken) {
-          const { cancelToken } = config2;
+        config3.signal = abortController.signal;
+        if (config3.cancelToken) {
+          const { cancelToken } = config3;
           cancelToken.promise.then(() => {
             abortController.abort();
             reject(makeCanceledError(cancelToken.reason));
           });
         }
-        const modifiedConfig = config2;
+        const modifiedConfig = config3;
         if (requestInterceptors.handlers.length > 0) {
           const chain = requestInterceptors.handlers.filter(
             (interceptor) => interceptor !== null
@@ -41964,60 +42259,60 @@ function createFetchClient(fetchConfig = {}) {
         processRequest.call(this, modifiedConfig, resolve4, reject);
       });
     },
-    get(url2, config2) {
+    get(url2, config3) {
       return this.makeRequest({
-        ...mergeWithDefaults(this.defaults, config2),
+        ...mergeWithDefaults(this.defaults, config3),
         url: url2,
         method: "get"
       });
     },
-    delete(url2, config2) {
+    delete(url2, config3) {
       return this.makeRequest({
-        ...mergeWithDefaults(this.defaults, config2),
+        ...mergeWithDefaults(this.defaults, config3),
         url: url2,
         method: "delete"
       });
     },
-    head(url2, config2) {
+    head(url2, config3) {
       return this.makeRequest({
-        ...mergeWithDefaults(this.defaults, config2),
+        ...mergeWithDefaults(this.defaults, config3),
         url: url2,
         method: "head"
       });
     },
-    options(url2, config2) {
+    options(url2, config3) {
       return this.makeRequest({
-        ...mergeWithDefaults(this.defaults, config2),
+        ...mergeWithDefaults(this.defaults, config3),
         url: url2,
         method: "options"
       });
     },
-    post(url2, data, config2) {
+    post(url2, data, config3) {
       return this.makeRequest({
-        ...mergeWithDefaults(this.defaults, config2),
+        ...mergeWithDefaults(this.defaults, config3),
         url: url2,
         method: "post",
         data
       });
     },
-    put(url2, data, config2) {
+    put(url2, data, config3) {
       return this.makeRequest({
-        ...mergeWithDefaults(this.defaults, config2),
+        ...mergeWithDefaults(this.defaults, config3),
         url: url2,
         method: "put",
         data
       });
     },
-    patch(url2, data, config2) {
+    patch(url2, data, config3) {
       return this.makeRequest({
-        ...mergeWithDefaults(this.defaults, config2),
+        ...mergeWithDefaults(this.defaults, config3),
         url: url2,
         method: "patch",
         data
       });
     },
-    postForm(url2, data, config2) {
-      const formConfig = getFormConfig(config2);
+    postForm(url2, data, config3) {
+      const formConfig = getFormConfig(config3);
       return this.makeRequest({
         ...mergeWithDefaults(this.defaults, formConfig),
         url: url2,
@@ -42025,8 +42320,8 @@ function createFetchClient(fetchConfig = {}) {
         data
       });
     },
-    putForm(url2, data, config2) {
-      const formConfig = getFormConfig(config2);
+    putForm(url2, data, config3) {
+      const formConfig = getFormConfig(config3);
       return this.makeRequest({
         ...mergeWithDefaults(this.defaults, formConfig),
         url: url2,
@@ -42034,8 +42329,8 @@ function createFetchClient(fetchConfig = {}) {
         data
       });
     },
-    patchForm(url2, data, config2) {
-      const formConfig = getFormConfig(config2);
+    patchForm(url2, data, config3) {
+      const formConfig = getFormConfig(config3);
       return this.makeRequest({
         ...mergeWithDefaults(this.defaults, formConfig),
         url: url2,
@@ -42048,9 +42343,9 @@ function createFetchClient(fetchConfig = {}) {
   };
   return httpClient;
 }
-var CANCELED_MARKER, InterceptorManager, fetchClient;
+var CANCELED_MARKER, InterceptorManager, SAFE_CROSS_ORIGIN_HEADERS, strictUtf8Decoder, fetchClient;
 var init_fetch_client = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/http-client/fetch-client.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/http-client/fetch-client.js"() {
     init_dist();
     init_types();
     CANCELED_MARKER = /* @__PURE__ */ Symbol.for("@stellar/stellar-sdk.canceled");
@@ -42076,14 +42371,51 @@ var init_fetch_client = __esm({
         });
       }
     };
+    SAFE_CROSS_ORIGIN_HEADERS = /* @__PURE__ */ new Set([
+      "accept",
+      "accept-encoding",
+      "accept-language",
+      "content-type",
+      "content-length",
+      "content-encoding",
+      "content-language",
+      "content-location",
+      "content-range",
+      "user-agent",
+      "range",
+      "if-range",
+      "if-match",
+      "if-none-match",
+      "if-modified-since",
+      "if-unmodified-since",
+      "cache-control",
+      "pragma",
+      "x-client-name",
+      "x-client-version",
+      "x-app-name",
+      "x-app-version"
+    ]);
     fetchClient = createFetchClient();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/util.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/utils/url.js
+function assertSecureUrl(url2, allowHttp, message) {
+  const allowed = allowHttp === void 0 ? Config.isAllowHttp() : allowHttp;
+  if (url2.protocol !== "https:" && !allowed) {
+    throw new Error(message);
+  }
+}
+var init_url = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/utils/url.js"() {
+    init_config();
+  }
+});
+
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/util.js
 var trimEnd;
 var init_util2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/util.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/util.js"() {
     trimEnd = (input3, char) => {
       const isNumber = typeof input3 === "number";
       let str = String(input3);
@@ -42095,13 +42427,13 @@ var init_util2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/asset.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/asset.js
 function asciiCompare(a, b) {
   return compareUint8Arrays(stringToUint8Array(a), stringToUint8Array(b));
 }
 var AssetType2, Asset;
 var init_asset2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/asset.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/asset.js"() {
     init_uint8array_extras();
     init_util2();
     init_keypair();
@@ -42148,7 +42480,7 @@ var init_asset2 = __esm({
         if (issuer && !StrKey.isValidEd25519PublicKey(issuer)) {
           throw new Error("Issuer is invalid");
         }
-        if (String(code).toLowerCase() === "xlm") {
+        if (!issuer && String(code).toLowerCase() === "xlm") {
           this.code = "XLM";
         } else {
           this.code = code;
@@ -42404,7 +42736,7 @@ var init_asset2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/get_liquidity_pool_id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/get_liquidity_pool_id.js
 function getLiquidityPoolId(liquidityPoolType, liquidityPoolParameters) {
   if (liquidityPoolType !== "constant_product") {
     throw new Error("liquidityPoolType is invalid");
@@ -42433,7 +42765,7 @@ function getLiquidityPoolId(liquidityPoolType, liquidityPoolParameters) {
 }
 var LiquidityPoolFeeV18;
 var init_get_liquidity_pool_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/get_liquidity_pool_id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/get_liquidity_pool_id.js"() {
     init_asset2();
     init_hashing();
     init_liquidity_pool_parameters();
@@ -42442,10 +42774,10 @@ var init_get_liquidity_pool_id = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/liquidity_pool_asset.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/liquidity_pool_asset.js
 var LiquidityPoolAsset;
 var init_liquidity_pool_asset = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/liquidity_pool_asset.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/liquidity_pool_asset.js"() {
     init_uint8array_extras();
     init_asset2();
     init_get_liquidity_pool_id();
@@ -42559,10 +42891,10 @@ var init_liquidity_pool_asset = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/claimant.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/claimant.js
 var Claimant;
 var init_claimant2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/claimant.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/claimant.js"() {
     init_xdr();
     init_keypair();
     init_strkey();
@@ -42726,10 +43058,13 @@ var init_claimant2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/liquidity_pool_id.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/liquidity_pool_id.js
+function isValidLiquidityPoolId(id) {
+  return /^[a-f0-9]{64}$/.test(id);
+}
 var LiquidityPoolId;
 var init_liquidity_pool_id = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/liquidity_pool_id.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/liquidity_pool_id.js"() {
     init_uint8array_extras();
     init_pool_id();
     init_trust_line_asset();
@@ -42742,7 +43077,7 @@ var init_liquidity_pool_id = __esm({
         if (!liquidityPoolId) {
           throw new Error("liquidityPoolId cannot be empty");
         }
-        if (!/^[a-f0-9]{64}$/.test(liquidityPoolId)) {
+        if (!isValidLiquidityPoolId(liquidityPoolId)) {
           throw new Error("Liquidity pool ID is not a valid hash");
         }
         this.liquidityPoolId = liquidityPoolId;
@@ -42809,7 +43144,7 @@ var init_liquidity_pool_id = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/operations.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/operations.js
 function setSourceAccount(opAttributes, opts) {
   if (opts.source) {
     try {
@@ -42839,6 +43174,41 @@ function toXdrAmount(value) {
   const amount = new BigNumber2(value).times(ONE);
   return Int64.fromString(amount.toString());
 }
+function toXdrOfferId(offerId) {
+  if (offerId === void 0) {
+    return Int64.fromString("0");
+  }
+  let value;
+  if (typeof offerId === "number") {
+    if (!Number.isSafeInteger(offerId) || offerId < 0) {
+      throw new Error(
+        "offerId must be a non-negative safe integer; pass a larger ID as a bigint or a decimal string"
+      );
+    }
+    value = BigInt(offerId);
+  } else if (typeof offerId === "bigint") {
+    if (offerId < 0n) {
+      throw new Error("offerId must not be negative");
+    }
+    value = offerId;
+  } else if (typeof offerId === "string") {
+    if (offerId.length > 22) {
+      throw new Error("offerId must have at most 22 digits");
+    }
+    if (!/^\d+$/.test(offerId)) {
+      throw new Error("offerId must be a string of decimal digits");
+    }
+    value = BigInt(offerId);
+  } else {
+    throw new Error(
+      "offerId must be a number, a bigint, or a string of decimal digits"
+    );
+  }
+  if (value > Int64.MAX_VALUE) {
+    throw new Error(`offerId must not exceed ${Int64.MAX_VALUE}`);
+  }
+  return Int64.fromString(value.toString());
+}
 function fromXdrAmount(value) {
   return new BigNumber2(value.toString()).div(ONE).toFixed(7);
 }
@@ -42861,7 +43231,7 @@ function toXdrPrice(price) {
       d: parseInt(String(approx[1]), 10)
     });
   }
-  if (xdrObject.n < 0 || xdrObject.d <= 0) {
+  if (xdrObject.n <= 0 || xdrObject.d <= 0) {
     throw new Error("price must be positive");
   }
   return xdrObject;
@@ -42893,7 +43263,7 @@ function constructAmountRequirementsError(arg) {
 }
 var ONE, MAX_INT64;
 var init_operations = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/util/operations.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/util/operations.js"() {
     init_xdr();
     init_continued_fraction();
     init_decode_encode_muxed_account();
@@ -42904,7 +43274,7 @@ var init_operations = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_sell_offer.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_sell_offer.js
 function manageSellOffer(opts) {
   const selling = opts.selling.toXdrObject();
   const buying = opts.buying.toXdrObject();
@@ -42916,8 +43286,7 @@ function manageSellOffer(opts) {
     throw new TypeError("price argument is required");
   }
   const price = toXdrPrice(opts.price);
-  const offerIdStr = opts.offerId !== void 0 ? opts.offerId.toString() : "0";
-  const offerId = Int64.fromString(offerIdStr);
+  const offerId = toXdrOfferId(opts.offerId);
   const manageSellOfferOp = new ManageSellOfferOp({
     selling,
     buying,
@@ -42933,16 +43302,15 @@ function manageSellOffer(opts) {
   return new Operation(opAttributes);
 }
 var init_manage_sell_offer = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_sell_offer.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_sell_offer.js"() {
     init_operations();
-    init_xdr();
     init_manage_sell_offer_op();
     init_operation_body();
     init_operation();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_passive_sell_offer.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_passive_sell_offer.js
 function createPassiveSellOffer(opts) {
   const selling = opts.selling.toXdrObject();
   const buying = opts.buying.toXdrObject();
@@ -42968,7 +43336,7 @@ function createPassiveSellOffer(opts) {
   return new Operation(opAttributes);
 }
 var init_create_passive_sell_offer = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_passive_sell_offer.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_passive_sell_offer.js"() {
     init_operations();
     init_create_passive_sell_offer_op();
     init_operation_body();
@@ -42976,7 +43344,7 @@ var init_create_passive_sell_offer = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/account_merge.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/account_merge.js
 function accountMerge(opts) {
   let body;
   try {
@@ -42994,7 +43362,7 @@ function accountMerge(opts) {
   return new Operation(opAttributes);
 }
 var init_account_merge = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/account_merge.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/account_merge.js"() {
     init_decode_encode_muxed_account();
     init_operations();
     init_operation_body();
@@ -43002,7 +43370,7 @@ var init_account_merge = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/allow_trust.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/allow_trust.js
 function allowTrust(opts) {
   if (!StrKey.isValidEd25519PublicKey(opts.trustor)) {
     throw new Error("trustor is invalid");
@@ -43043,7 +43411,7 @@ function allowTrust(opts) {
   return new Operation(opAttributes);
 }
 var init_allow_trust = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/allow_trust.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/allow_trust.js"() {
     init_keypair();
     init_strkey();
     init_uint8array_extras();
@@ -43058,7 +43426,7 @@ var init_allow_trust = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/bump_sequence.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/bump_sequence.js
 function bumpSequence(opts) {
   if (typeof opts.bumpTo !== "string") {
     throw new Error("bumpTo must be a string");
@@ -43078,7 +43446,7 @@ function bumpSequence(opts) {
   return new Operation(opAttributes);
 }
 var init_bump_sequence = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/bump_sequence.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/bump_sequence.js"() {
     init_bignumber2();
     init_operations();
     init_xdr();
@@ -43088,7 +43456,7 @@ var init_bump_sequence = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/change_trust.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/change_trust.js
 function changeTrust(opts) {
   const asset = opts.asset ?? opts.line;
   let line;
@@ -43113,7 +43481,7 @@ function changeTrust(opts) {
 }
 var MAX_INT642;
 var init_change_trust = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/change_trust.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/change_trust.js"() {
     init_xdr();
     init_asset2();
     init_liquidity_pool_asset();
@@ -43125,7 +43493,7 @@ var init_change_trust = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_account.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_account.js
 function createAccount(opts) {
   if (!StrKey.isValidEd25519PublicKey(opts.destination)) {
     throw new Error("destination is invalid");
@@ -43145,7 +43513,7 @@ function createAccount(opts) {
   return new Operation(opAttributes);
 }
 var init_create_account = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_account.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_account.js"() {
     init_keypair();
     init_strkey();
     init_operations();
@@ -43155,7 +43523,7 @@ var init_create_account = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_claimable_balance.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_claimable_balance.js
 function createClaimableBalance(opts) {
   if (!(opts.asset instanceof Asset)) {
     throw new Error(
@@ -43184,7 +43552,7 @@ function createClaimableBalance(opts) {
   return new Operation(opAttributes);
 }
 var init_create_claimable_balance = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_claimable_balance.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/create_claimable_balance.js"() {
     init_asset2();
     init_operations();
     init_create_claimable_balance_op();
@@ -43193,7 +43561,7 @@ var init_create_claimable_balance = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/claim_claimable_balance.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/claim_claimable_balance.js
 function claimClaimableBalance(opts = {}) {
   validateClaimableBalanceId(opts.balanceId);
   const balanceId = ClaimableBalanceId.fromXdr(
@@ -43216,7 +43584,7 @@ function validateClaimableBalanceId(balanceId) {
   }
 }
 var init_claim_claimable_balance = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/claim_claimable_balance.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/claim_claimable_balance.js"() {
     init_operations();
     init_claimable_balance_id();
     init_claim_claimable_balance_op();
@@ -43225,7 +43593,7 @@ var init_claim_claimable_balance = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/clawback_claimable_balance.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/clawback_claimable_balance.js
 function clawbackClaimableBalance(opts = {}) {
   validateClaimableBalanceId(opts.balanceId);
   const balanceId = ClaimableBalanceId.fromXdr(
@@ -43242,7 +43610,7 @@ function clawbackClaimableBalance(opts = {}) {
   return new Operation(opAttributes);
 }
 var init_clawback_claimable_balance = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/clawback_claimable_balance.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/clawback_claimable_balance.js"() {
     init_operations();
     init_claim_claimable_balance();
     init_clawback_claimable_balance_op();
@@ -43252,7 +43620,7 @@ var init_clawback_claimable_balance = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/inflation.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/inflation.js
 function inflation(opts = {}) {
   const opAttributes = {
     sourceAccount: null,
@@ -43262,14 +43630,14 @@ function inflation(opts = {}) {
   return new Operation(opAttributes);
 }
 var init_inflation = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/inflation.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/inflation.js"() {
     init_operations();
     init_operation_body();
     init_operation();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_data.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_data.js
 function manageData(opts) {
   if (!(typeof opts.name === "string" && opts.name.length <= 64)) {
     throw new Error("name must be a string, up to 64 characters");
@@ -43300,7 +43668,7 @@ function manageData(opts) {
   );
 }
 var init_manage_data = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_data.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_data.js"() {
     init_uint8array_extras();
     init_operations();
     init_manage_data_op();
@@ -43310,7 +43678,7 @@ var init_manage_data = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_buy_offer.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_buy_offer.js
 function manageBuyOffer(opts) {
   const selling = opts.selling.toXdrObject();
   const buying = opts.buying.toXdrObject();
@@ -43322,8 +43690,7 @@ function manageBuyOffer(opts) {
     throw new TypeError("price argument is required");
   }
   const price = toXdrPrice(opts.price);
-  const offerIdStr = opts.offerId !== void 0 ? opts.offerId.toString() : "0";
-  const offerId = Int64.fromString(offerIdStr);
+  const offerId = toXdrOfferId(opts.offerId);
   const manageBuyOfferOp = new ManageBuyOfferOp({
     selling,
     buying,
@@ -43339,16 +43706,15 @@ function manageBuyOffer(opts) {
   return new Operation(opAttributes);
 }
 var init_manage_buy_offer = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_buy_offer.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/manage_buy_offer.js"() {
     init_operations();
-    init_xdr();
     init_manage_buy_offer_op();
     init_operation_body();
     init_operation();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/path_payment_strict_receive.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/path_payment_strict_receive.js
 function pathPaymentStrictReceive(opts) {
   if (!opts.sendAsset) {
     throw new Error("Must specify a send asset");
@@ -43385,7 +43751,7 @@ function pathPaymentStrictReceive(opts) {
   return new Operation(opAttributes);
 }
 var init_path_payment_strict_receive = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/path_payment_strict_receive.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/path_payment_strict_receive.js"() {
     init_decode_encode_muxed_account();
     init_operations();
     init_path_payment_strict_receive_op();
@@ -43394,7 +43760,7 @@ var init_path_payment_strict_receive = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/path_payment_strict_send.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/path_payment_strict_send.js
 function pathPaymentStrictSend(opts) {
   if (!opts.sendAsset) {
     throw new Error("Must specify a send asset");
@@ -43435,7 +43801,7 @@ function pathPaymentStrictSend(opts) {
   return new Operation(opAttributes);
 }
 var init_path_payment_strict_send = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/path_payment_strict_send.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/path_payment_strict_send.js"() {
     init_decode_encode_muxed_account();
     init_operations();
     init_path_payment_strict_send_op();
@@ -43444,7 +43810,7 @@ var init_path_payment_strict_send = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/payment.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/payment.js
 function payment(opts) {
   if (!opts.asset) {
     throw new Error("Must provide an asset for a payment operation");
@@ -43471,7 +43837,7 @@ function payment(opts) {
   return new Operation(opAttributes);
 }
 var init_payment = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/payment.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/payment.js"() {
     init_decode_encode_muxed_account();
     init_operations();
     init_payment_op();
@@ -43480,7 +43846,7 @@ var init_payment = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/set_options.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/set_options.js
 function weightCheckFunction(value, name) {
   if (value >= 0 && value <= 255) {
     return true;
@@ -43609,7 +43975,7 @@ function setOptions(opts) {
   return new Operation(opAttributes);
 }
 var init_set_options = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/set_options.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/set_options.js"() {
     init_uint8array_extras();
     init_keypair();
     init_strkey();
@@ -43623,7 +43989,7 @@ var init_set_options = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/begin_sponsoring_future_reserves.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/begin_sponsoring_future_reserves.js
 function beginSponsoringFutureReserves(opts) {
   if (!StrKey.isValidEd25519PublicKey(opts.sponsoredId)) {
     throw new Error("sponsoredId is invalid");
@@ -43639,7 +44005,7 @@ function beginSponsoringFutureReserves(opts) {
   return new Operation(opAttributes);
 }
 var init_begin_sponsoring_future_reserves = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/begin_sponsoring_future_reserves.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/begin_sponsoring_future_reserves.js"() {
     init_strkey();
     init_keypair();
     init_operations();
@@ -43649,7 +44015,7 @@ var init_begin_sponsoring_future_reserves = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/end_sponsoring_future_reserves.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/end_sponsoring_future_reserves.js
 function endSponsoringFutureReserves(opts = {}) {
   const opAttributes = {
     sourceAccount: null,
@@ -43659,14 +44025,14 @@ function endSponsoringFutureReserves(opts = {}) {
   return new Operation(opAttributes);
 }
 var init_end_sponsoring_future_reserves = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/end_sponsoring_future_reserves.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/end_sponsoring_future_reserves.js"() {
     init_operations();
     init_operation_body();
     init_operation();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/revoke_sponsorship.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/revoke_sponsorship.js
 function revokeAccountSponsorship(opts = {}) {
   if (!StrKey.isValidEd25519PublicKey(opts.account)) {
     throw new Error("account is invalid");
@@ -43714,13 +44080,13 @@ function revokeOfferSponsorship(opts = {}) {
   if (!StrKey.isValidEd25519PublicKey(opts.seller)) {
     throw new Error("seller is invalid");
   }
-  if (typeof opts.offerId !== "string") {
+  if (opts.offerId === void 0) {
     throw new Error("offerId is invalid");
   }
   const ledgerKey = LedgerKey.offer(
     new LedgerKeyOffer({
       sellerId: Keypair.fromPublicKey(opts.seller).xdrAccountId(),
-      offerId: Int64.fromString(opts.offerId)
+      offerId: toXdrOfferId(opts.offerId)
     })
   );
   const op = RevokeSponsorshipOp.revokeSponsorshipLedgerEntry(ledgerKey);
@@ -43844,8 +44210,7 @@ function revokeSignerSponsorship(opts = {}) {
   return new Operation(opAttributes);
 }
 var init_revoke_sponsorship = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/revoke_sponsorship.js"() {
-    init_xdr();
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/revoke_sponsorship.js"() {
     init_uint8array_extras();
     init_strkey();
     init_keypair();
@@ -43870,7 +44235,7 @@ var init_revoke_sponsorship = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/clawback.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/clawback.js
 function clawback(opts) {
   if (!isValidAmount(opts.amount)) {
     throw new TypeError(constructAmountRequirementsError("amount"));
@@ -43894,7 +44259,7 @@ function clawback(opts) {
   return new Operation(opAttributes);
 }
 var init_clawback = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/clawback.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/clawback.js"() {
     init_decode_encode_muxed_account();
     init_operations();
     init_clawback_op();
@@ -43903,7 +44268,7 @@ var init_clawback = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/set_trustline_flags.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/set_trustline_flags.js
 function setTrustLineFlags(opts) {
   if (typeof opts.flags !== "object" || Object.keys(opts.flags).length === 0) {
     throw new Error("opts.flags must be a map of boolean flags to modify");
@@ -43952,7 +44317,7 @@ function setTrustLineFlags(opts) {
   return new Operation(opAttributes);
 }
 var init_set_trustline_flags = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/set_trustline_flags.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/set_trustline_flags.js"() {
     init_keypair();
     init_operations();
     init_set_trust_line_flags_op();
@@ -43962,7 +44327,7 @@ var init_set_trustline_flags = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/liquidity_pool_deposit.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/liquidity_pool_deposit.js
 function liquidityPoolDeposit(opts = {}) {
   const { liquidityPoolId, maxAmountA, maxAmountB, minPrice, maxPrice } = opts;
   if (!liquidityPoolId) {
@@ -44000,7 +44365,7 @@ function liquidityPoolDeposit(opts = {}) {
   return new Operation(opAttributes);
 }
 var init_liquidity_pool_deposit = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/liquidity_pool_deposit.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/liquidity_pool_deposit.js"() {
     init_operations();
     init_uint8array_extras();
     init_liquidity_pool_deposit_op();
@@ -44010,7 +44375,7 @@ var init_liquidity_pool_deposit = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/liquidity_pool_withdraw.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/liquidity_pool_withdraw.js
 function liquidityPoolWithdraw(opts = {}) {
   if (!opts.liquidityPoolId) {
     throw new TypeError("liquidityPoolId argument is required");
@@ -44042,7 +44407,7 @@ function liquidityPoolWithdraw(opts = {}) {
   return new Operation(opAttributes);
 }
 var init_liquidity_pool_withdraw = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/liquidity_pool_withdraw.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/liquidity_pool_withdraw.js"() {
     init_operations();
     init_uint8array_extras();
     init_liquidity_pool_withdraw_op();
@@ -44052,10 +44417,16 @@ var init_liquidity_pool_withdraw = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/address.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/address.js
+function assertNotMuxed(address, reason) {
+  const muxed = typeof address === "string" ? StrKey.isValidMed25519PublicKey(address) || StrKey.isValidMuxedContract(address) : address.type === "muxedAccount" || address.type === "muxedContract";
+  if (muxed) {
+    throw new TypeError(`muxed address ${address.toString()} ${reason}`);
+  }
+}
 var Address;
 var init_address = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/address.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/address.js"() {
     init_uint8array_extras();
     init_strkey();
     init_xdr();
@@ -44063,9 +44434,10 @@ var init_address = __esm({
     init_muxed_ed25519_account();
     init_sc_val();
     init_sc_address();
+    init_muxed_contract();
+    init_contract_id();
     init_claimable_balance_id();
     init_hash();
-    init_contract_id();
     init_pool_id();
     init_public_key();
     Address = class _Address {
@@ -44084,6 +44456,9 @@ var init_address = __esm({
         } else if (StrKey.isValidMed25519PublicKey(address)) {
           this._type = "muxedAccount";
           this._key = StrKey.decodeMed25519PublicKey(address);
+        } else if (StrKey.isValidMuxedContract(address)) {
+          this._type = "muxedContract";
+          this._key = StrKey.decodeMuxedContract(address);
         } else if (StrKey.isValidClaimableBalance(address)) {
           this._type = "claimableBalance";
           this._key = StrKey.decodeClaimableBalance(address);
@@ -44143,6 +44518,15 @@ var init_address = __esm({
         return new _Address(StrKey.encodeMed25519PublicKey(buffer));
       }
       /**
+       * Creates a new muxed contract Address object from raw bytes: the 32-byte
+       * contract ID followed by the 8-byte big-endian mux ID.
+       *
+       * @param buffer - The bytes of an address to parse.
+       */
+      static muxedContract(buffer) {
+        return new _Address(StrKey.encodeMuxedContract(buffer));
+      }
+      /**
        * Convert this from an xdr.ScVal type.
        *
        * @param scVal - The xdr.ScVal type to parse
@@ -44185,6 +44569,12 @@ var init_address = __esm({
           }
           case "scAddressTypeLiquidityPool":
             return _Address.liquidityPool(scAddress.value.toBytes());
+          case "scAddressTypeMuxedContract": {
+            const muxed = scAddress.value;
+            return _Address.muxedContract(
+              packMuxedContract(muxed.contractId.value, muxed.id)
+            );
+          }
           default:
             throw new Error("Unsupported address type");
         }
@@ -44204,6 +44594,8 @@ var init_address = __esm({
             return StrKey.encodeLiquidityPool(this._key);
           case "muxedAccount":
             return StrKey.encodeMed25519PublicKey(this._key);
+          case "muxedContract":
+            return StrKey.encodeMuxedContract(this._key);
           default:
             throw new Error("Unsupported address type");
         }
@@ -44238,6 +44630,12 @@ var init_address = __esm({
                 id: Uint64.fromXdr(this._key.subarray(32, 40), "raw")
               })
             );
+          case "muxedContract": {
+            const { contractId, id } = unpackMuxedContract(this._key);
+            return ScAddress.scAddressTypeMuxedContract(
+              new MuxedContract({ id, contractId: new ContractId(contractId) })
+            );
+          }
           default:
             throw new Error("Unsupported address type");
         }
@@ -44258,7 +44656,7 @@ var init_address = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/invoke_host_function.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/invoke_host_function.js
 function invokeHostFunction(opts) {
   if (!opts.func) {
     throw new TypeError(
@@ -44411,7 +44809,7 @@ function getSalty() {
   return Keypair.random().xdrPublicKey().value.toBytes();
 }
 var init_invoke_host_function = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/invoke_host_function.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/invoke_host_function.js"() {
     init_keypair();
     init_address();
     init_asset2();
@@ -44431,7 +44829,7 @@ var init_invoke_host_function = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/extend_footprint_ttl.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/extend_footprint_ttl.js
 function extendFootprintTtl(opts) {
   if ((opts.extendTo ?? -1) <= 0) {
     throw new RangeError("extendTo has to be positive");
@@ -44448,7 +44846,7 @@ function extendFootprintTtl(opts) {
   return new Operation(opAttributes);
 }
 var init_extend_footprint_ttl = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/extend_footprint_ttl.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/extend_footprint_ttl.js"() {
     init_operations();
     init_extend_footprint_ttl_op();
     init_extension_point();
@@ -44457,7 +44855,7 @@ var init_extend_footprint_ttl = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/restore_footprint.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/restore_footprint.js
 function restoreFootprint(opts = {}) {
   const op = new RestoreFootprintOp({
     ext: ExtensionPoint.v0()
@@ -44470,7 +44868,7 @@ function restoreFootprint(opts = {}) {
   return new Operation(opAttributes);
 }
 var init_restore_footprint = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/restore_footprint.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operations/restore_footprint.js"() {
     init_operations();
     init_restore_footprint_op();
     init_extension_point();
@@ -44479,7 +44877,7 @@ var init_restore_footprint = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operation.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operation.js
 function extractRevokeSponshipDetails(attrs, result) {
   switch (attrs.type) {
     case "revokeSponsorshipLedgerEntry": {
@@ -44581,7 +44979,7 @@ function accountIdtoAddress(accountId) {
 }
 var AuthRequiredFlag, AuthRevocableFlag, AuthImmutableFlag, AuthClawbackEnabledFlag, Operation2;
 var init_operation2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/operation.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/operation.js"() {
     init_asset2();
     init_liquidity_pool_asset();
     init_claimant2();
@@ -44944,10 +45342,10 @@ var init_operation2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/memo.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/memo.js
 var MemoNone2, MemoID, MemoText2, MemoHash2, MemoReturn2, Memo;
 var init_memo2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/memo.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/memo.js"() {
     init_uint8array_extras();
     init_bignumber2();
     init_xdr();
@@ -45095,8 +45493,9 @@ var init_memo2 = __esm({
       /**
        * Creates and returns a `MemoText` memo.
        *
-       * @param text - memo text. A JS string is UTF-8 encoded on the wire;
-       *   pass a `Uint8Array` for byte-exact content. A plain `number[]` is not
+       * @param text - memo text. A JS string is UTF-8 encoded on the wire, and
+       *   a lone surrogate becomes U+FFFD with no error; pass a `Uint8Array`
+       *   for byte-exact content. A plain `number[]` is not
        *   accepted (16.2.0 and earlier took one); wrap it: `new Uint8Array(arr)`.
        */
       static text(text) {
@@ -45183,10 +45582,40 @@ var init_memo2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction_base.js
-var TransactionBase;
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction_base.js
+function markSdkOwned(envelope) {
+  sdkOwned.add(envelope);
+  return envelope;
+}
+function ownEnvelope(envelope, isExpected, expected) {
+  const isString = typeof envelope === "string";
+  const input3 = isString ? TransactionEnvelope.fromXdr(base64ToUint8Array2(envelope)) : envelope;
+  if (!isExpected(input3)) {
+    throw new Error(
+      `Invalid TransactionEnvelope: expected an ${expected} but received an ${input3.type}.`
+    );
+  }
+  if (isString || sdkOwned.has(input3)) {
+    return input3;
+  }
+  let own2;
+  try {
+    own2 = TransactionEnvelope.fromXdr(input3.toXdr());
+  } catch (error62) {
+    throw new Error(
+      `Invalid TransactionEnvelope: ${error62 instanceof Error ? error62.message : String(error62)}`
+    );
+  }
+  if (!isExpected(own2)) {
+    throw new Error(
+      `TransactionEnvelope changed type in the copy: ${input3.type} became ${own2.type}.`
+    );
+  }
+  return own2;
+}
+var sdkOwned, TransactionBase;
 var init_transaction_base = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction_base.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction_base.js"() {
     init_uint8array_extras();
     init_base64();
     init_hashing();
@@ -45194,7 +45623,9 @@ var init_transaction_base = __esm({
     init_transaction();
     init_transaction_v0();
     init_fee_bump_transaction();
+    init_transaction_envelope();
     init_decorated_signature();
+    sdkOwned = /* @__PURE__ */ new WeakSet();
     TransactionBase = class {
       _tx;
       _signatures;
@@ -45400,20 +45831,19 @@ var init_transaction_base = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction.js
 var Transaction2;
 var init_transaction2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction.js"() {
     init_uint8array_extras();
-    init_base64();
     init_xdr();
     init_hashing();
     init_strkey();
     init_operation2();
     init_memo2();
     init_transaction_base();
+    init_util();
     init_decode_encode_muxed_account();
-    init_transaction_envelope();
     init_transaction_signature_payload_tagged_transaction();
     init_transaction_signature_payload();
     init_transaction_v1_envelope();
@@ -45421,6 +45851,7 @@ var init_transaction2 = __esm({
     init_hash_id_preimage_operation_id();
     init_transaction();
     init_hash();
+    init_transaction_envelope();
     init_transaction_v0();
     init_hash_id_preimage();
     init_public_key();
@@ -45443,17 +45874,13 @@ var init_transaction2 = __esm({
        *     (e.g. "Public Global Stellar Network ; September 2015")
        */
       constructor(envelope, networkPassphrase) {
-        if (typeof envelope === "string") {
-          const bytes = base64ToUint8Array2(envelope);
-          envelope = TransactionEnvelope.fromXdr(bytes);
-        }
-        const envelopeType = envelope.type;
-        if (envelopeType !== "envelopeTypeTxV0" && envelopeType !== "envelopeTypeTx") {
-          throw new Error(
-            `Invalid TransactionEnvelope: expected an envelopeTypeTxV0 or envelopeTypeTx but received an ${envelopeType}.`
-          );
-        }
-        const txEnvelope = envelope.value;
+        const own2 = ownEnvelope(
+          envelope,
+          (value) => isUnionVariant(value, "envelopeTypeTxV0") || isUnionVariant(value, "envelopeTypeTx"),
+          "envelopeTypeTxV0 or envelopeTypeTx"
+        );
+        const envelopeType = own2.type;
+        const txEnvelope = own2.value;
         const tx = txEnvelope.tx;
         const fee = tx.fee.toString();
         const signatures = (txEnvelope.signatures || []).slice();
@@ -45711,14 +46138,14 @@ var init_transaction2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/fee_bump_transaction.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/fee_bump_transaction.js
 var FeeBumpTransaction2;
 var init_fee_bump_transaction2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/fee_bump_transaction.js"() {
-    init_base64();
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/fee_bump_transaction.js"() {
     init_hashing();
     init_transaction2();
     init_transaction_base();
+    init_util();
     init_decode_encode_muxed_account();
     init_fee_bump_transaction_envelope();
     init_transaction_envelope();
@@ -45735,17 +46162,12 @@ var init_fee_bump_transaction2 = __esm({
        *     (e.g. "Public Global Stellar Network ; September 2015").
        */
       constructor(envelope, networkPassphrase) {
-        if (typeof envelope === "string") {
-          const bytes = base64ToUint8Array2(envelope);
-          envelope = TransactionEnvelope.fromXdr(bytes);
-        }
-        const envelopeType = envelope.type;
-        if (envelopeType !== "envelopeTypeTxFeeBump") {
-          throw new Error(
-            `Invalid TransactionEnvelope: expected an envelopeTypeTxFeeBump but received an ${envelopeType}.`
-          );
-        }
-        const txEnvelope = envelope.value;
+        const own2 = ownEnvelope(
+          envelope,
+          (value) => isUnionVariant(value, "envelopeTypeTxFeeBump"),
+          "envelopeTypeTxFeeBump"
+        );
+        const txEnvelope = own2.value;
         const tx = txEnvelope.tx;
         const fee = tx.fee.toString();
         const signatures = (txEnvelope.signatures || []).slice();
@@ -45755,7 +46177,7 @@ var init_fee_bump_transaction2 = __esm({
         );
         this._feeSource = encodeMuxedAccountToAddress(this.tx.feeSource);
         this._innerTransaction = new Transaction2(
-          innerTxEnvelope,
+          markSdkOwned(innerTxEnvelope),
           networkPassphrase
         );
       }
@@ -45811,10 +46233,188 @@ var init_fee_bump_transaction2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/sorobandata_builder.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/account.js
+var Account;
+var init_account = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/account.js"() {
+    init_bignumber2();
+    init_strkey();
+    Account = class {
+      _accountId;
+      sequence;
+      /**
+       * @param accountId - ID of the account (ex.
+       *     `GB3KJPLFUYN5VL6R3GU3EGCGVCKFDSD7BEDX42HWG5BWFKB3KQGJJRMA`). If you
+       *     provide a muxed account address, this will throw; use {@link
+       *     MuxedAccount} instead.
+       * @param sequence - current sequence number of the account
+       */
+      constructor(accountId, sequence) {
+        if (StrKey.isValidMed25519PublicKey(accountId)) {
+          throw new Error("accountId is an M-address; use MuxedAccount instead");
+        }
+        if (!StrKey.isValidEd25519PublicKey(accountId)) {
+          throw new Error("accountId is invalid");
+        }
+        if (!(typeof sequence === "string")) {
+          throw new Error("sequence must be of type string");
+        }
+        let parsed;
+        try {
+          parsed = new BigNumber2(sequence);
+        } catch {
+          throw new Error("sequence is not a valid number");
+        }
+        if (parsed.isNaN()) {
+          throw new Error("sequence is not a valid number");
+        }
+        this._accountId = accountId;
+        this.sequence = parsed;
+      }
+      /**
+       * Returns Stellar account ID, ex.
+       * `GB3KJPLFUYN5VL6R3GU3EGCGVCKFDSD7BEDX42HWG5BWFKB3KQGJJRMA`.
+       */
+      accountId() {
+        return this._accountId;
+      }
+      /**
+       * Returns sequence number for the account as a string
+       */
+      sequenceNumber() {
+        return this.sequence.toString();
+      }
+      /**
+       * Increments sequence number in this object by one.
+       */
+      incrementSequenceNumber() {
+        this.sequence = this.sequence.plus(1);
+      }
+    };
+  }
+});
+
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/muxed_account.js
+var MuxedAccount2;
+var init_muxed_account2 = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/muxed_account.js"() {
+    init_account();
+    init_strkey();
+    init_decode_encode_muxed_account();
+    MuxedAccount2 = class _MuxedAccount {
+      account;
+      _muxedXdr;
+      _mAddress;
+      _id;
+      /**
+       * @param baseAccount - the {@link Account} instance representing the
+       *     underlying G... address
+       * @param id - the ID of the muxed account, as a uint64 in decimal digits.
+       *     Leading zeros are removed. At most 22 digits.
+       */
+      constructor(baseAccount, id) {
+        const accountId = baseAccount.accountId();
+        if (!StrKey.isValidEd25519PublicKey(accountId)) {
+          throw new Error("accountId is invalid");
+        }
+        const canonicalId = canonicalUint64Id(id);
+        this.account = baseAccount;
+        this._muxedXdr = encodeMuxedAccount(accountId, canonicalId);
+        this._mAddress = encodeMuxedAccountToAddress(this._muxedXdr);
+        this._id = canonicalId;
+      }
+      /**
+       * Parses an M-address into a MuxedAccount object.
+       *
+       * @param  mAddress    - an M-address to transform
+       * @param  sequenceNum - the sequence number of the underlying {@link
+       *     Account}, to use for the underlying base account {@link
+       *     MuxedAccount.baseAccount}. If you're using the SDK, you can use
+       *     `server.loadAccount` to fetch this if you don't know it.
+       */
+      static fromAddress(mAddress, sequenceNum) {
+        const muxedAccount = decodeAddressToMuxedAccount(mAddress);
+        const gAddress = extractBaseAddress(mAddress);
+        if (muxedAccount.type !== "keyTypeMuxedEd25519") {
+          throw new Error("accountId is invalid");
+        }
+        const id = muxedAccount.value.id.toString();
+        return new _MuxedAccount(new Account(gAddress, sequenceNum), id);
+      }
+      /**
+       * Returns the underlying account object shared among all muxed
+       * accounts with this Stellar address.
+       */
+      baseAccount() {
+        return this.account;
+      }
+      /**
+       * Returns the M-address representing this account's (G-address, ID).
+       */
+      accountId() {
+        return this._mAddress;
+      }
+      /**
+       * Returns the uint64 ID of this muxed account as a string.
+       */
+      id() {
+        return this._id;
+      }
+      /**
+       * Updates the muxed account's ID, regenerating the M-address accordingly.
+       *
+       * @param id - the new muxed account ID, as a uint64 in decimal digits.
+       *     Leading zeros are removed. At most 22 digits.
+       */
+      setId(id) {
+        const canonicalId = canonicalUint64Id(id);
+        this._muxedXdr = encodeMuxedAccount(this.account.accountId(), canonicalId);
+        this._mAddress = encodeMuxedAccountToAddress(this._muxedXdr);
+        this._id = canonicalId;
+        return this;
+      }
+      /**
+       * Returns the stringified sequence number for the underlying account.
+       */
+      sequenceNumber() {
+        return this.account.sequenceNumber();
+      }
+      /**
+       * Increments the underlying account's sequence number by one.
+       */
+      incrementSequenceNumber() {
+        this.account.incrementSequenceNumber();
+      }
+      /**
+       * Returns the XDR object representing this muxed account's
+       * G-address and uint64 ID.
+       */
+      toXdrObject() {
+        return this._muxedXdr;
+      }
+      /**
+       * @deprecated Use {@link toXdrObject} instead.
+       * Deprecated in version v17.0.0
+       */
+      toXDRObject() {
+        return this.toXdrObject();
+      }
+      /**
+       * Checks whether two muxed accounts are equal by comparing their M-addresses.
+       *
+       * @param otherMuxedAccount - the MuxedAccount to compare against
+       */
+      equals(otherMuxedAccount) {
+        return this.accountId() === otherMuxedAccount.accountId();
+      }
+    };
+  }
+});
+
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/sorobandata_builder.js
 var SorobanDataBuilder;
 var init_sorobandata_builder = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/sorobandata_builder.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/sorobandata_builder.js"() {
     init_xdr();
     init_soroban_transaction_data();
     init_soroban_resources();
@@ -46006,10 +46606,10 @@ var init_sorobandata_builder = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/signerkey.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/signerkey.js
 var SignerKey;
 var init_signerkey = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/signerkey.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/signerkey.js"() {
     init_strkey();
     init_signer_key();
     init_signer_key_ed25519_signed_payload();
@@ -46088,10 +46688,10 @@ var init_signerkey = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/contract.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/contract.js
 var Contract;
 var init_contract = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/contract.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/contract.js"() {
     init_address();
     init_operation2();
     init_strkey();
@@ -46109,6 +46709,11 @@ var init_contract = __esm({
         try {
           this._id = StrKey.decodeContract(contractId);
         } catch {
+          if (StrKey.isValidMuxedContract(contractId)) {
+            throw new Error(
+              `Invalid contract ID: ${contractId} is a muxed contract address; use its base address (C...)`
+            );
+          }
           throw new Error(`Invalid contract ID: ${contractId}`);
         }
       }
@@ -46164,7 +46769,7 @@ var init_contract = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/xdr_large_int.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/xdr_large_int.js
 function assertInRange(value, name, bits, signed) {
   if (!signed && value < 0n) {
     throw new RangeError(`expected a positive value, got: ${value}`);
@@ -46202,7 +46807,7 @@ function combineParts(parts, totalBits, signed) {
 }
 var SIZE, SIGNED, XdrLargeInt;
 var init_xdr_large_int = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/xdr_large_int.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/xdr_large_int.js"() {
     init_bigint_parts();
     init_int128_parts();
     init_uint128_parts();
@@ -46457,7 +47062,7 @@ var init_xdr_large_int = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/index.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/index.js
 function scValToBigInt(scv) {
   const switchName = scv.type;
   const scIntType = XdrLargeInt.getType(switchName);
@@ -46503,12 +47108,12 @@ function scValToBigInt(scv) {
   }
 }
 var init_numbers = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/index.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/index.js"() {
     init_xdr_large_int();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/sc_int.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/sc_int.js
 function nearestBigIntSize(bigI) {
   if (bigI < 0n) {
     const abs = -bigI;
@@ -46520,7 +47125,7 @@ function nearestBigIntSize(bigI) {
 }
 var ScInt;
 var init_sc_int = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/sc_int.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/numbers/sc_int.js"() {
     init_xdr_large_int();
     ScInt = class extends XdrLargeInt {
       /**
@@ -46563,7 +47168,7 @@ var init_sc_int = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/scval.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/scval.js
 function nativeToScVal(val, opts = {}) {
   switch (typeof val) {
     case "object": {
@@ -46724,8 +47329,6 @@ function nativeToScVal(val, opts = {}) {
       return ScVal.scvBool(val);
     case "undefined":
       return ScVal.scvVoid();
-    case "function":
-      return nativeToScVal(val());
     default:
       throw new TypeError(
         `failed to convert typeof ${typeof val} (${JSON.stringify(val)})`
@@ -46752,13 +47355,23 @@ function scValToNative(scv) {
       return (scv.value ?? []).map(scValToNative);
     case "scvAddress":
       return Address.fromScVal(scv).toString();
-    case "scvMap":
-      return Object.fromEntries(
-        (scv.value ?? []).map((entry) => [
-          scValToNative(entry.key),
-          scValToNative(entry.val)
-        ])
-      );
+    case "scvMap": {
+      const pairs = (scv.value ?? []).map((entry) => [
+        scValToNative(entry.key),
+        scValToNative(entry.val)
+      ]);
+      const seen = /* @__PURE__ */ new Set();
+      for (const [key] of pairs) {
+        const prop = String(key);
+        if (seen.has(prop)) {
+          throw new TypeError(
+            `scvMap has more than one key that converts to "${prop}"; read the raw map entries instead`
+          );
+        }
+        seen.add(prop);
+      }
+      return Object.fromEntries(pairs);
+    }
     // these return the primitive type directly
     case "scvBool":
     case "scvU32":
@@ -46793,6 +47406,7 @@ function scValToNative(scv) {
       const code = err.value;
       return {
         type: "system",
+        errorType: err.type,
         code: code.value,
         value: code.name
       };
@@ -46873,7 +47487,7 @@ function compareOptionalLists(a, b, compare2) {
   return a.length - b.length;
 }
 var init_scval = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/scval.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/scval.js"() {
     init_uint8array_extras();
     init_xdr();
     init_keypair();
@@ -46888,7 +47502,14 @@ var init_scval = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction_builder.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction_builder.js
+function checkResourceFee(resourceFee) {
+  if (resourceFee < 0n || resourceFee > MAX_RESOURCE_FEE) {
+    throw new Error(
+      `Invalid resourceFee ${resourceFee}: must be between 0 and ${MAX_RESOURCE_FEE}`
+    );
+  }
+}
 function isValidDate(d) {
   return d instanceof Date && !Number.isNaN(d.getTime());
 }
@@ -46902,9 +47523,9 @@ function toEpochSeconds(value) {
   }
   return num2;
 }
-var UINT32_MAX, BASE_FEE, TransactionBuilder;
+var UINT32_MAX, MAX_RESOURCE_FEE, SOROBAN_OPERATION_TYPES, BASE_FEE, TransactionBuilder;
 var init_transaction_builder = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction_builder.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/transaction_builder.js"() {
     init_bignumber2();
     init_xdr();
     init_account();
@@ -46912,6 +47533,7 @@ var init_transaction_builder = __esm({
     init_decode_encode_muxed_account();
     init_transaction2();
     init_fee_bump_transaction2();
+    init_transaction_base();
     init_sorobandata_builder();
     init_strkey();
     init_signerkey();
@@ -46949,6 +47571,12 @@ var init_transaction_builder = __esm({
     init_fee_bump_transaction();
     init_fee_bump_transaction_envelope();
     UINT32_MAX = 4294967295;
+    MAX_RESOURCE_FEE = 2n ** 50n;
+    SOROBAN_OPERATION_TYPES = /* @__PURE__ */ new Set([
+      "invokeHostFunction",
+      "extendFootprintTtl",
+      "restoreFootprint"
+    ]);
     BASE_FEE = "100";
     TransactionBuilder = class _TransactionBuilder {
       source;
@@ -47039,6 +47667,8 @@ var init_transaction_builder = __esm({
        *    as needed, instead..
        *
        * **TODO:** This cannot clone {@link FeeBumpTransaction}s, yet.
+       *
+       * @throws If the transaction's `resourceFee` is below 0 or above 2^50.
        */
       static cloneFrom(tx, opts = {}) {
         if (!(tx instanceof Transaction2)) {
@@ -47065,15 +47695,18 @@ var init_transaction_builder = __esm({
           sorobanData = ext.type === "sorobanData" ? ext.value : void 0;
         }
         let totalFee = parseInt(tx.fee, 10);
+        let zeroInclusionFee = false;
         if (sorobanData) {
-          const resourceFee = Number(sorobanData.resourceFee.toString());
+          checkResourceFee(sorobanData.resourceFee);
+          const resourceFee = Number(sorobanData.resourceFee);
+          zeroInclusionFee = totalFee === resourceFee;
           if (totalFee - resourceFee > 0) {
             totalFee -= resourceFee;
           }
         }
         const unscaledFee = Math.floor(totalFee / tx.operations.length);
         const builderOpts = {
-          fee: (unscaledFee || BASE_FEE).toString(),
+          fee: (zeroInclusionFee ? 0 : unscaledFee || BASE_FEE).toString(),
           memo: tx.memo,
           networkPassphrase: tx.networkPassphrase
         };
@@ -47170,7 +47803,8 @@ var init_transaction_builder = __esm({
        *
        * @param timeoutSeconds - Number of seconds the transaction is good.
        *     Can't be negative. If the value is {@link TimeoutInfinite}, the
-       *     transaction is good indefinitely.
+       *     transaction is good indefinitely. An existing `minTime` is kept in
+       *     both cases, and a timeout that ends before it throws.
        *
        * @see {@link TimeoutInfinite}
        * @see https://developers.stellar.org/docs/tutorials/handling-errors/
@@ -47184,21 +47818,18 @@ var init_transaction_builder = __esm({
         if (timeoutSeconds < 0) {
           throw new Error("timeout cannot be negative");
         }
+        const minTime = this.timebounds?.minTime ?? 0;
         if (timeoutSeconds > 0) {
           const timeoutTimestamp = Math.floor(Date.now() / 1e3) + timeoutSeconds;
-          if (this.timebounds === null) {
-            this.timebounds = { minTime: 0, maxTime: timeoutTimestamp };
-          } else {
-            this.timebounds = {
-              minTime: this.timebounds.minTime ?? 0,
-              maxTime: timeoutTimestamp
-            };
+          const minSeconds = toEpochSeconds(minTime) ?? 0;
+          if (minSeconds > timeoutTimestamp) {
+            throw new Error(
+              `timeout ends before min_time (${timeoutTimestamp} < ${minSeconds})`
+            );
           }
+          this.timebounds = { minTime, maxTime: timeoutTimestamp };
         } else {
-          this.timebounds = {
-            minTime: 0,
-            maxTime: 0
-          };
+          this.timebounds = { minTime, maxTime: 0 };
         }
         return this;
       }
@@ -47406,12 +48037,15 @@ var init_transaction_builder = __esm({
        * This method removes the need for simulation by handling the creation of the
        * appropriate authorization entries and ledger footprint for the transfer operation.
        *
-       * @param destination - the address of the recipient of the SAC transfer (should be a valid Stellar address or contract ID)
+       * @param destination - the address of the recipient of the SAC transfer (a G, M, C or W address)
        * @param asset - the SAC asset to be transferred
        * @param amount - the amount of tokens to be transferred in 7 decimals. IE 1 token with 7 decimals of precision would be represented as "1_0000000"
        * @param sorobanFees - optional Soroban fees for the transaction to override the default fees used
+       *
+       * @throws If the builder's source is a muxed (`M...`) account.
        */
       addSacTransferOperation(destination, asset, amount, sorobanFees) {
+        this.assertSorobanSourceNotMuxed();
         if (BigInt(amount) <= 0n) {
           throw new Error("Amount must be a positive integer");
         } else if (BigInt(amount) > Int64.MAX_VALUE) {
@@ -47441,7 +48075,7 @@ var init_transaction_builder = __esm({
             );
           }
         }
-        const isDestinationContract = StrKey.isValidContract(destination);
+        const isDestinationContract = StrKey.isValidContract(destination) || StrKey.isValidMuxedContract(destination);
         if (!isDestinationContract) {
           if (!StrKey.isValidEd25519PublicKey(destination) && !StrKey.isValidMed25519PublicKey(destination)) {
             throw new Error(
@@ -47449,8 +48083,9 @@ var init_transaction_builder = __esm({
             );
           }
         }
-        const destinationBaseAddress = isDestinationContract ? destination : extractBaseAddress(destination);
-        if (destinationBaseAddress === extractBaseAddress(this.source.accountId())) {
+        const destinationBaseAddress = extractBaseAddress(destination);
+        const source = this.source.accountId();
+        if (destinationBaseAddress === source) {
           throw new Error("Destination cannot be the same as the source account.");
         }
         if (this.networkPassphrase === null) {
@@ -47460,8 +48095,6 @@ var init_transaction_builder = __esm({
         }
         const contractId = asset.contractId(this.networkPassphrase);
         const functionName = "transfer";
-        const source = this.source.accountId();
-        const sourceBaseAddress = extractBaseAddress(source);
         const args2 = [
           nativeToScVal(source, { type: "address" }),
           nativeToScVal(destination, { type: "address" }),
@@ -47500,7 +48133,7 @@ var init_transaction_builder = __esm({
                 contract: Address.fromString(contractId).toScAddress(),
                 key: ScVal.scvVec([
                   nativeToScVal("Balance", { type: "symbol" }),
-                  nativeToScVal(destination, { type: "address" })
+                  nativeToScVal(destinationBaseAddress, { type: "address" })
                 ]),
                 durability: ContractDataDurability.persistent
               })
@@ -47545,15 +48178,15 @@ var init_transaction_builder = __esm({
           footprint.readWrite.push(
             LedgerKey.account(
               new LedgerKeyAccount({
-                accountId: Keypair.fromPublicKey(sourceBaseAddress).xdrPublicKey()
+                accountId: Keypair.fromPublicKey(source).xdrPublicKey()
               })
             )
           );
-        } else if (asset.getIssuer() !== sourceBaseAddress) {
+        } else if (asset.getIssuer() !== source) {
           footprint.readWrite.push(
             LedgerKey.trustline(
               new LedgerKeyTrustLine({
-                accountId: Keypair.fromPublicKey(sourceBaseAddress).xdrPublicKey(),
+                accountId: Keypair.fromPublicKey(source).xdrPublicKey(),
                 asset: asset.toTrustLineXdrObject()
               })
             )
@@ -47586,11 +48219,42 @@ var init_transaction_builder = __esm({
         this.setSorobanData(sorobanData);
         return this.addOperation(operation);
       }
+      // Core rejects any Soroban transaction with a muxed source account.
+      assertSorobanSourceNotMuxed() {
+        if (StrKey.isValidMed25519PublicKey(this.source.accountId())) {
+          throw new Error(
+            "Soroban transactions cannot use a muxed source account; use the base account"
+          );
+        }
+      }
+      // Core also rejects a muxed operation source and a memo.
+      assertValidSoroban() {
+        this.assertSorobanSourceNotMuxed();
+        if (this.operations.some(
+          (op) => op.sourceAccount?.type === "keyTypeMuxedEd25519"
+        )) {
+          throw new Error(
+            "Soroban operations cannot use a muxed source account; use the base account"
+          );
+        }
+        if (this.memo.type !== "none") {
+          throw new Error("Soroban transactions cannot have a memo");
+        }
+      }
       /**
        * Builds the transaction and increments the source account's sequence
        * number by 1.
+       *
+       * @throws If a Soroban transaction has a muxed (`M...`) source account,
+       *    on the transaction or an operation, or has a memo. Also if the Soroban
+       *    data's `resourceFee` is below 0, or if the total fee is above the uint32
+       *    maximum.
        */
       build() {
+        const isSoroban = this.sorobanData !== null || this.operations.some((op) => SOROBAN_OPERATION_TYPES.has(op.body.type));
+        if (isSoroban) {
+          this.assertValidSoroban();
+        }
         const sequenceNumber = new BigNumber2(this.source.sequenceNumber()).plus(1);
         const fee = new BigNumber2(this.baseFee).times(this.operations.length).toNumber();
         if (fee > UINT32_MAX) {
@@ -47657,6 +48321,7 @@ var init_transaction_builder = __esm({
               `Total fee (baseFee * operations + resourceFee) exceeds the maximum uint32 value (${UINT32_MAX}). Got ${attrs.fee}.`
             );
           }
+          checkResourceFee(this.sorobanData.resourceFee);
         } else {
           attrs.ext = TransactionExt.v0();
         }
@@ -47702,6 +48367,8 @@ var init_transaction_builder = __esm({
        *
        * Your fee-bump amount should be `>= 10x` the original fee.
        * @see  https://developers.stellar.org/docs/glossary/fee-bumps/#replace-by-fee
+       *
+       * @throws If the inner transaction's `resourceFee` is below 0 or above 2^50.
        */
       static buildFeeBumpTransaction(feeSource, baseFee, innerTx, networkPassphrase) {
         const innerOps = innerTx.operations.length;
@@ -47712,7 +48379,10 @@ var init_transaction_builder = __esm({
           case "envelopeTypeTx": {
             const ext = env.value.tx.ext;
             const sorobanData = ext.type === "sorobanData" ? ext.value : void 0;
-            resourceFee = new BigNumber2(sorobanData?.resourceFee.toString() ?? 0);
+            if (sorobanData) {
+              checkResourceFee(sorobanData.resourceFee);
+              resourceFee = new BigNumber2(sorobanData.resourceFee.toString());
+            }
             break;
           }
         }
@@ -47789,7 +48459,7 @@ var init_transaction_builder = __esm({
        */
       static fromXdr(envelope, networkPassphrase) {
         if (typeof envelope === "string") {
-          envelope = TransactionEnvelope.fromXdr(envelope, "base64");
+          envelope = markSdkOwned(TransactionEnvelope.fromXdr(envelope, "base64"));
         }
         if (envelope.type === "envelopeTypeTxFeeBump") {
           return new FeeBumpTransaction2(envelope, networkPassphrase);
@@ -47807,16 +48477,40 @@ var init_transaction_builder = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/api.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/api.js
 var Api;
 var init_api = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/api.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/api.js"() {
     ((Api2) => {
       ((GetTransactionStatus2) => {
         GetTransactionStatus2["SUCCESS"] = "SUCCESS";
         GetTransactionStatus2["NOT_FOUND"] = "NOT_FOUND";
         GetTransactionStatus2["FAILED"] = "FAILED";
       })(Api2.GetTransactionStatus || (Api2.GetTransactionStatus = {}));
+      ((QueryEventsScanStatus2) => {
+        QueryEventsScanStatus2["HAS_MORE"] = "HAS_MORE";
+        QueryEventsScanStatus2["WAITING_FOR_LEDGERS"] = "WAITING_FOR_LEDGERS";
+        QueryEventsScanStatus2["OLDEST_REACHED"] = "OLDEST_REACHED";
+        QueryEventsScanStatus2["COMPLETE"] = "COMPLETE";
+      })(Api2.QueryEventsScanStatus || (Api2.QueryEventsScanStatus = {}));
+      Api2.QUERY_EVENTS_INVALID_PARAMS = -32602;
+      const QUERY_EVENTS_ERROR_REASONS = /* @__PURE__ */ new Set([
+        "invalid_params",
+        "ledger_out_of_range",
+        "cursor_malformed"
+      ]);
+      function isQueryEventsError(err) {
+        if (typeof err !== "object" || err === null) {
+          return false;
+        }
+        const { code, data } = err;
+        if (code !== Api2.QUERY_EVENTS_INVALID_PARAMS || typeof data !== "object" || data === null) {
+          return false;
+        }
+        const { reason } = data;
+        return typeof reason === "string" && QUERY_EVENTS_ERROR_REASONS.has(reason);
+      }
+      Api2.isQueryEventsError = isQueryEventsError;
       function isSimulationError(sim) {
         return "error" in sim;
       }
@@ -47837,25 +48531,26 @@ var init_api = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/axios.js
-function createHttpClient(headers) {
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/axios.js
+function createHttpClient(headers, timeout) {
   return createFetchClient({
     headers: {
       ...headers,
       "X-Client-Name": "js-stellar-sdk",
       "X-Client-Version": version2
-    }
+    },
+    timeout
   });
 }
 var version2;
 var init_axios = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/axios.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/axios.js"() {
     init_fetch_client();
-    version2 = "17.2.1";
+    version2 = "17.5.0";
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/jsonrpc.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/jsonrpc.js
 function hasOwnProperty(obj, prop) {
   return Object.prototype.hasOwnProperty.call(obj, prop);
 }
@@ -47874,11 +48569,11 @@ async function postObject(client, url2, method, param = null) {
   }
 }
 var init_jsonrpc = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/jsonrpc.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/jsonrpc.js"() {
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/parsers.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/parsers.js
 function parseRawSendTransaction(raw) {
   const { errorResultXdr, diagnosticEventsXdr } = raw;
   delete raw.errorResultXdr;
@@ -47945,18 +48640,37 @@ function parseRawEvents(raw) {
     latestLedgerCloseTime: raw.latestLedgerCloseTime,
     oldestLedgerCloseTime: raw.oldestLedgerCloseTime,
     cursor: raw.cursor,
+    events: (raw.events ?? []).map(parseRawEvent)
+  };
+}
+function parseRawEvent(evt) {
+  const clone3 = { ...evt };
+  delete clone3.contractId;
+  return {
+    ...clone3,
+    ...evt.contractId !== "" && {
+      contractId: new Contract(evt.contractId)
+    },
+    topic: (evt.topic ?? []).map((topic) => ScVal.fromXdr(topic, "base64")),
+    value: ScVal.fromXdr(evt.value, "base64")
+  };
+}
+function parseRawQueryEvents(raw) {
+  return {
     events: (raw.events ?? []).map((evt) => {
-      const clone3 = { ...evt };
-      delete clone3.contractId;
-      return {
-        ...clone3,
-        ...evt.contractId !== "" && {
-          contractId: new Contract(evt.contractId)
-        },
-        topic: (evt.topic ?? []).map((topic) => ScVal.fromXdr(topic, "base64")),
-        value: ScVal.fromXdr(evt.value, "base64")
-      };
-    })
+      const { value } = evt;
+      if (typeof value !== "string") {
+        throw new Error(
+          'queryEvents event has no base64 value; was xdrFormat "json"?'
+        );
+      }
+      return parseRawEvent({ ...evt, value });
+    }),
+    ...raw.cursor !== void 0 && { cursor: raw.cursor },
+    scanStatus: raw.scanStatus,
+    scannedLedger: raw.scannedLedger,
+    oldestLedger: raw.oldestLedger,
+    latestLedger: raw.latestLedger
   };
 }
 function parseRawLedgerEntries(raw) {
@@ -48084,7 +48798,7 @@ function parseRawLatestLedger(raw) {
   };
 }
 var init_parsers = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/parsers.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/parsers.js"() {
     init_sorobandata_builder();
     init_contract();
     init_api();
@@ -48097,15 +48811,15 @@ var init_parsers = __esm({
     init_ledger_close_meta();
     init_ledger_header_history_entry();
     init_ledger_entry();
-    init_sc_val();
     init_ledger_key();
     init_transaction_result();
     init_transaction_envelope();
+    init_sc_val();
     init_soroban_authorization_entry();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/transaction.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/transaction.js
 function isSorobanTransaction(tx) {
   if (tx.operations.length !== 1) {
     return false;
@@ -48147,7 +48861,7 @@ function assembleTransaction(raw, simulation) {
     }
   }
   if (rawSorobanData) {
-    if (classicFeeNum - rawSorobanData.resourceFee > BigInt(0)) {
+    if (classicFeeNum >= rawSorobanData.resourceFee) {
       classicFeeNum -= rawSorobanData.resourceFee;
     }
   }
@@ -48185,7 +48899,7 @@ function assembleTransaction(raw, simulation) {
   return txnBuilder;
 }
 var init_transaction3 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/transaction.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/transaction.js"() {
     init_operation2();
     init_transaction_builder();
     init_api();
@@ -48193,10 +48907,131 @@ var init_transaction3 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/rust_result.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/bindings/utils.js
+function isNameReserved(name) {
+  const reservedNames = [
+    // Keywords
+    "break",
+    "case",
+    "catch",
+    "class",
+    "const",
+    "continue",
+    "debugger",
+    "default",
+    "delete",
+    "do",
+    "else",
+    "export",
+    "extends",
+    "finally",
+    "for",
+    "function",
+    "if",
+    "import",
+    "in",
+    "instanceof",
+    "new",
+    "return",
+    "super",
+    "switch",
+    "this",
+    "throw",
+    "try",
+    "typeof",
+    "var",
+    "void",
+    "while",
+    "with",
+    "yield",
+    // Future reserved words
+    "enum",
+    // Strict mode reserved words
+    "implements",
+    "interface",
+    "let",
+    "package",
+    "private",
+    "protected",
+    "public",
+    "static",
+    // Contextual keywords
+    "async",
+    "await",
+    "constructor",
+    // Literals
+    "null",
+    "true",
+    "false"
+  ];
+  return reservedNames.includes(name);
+}
+function sanitizeIdentifier(identifier) {
+  const sanitized = identifier.replace(/[^a-zA-Z0-9_$]/g, "_");
+  if (isNameReserved(sanitized)) {
+    return sanitized + "_";
+  }
+  if (/^\d/.test(sanitized)) {
+    return "_" + sanitized;
+  }
+  if (sanitized === "" || /^_+$/.test(sanitized)) {
+    return "_unnamed";
+  }
+  return sanitized;
+}
+function clientMethodNames(names, reserved = RESERVED_CLIENT_NAMES) {
+  const methods = /* @__PURE__ */ new Map();
+  const skipped = /* @__PURE__ */ new Map();
+  const shared = /* @__PURE__ */ new Set();
+  for (const name of names) {
+    const property = sanitizeIdentifier(name);
+    if (name === "__constructor") {
+      skipped.set(name, "constructor");
+      continue;
+    }
+    if (reserved.has(property)) {
+      skipped.set(name, "reserved");
+      continue;
+    }
+    if (shared.has(property)) {
+      skipped.set(name, "shared");
+      continue;
+    }
+    const owner = methods.get(property);
+    if (owner === void 0) {
+      methods.set(property, name);
+    } else if (owner !== name) {
+      methods.delete(property);
+      shared.add(property);
+      skipped.set(owner, "shared");
+      skipped.set(name, "shared");
+    }
+  }
+  return { methods, skipped };
+}
+var RESERVED_CLIENT_NAMES;
+var init_utils4 = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/bindings/utils.js"() {
+    RESERVED_CLIENT_NAMES = /* @__PURE__ */ new Set([
+      "spec",
+      "options",
+      "txFromJson",
+      "txFromJSON",
+      "txFromXDR",
+      "then",
+      "toJSON",
+      // Missing from the list below under `node --disable-proto=delete`, but a
+      // generated `__proto__:` literal key still sets the prototype.
+      "__proto__",
+      ...Object.getOwnPropertyNames(Object.prototype)
+    ]);
+  }
+});
+
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/rust_result.js
 var Ok, Err;
 var init_rust_result = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/rust_result.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/rust_result.js"() {
     Ok = class {
       constructor(value) {
         this.value = value;
@@ -48236,7 +49071,7 @@ var init_rust_result = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/auth.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/auth.js
 function toScVal(value) {
   if (ScVal.is(value)) return value;
   if (typeof value !== "object" || value === null) return null;
@@ -48259,9 +49094,13 @@ async function authorizeEntry(entry, signer, validUntilLedgerSeq, networkPassphr
   if (addrAuth === null) {
     throw new Error(`unsupported credential type ${credentials.type}`);
   }
-  if (forAddress !== void 0 && !collectSignatureNodes(credentials).some(
-    (node2) => Address.fromScAddress(node2.address).toString() === forAddress
-  )) {
+  const addresses = collectSignatureNodes(credentials).map(
+    (node2) => Address.fromScAddress(node2.address)
+  );
+  addresses.forEach(
+    (address) => assertNotMuxed(address, MUXED_CREDENTIAL_REASON)
+  );
+  if (forAddress !== void 0 && !addresses.some((address) => address.toString() === forAddress)) {
     throw new Error(
       `the authorization entry has no credential node for address ${forAddress}`
     );
@@ -48319,7 +49158,7 @@ async function authorizeEntry(entry, signer, validUntilLedgerSeq, networkPassphr
     }
     if (!StrKey.isValidEd25519PublicKey(publicKey)) {
       throw new TypeError(
-        StrKey.isValidContract(publicKey) ? `cannot verify an Ed25519 signature against contract ${publicKey}; sign for a contract address with a callback returning { signatureScVal }, or with a custom \`authorizeEntry\` when signing through signAuthEntries` : `expected an Ed25519 public key (G...) to verify the signature against, got ${JSON.stringify(publicKey)}`
+        StrKey.isValidContract(publicKey) || StrKey.isValidMuxedContract(publicKey) ? `cannot verify an Ed25519 signature against contract ${publicKey}; sign for a contract address with a callback returning { signatureScVal }, or with a custom \`authorizeEntry\` when signing through signAuthEntries` : `expected an Ed25519 public key (G...) to verify the signature against, got ${JSON.stringify(publicKey)}`
       );
     }
     if (!Keypair.fromPublicKey(publicKey).verify(payload, signature)) {
@@ -48343,6 +49182,7 @@ async function authorizeEntry(entry, signer, validUntilLedgerSeq, networkPassphr
     credentials,
     validUntilLedgerSeq,
     signatureScVal,
+    payload,
     targetAddress
   );
   if (matched === 0) {
@@ -48404,7 +49244,7 @@ function getAddressCredentials(credentials) {
       return null;
   }
 }
-function applyExpirationAndSignature(credentials, validUntilLedgerSeq, signature, forAddress) {
+function applyExpirationAndSignature(credentials, validUntilLedgerSeq, signature, payload, forAddress) {
   const topAddr = getAddressCredentials(credentials);
   if (topAddr === null) {
     return { credentials, matched: 0 };
@@ -48414,11 +49254,24 @@ function applyExpirationAndSignature(credentials, validUntilLedgerSeq, signature
   if (topIsTarget) {
     matched++;
   }
+  const stored = topAddr.signatureExpirationLedger;
+  const keepOther = (other) => {
+    if (stored === validUntilLedgerSeq || !signaturePresent(other)) {
+      return true;
+    }
+    if (stored !== 0) {
+      return false;
+    }
+    const pairs = parseEd25519Signatures(other);
+    return pairs === null || pairs.every(
+      (pair) => Keypair.fromPublicKey(pair.publicKey).verify(payload, pair.signature)
+    );
+  };
   const newTopAddr = new SorobanAddressCredentials({
     address: topAddr.address,
     nonce: topAddr.nonce,
     signatureExpirationLedger: validUntilLedgerSeq,
-    signature: topIsTarget ? signature : topAddr.signature
+    signature: topIsTarget ? signature : carryOver(topAddr.signature, keepOther)
   });
   switch (credentials.type) {
     case "sorobanCredentialsAddress":
@@ -48433,10 +49286,11 @@ function applyExpirationAndSignature(credentials, validUntilLedgerSeq, signature
       };
     case "sorobanCredentialsAddressWithDelegates": {
       const withDelegates = credentials.addressWithDelegates;
-      const newDelegates = forAddress === void 0 ? withDelegates.delegates : rebuildDelegatesWithSignature(
+      const newDelegates = forAddress === void 0 && stored === validUntilLedgerSeq ? withDelegates.delegates : rebuildDelegatesWithSignature(
         withDelegates.delegates,
         forAddress,
         signature,
+        keepOther,
         () => {
           matched++;
         }
@@ -48455,19 +49309,23 @@ function applyExpirationAndSignature(credentials, validUntilLedgerSeq, signature
       return { credentials, matched };
   }
 }
-function rebuildDelegatesWithSignature(delegates, forAddress, signature, onMatch) {
+function carryOver(signature, keep) {
+  return keep(signature) ? signature : ScVal.scvVoid();
+}
+function rebuildDelegatesWithSignature(delegates, forAddress, signature, keepOther, onMatch) {
   return delegates.map((delegate) => {
-    const isMatch = Address.fromScAddress(delegate.address).toString() === forAddress;
+    const isMatch = forAddress !== void 0 && Address.fromScAddress(delegate.address).toString() === forAddress;
     if (isMatch) {
       onMatch();
     }
     return new SorobanDelegateSignature({
       address: delegate.address,
-      signature: isMatch ? signature : delegate.signature,
+      signature: isMatch ? signature : carryOver(delegate.signature, keepOther),
       nestedDelegates: rebuildDelegatesWithSignature(
         delegate.nestedDelegates,
         forAddress,
         signature,
+        keepOther,
         onMatch
       )
     });
@@ -48505,8 +49363,46 @@ function signaturePresent(signature) {
       return true;
   }
 }
+function parseEd25519Signatures(signature) {
+  if (signature.type !== "scvVec") {
+    return null;
+  }
+  const parsed = [];
+  for (const element of signature.value ?? []) {
+    if (element.type !== "scvMap") {
+      return null;
+    }
+    let publicKey = null;
+    let sig = null;
+    for (const mapEntry of element.value ?? []) {
+      const { key, val } = mapEntry;
+      if (key.type !== "scvSymbol" || val.type !== "scvBytes") {
+        return null;
+      }
+      switch (key.value.toString()) {
+        case "public_key":
+          publicKey = val.value.value;
+          break;
+        case "signature":
+          sig = val.value.value;
+          break;
+        default:
+          return null;
+      }
+    }
+    if (publicKey === null || sig === null || publicKey.length !== 32 || sig.length !== 64) {
+      return null;
+    }
+    parsed.push({
+      publicKey: StrKey.encodeEd25519PublicKey(publicKey),
+      signature: sig
+    });
+  }
+  return parsed;
+}
+var MUXED_CREDENTIAL_REASON;
 var init_auth2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/auth.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/auth.js"() {
     init_uint8array_extras();
     init_keypair();
     init_strkey();
@@ -48522,19 +49418,20 @@ var init_auth2 = __esm({
     init_soroban_authorization_entry();
     init_soroban_credentials();
     init_hash_id_preimage();
+    MUXED_CREDENTIAL_REASON = "cannot sign authorization entries; use its base address";
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/types.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/types.js
 var DEFAULT_TIMEOUT, NULL_ACCOUNT;
 var init_types2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/types.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/types.js"() {
     DEFAULT_TIMEOUT = 5 * 60;
     NULL_ACCOUNT = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF";
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/utils.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/utils.js
 async function withExponentialBackoff(fn, keepWaitingIf, timeoutInSeconds, exponentialFactor = 1.5, verbose = false) {
   const attempts = [];
   let count = 0;
@@ -48600,6 +49497,10 @@ function parseWasmCustomSections(buffer) {
     throw new Error("Invalid WASM magic");
   if ([...read(4)].join() !== "1,0,0,0")
     throw new Error("Invalid WASM version");
+  const nameDecoder = new TextDecoder("utf-8", {
+    fatal: true,
+    ignoreBOM: true
+  });
   while (offset < buffer.byteLength) {
     const sectionId = read(1)[0];
     const sectionLength = readVarUint32();
@@ -48610,12 +49511,8 @@ function parseWasmCustomSections(buffer) {
         const nameBytes = read(nameLen);
         const payload = read(sectionLength - (offset - start));
         try {
-          const name = new TextDecoder("utf-8", { fatal: true }).decode(
-            nameBytes
-          );
-          if (payload.length > 0) {
-            sections.set(name, (sections.get(name) || []).concat(payload));
-          }
+          const name = nameDecoder.decode(nameBytes);
+          sections.set(name, (sections.get(name) || []).concat(payload));
         } catch {
         }
       }
@@ -48642,8 +49539,8 @@ function pendingSigners(credentials, { includeSigned = false, includeDelegates =
   );
 }
 var contractErrorPattern, pendingAt;
-var init_utils4 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/utils.js"() {
+var init_utils5 = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/utils.js"() {
     init_address();
     init_account();
     init_auth2();
@@ -48664,22 +49561,27 @@ var init_utils4 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/wasm_spec_parser.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/wasm_spec_parser.js
 function specFromWasm(wasm) {
   const customData = parseWasmCustomSections(wasm);
   const xdrSections = customData.get("contractspecv0");
-  if (!xdrSections || xdrSections.length === 0) {
+  if (xdrSections && xdrSections.length > 1) {
+    throw new Error(
+      `Expected at most one 'contractspecv0' section in wasm, found ${xdrSections.length}`
+    );
+  }
+  if (!xdrSections || xdrSections[0].length === 0) {
     throw new Error("Could not obtain contract spec from wasm");
   }
   return Uint8Array.from(xdrSections[0]);
 }
 var init_wasm_spec_parser = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/wasm_spec_parser.js"() {
-    init_utils4();
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/wasm_spec_parser.js"() {
+    init_utils5();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/event_spec.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/event_spec.js
 function events(entries) {
   return entries.filter(
     (entry) => entry.type === "scSpecEntryEventV0"
@@ -48712,16 +49614,19 @@ function prefixTopicText(topic) {
       return void 0;
   }
 }
-function matchesTopics(event, topics) {
+function matchesTopics(event, topics, topicTexts) {
   const prefixTopics = event.prefixTopics;
-  const tlParams = topicListParams(event);
-  if (topics.length < prefixTopics.length + tlParams.length) {
+  if (topics.length < prefixTopics.length) {
     return void 0;
   }
   for (let i = 0; i < prefixTopics.length; i++) {
-    if (prefixTopicText(topics[i]) !== prefixTopics[i].toString()) {
+    if (topicTexts[i] !== prefixTopics[i].toString()) {
       return void 0;
     }
+  }
+  const tlParams = topicListParams(event);
+  if (topics.length < prefixTopics.length + tlParams.length) {
+    return void 0;
   }
   return tlParams;
 }
@@ -48737,60 +49642,111 @@ function parseEvent(spec, entries, topics, data) {
     return void 0;
   }
   const specEvents = events(entries);
+  let loose;
+  const topicTexts = topicVals.map(prefixTopicText);
   for (const event of specEvents) {
-    const tlParams = matchesTopics(event, topicVals);
+    const tlParams = matchesTopics(event, topicVals, topicTexts);
     if (!tlParams) {
       continue;
     }
-    try {
-      const prefixLen = event.prefixTopics.length;
-      const dataOut = /* @__PURE__ */ Object.create(null);
-      tlParams.forEach((param, i) => {
-        const val = topicVals[prefixLen + i];
-        dataOut[param.name.toString()] = spec.scValToNative(val, param.type);
-      });
-      const dParams = dataParams(event);
-      const format = event.dataFormat.value;
-      if (format === ScSpecEventDataFormat.scSpecEventDataFormatSingleValue.value) {
+    const dParams = dataParams(event);
+    const dataPairs = [];
+    let exact = true;
+    switch (event.dataFormat.name) {
+      case "scSpecEventDataFormatSingleValue": {
         const param = dParams[0];
         if (param) {
-          dataOut[param.name.toString()] = spec.scValToNative(
-            dataVal,
-            param.type
-          );
+          dataPairs.push([param, dataVal]);
+        } else if (dataVal.type !== "scvVoid") {
+          exact = false;
         }
-      } else if (format === ScSpecEventDataFormat.scSpecEventDataFormatVec.value) {
-        const vec = (dataVal.type === "scvVec" ? dataVal.value : null) ?? [];
+        break;
+      }
+      case "scSpecEventDataFormatVec": {
+        if (dataVal.type !== "scvVec") {
+          continue;
+        }
+        const vec = dataVal.value ?? [];
         if (vec.length < dParams.length) {
           continue;
         }
+        exact = vec.length === dParams.length;
         dParams.forEach((param, i) => {
-          dataOut[param.name.toString()] = spec.scValToNative(
-            vec[i],
-            param.type
-          );
+          dataPairs.push([param, vec[i]]);
         });
-      } else if (format === ScSpecEventDataFormat.scSpecEventDataFormatMap.value) {
-        const map2 = (dataVal.type === "scvMap" ? dataVal.value : null) ?? [];
-        dParams.forEach((param) => {
+        break;
+      }
+      case "scSpecEventDataFormatMap": {
+        if (dataVal.type !== "scvMap") {
+          continue;
+        }
+        const map2 = dataVal.value ?? [];
+        let missingRequired = false;
+        for (const param of dParams) {
           const name = param.name.toString();
           const entry = map2.find(
             (e) => e.key.type === "scvSymbol" && e.key.value.toString() === name
           );
           if (entry) {
-            dataOut[name] = spec.scValToNative(entry.val, param.type);
+            dataPairs.push([param, entry.val]);
+          } else if (
+            // A sparse map leaves out void values, so only a param that can
+            // hold void may be missing.
+            param.type.type !== "scSpecTypeOption" && param.type.type !== "scSpecTypeVoid" && param.type.type !== "scSpecTypeVal"
+          ) {
+            missingRequired = true;
+            break;
           }
-        });
+        }
+        if (missingRequired) {
+          continue;
+        }
+        exact = dataPairs.length === map2.length;
+        break;
       }
-      return {
-        name: event.name.toString(),
-        data: dataOut
-      };
-    } catch {
-      continue;
+      default: {
+        const unhandled = event.dataFormat.name;
+        throw new Error(`unknown event data format: ${unhandled}`);
+      }
+    }
+    if (topicVals.length !== event.prefixTopics.length + tlParams.length) {
+      exact = false;
+    }
+    if (exact) {
+      const parsed = decodeEvent(spec, event, tlParams, topicVals, dataPairs);
+      if (parsed) {
+        return parsed;
+      }
+    } else {
+      (loose ??= []).push([event, tlParams, dataPairs]);
+    }
+  }
+  for (const [event, tlParams, dataPairs] of loose ?? []) {
+    const parsed = decodeEvent(spec, event, tlParams, topicVals, dataPairs);
+    if (parsed) {
+      return parsed;
     }
   }
   return void 0;
+}
+function decodeEvent(spec, event, tlParams, topicVals, dataPairs) {
+  try {
+    const prefixLen = event.prefixTopics.length;
+    const dataOut = /* @__PURE__ */ Object.create(null);
+    tlParams.forEach((param, i) => {
+      const val = topicVals[prefixLen + i];
+      dataOut[param.name.toString()] = spec.scValToNative(val, param.type);
+    });
+    dataPairs.forEach(([param, val]) => {
+      dataOut[param.name.toString()] = spec.scValToNative(val, param.type);
+    });
+    return {
+      name: event.name.toString(),
+      data: dataOut
+    };
+  } catch {
+    return void 0;
+  }
 }
 function eventTopicFilter(spec, entries, name, topicValues, occurrence = 0) {
   const event = findEvent(entries, name, occurrence);
@@ -48814,14 +49770,13 @@ function eventTopicFilter(spec, entries, name, topicValues, occurrence = 0) {
   return filter;
 }
 var init_event_spec = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/event_spec.js"() {
-    init_sc_spec_event_data_format();
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/event_spec.js"() {
     init_sc_spec_event_param_location_v0();
     init_sc_val();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/spec.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/spec.js
 function enumToJsonSchema(udt) {
   const description = udt.doc.toString();
   const cases = udt.cases;
@@ -48869,6 +49824,13 @@ function findCase(name) {
     }
   };
 }
+function plainAddress(address) {
+  assertNotMuxed(
+    address,
+    "is not allowed for an Address parameter; the parameter must be MuxedAddress"
+  );
+  return address;
+}
 function stringToScVal(str, ty) {
   switch (ty) {
     case "scSpecTypeString":
@@ -48876,6 +49838,7 @@ function stringToScVal(str, ty) {
     case "scSpecTypeSymbol":
       return ScVal.scvSymbol(str);
     case "scSpecTypeAddress":
+      return plainAddress(Address.fromString(str)).toScVal();
     case "scSpecTypeMuxedAddress":
       return Address.fromString(str).toScVal();
     case "scSpecTypeU64":
@@ -49152,9 +50115,9 @@ function unionToJsonSchema(udt) {
   }
   return res;
 }
-var PRIMITIVE_DEFINITONS, Spec;
+var PRIMITIVE_DEFINITONS, FUNCTION_ENTRY_TYPES, UDT_ENTRY_TYPES, Spec;
 var init_spec = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/spec.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/spec.js"() {
     init_base64();
     init_xdr();
     init_address();
@@ -49162,7 +50125,7 @@ var init_spec = __esm({
     init_contract();
     init_numbers();
     init_rust_result();
-    init_utils4();
+    init_utils5();
     init_wasm_spec_parser();
     init_event_spec();
     init_xdr_large_int();
@@ -49245,7 +50208,7 @@ var init_spec = __esm({
       MuxedAddress: {
         type: "string",
         format: "address",
-        description: "Stellar public key with M prefix combining a G address and unique ID"
+        description: "Account or contract address, optionally muxed: an M address (G address plus ID) or W address (C address plus ID)"
       },
       ScString: {
         type: "string",
@@ -49260,6 +50223,14 @@ var init_spec = __esm({
         pattern: "^(?:[A-Za-z0-9+\\/]{4})*(?:[A-Za-z0-9+\\/]{2}==|[A-Za-z0-9+\\/]{3}=)?$"
       }
     };
+    FUNCTION_ENTRY_TYPES = /* @__PURE__ */ new Set([
+      "scSpecEntryFunctionV0"
+    ]);
+    UDT_ENTRY_TYPES = /* @__PURE__ */ new Set([
+      "scSpecEntryUdtEnumV0",
+      "scSpecEntryUdtStructV0",
+      "scSpecEntryUdtUnionV0"
+    ]);
     Spec = class _Spec {
       /**
        * The XDR spec entries.
@@ -49271,6 +50242,7 @@ var init_spec = __esm({
        * @param wasm - The contract's wasm binary as a Uint8Array.
        * @returns A Promise that resolves to a Spec instance.
        * @throws If the contract spec cannot be obtained from the provided wasm binary.
+       * @throws If the wasm binary has more than one `contractspecv0` section.
        */
       static fromWasm(wasm) {
         const spec = specFromWasm(wasm);
@@ -49322,7 +50294,7 @@ var init_spec = __esm({
        * @throws if no function with the given name exists
        */
       getFunc(name) {
-        const entry = this.findEntry(name);
+        const entry = this.findEntryOfType(name, FUNCTION_ENTRY_TYPES);
         if (entry.type !== "scSpecEntryFunctionV0") {
           throw new Error(`${name} is not a function`);
         }
@@ -49411,6 +50383,13 @@ var init_spec = __esm({
         }
         return entry;
       }
+      // A function, a UDT and an event can share a name. Without an entry of the
+      // wanted kind, fall back to findEntry so the callers keep their errors.
+      findEntryOfType(name, types) {
+        return this.entries.find(
+          (e) => types.has(e.type) && e.value.name.toString() === name
+        ) ?? this.findEntry(name);
+      }
       /**
        * Converts a native JS value to an ScVal based on the given type.
        *
@@ -49421,6 +50400,9 @@ var init_spec = __esm({
        * @throws if value cannot be converted to the given type
        */
       nativeToScVal(val, ty) {
+        if (typeof val === "function") {
+          throw new TypeError(`failed to convert typeof function (${val})`);
+        }
         const tyType = ty.type;
         if (tyType === "scSpecTypeUdt") {
           const udt = ty.value;
@@ -49451,21 +50433,18 @@ var init_spec = __esm({
             if (ScVal.is(val)) {
               return val;
             }
-            if (val instanceof Address) {
-              if (ty.type !== "scSpecTypeAddress") {
-                throw new TypeError(
-                  `Type ${ty} was not address, but value was Address`
-                );
+            if (val instanceof Address || val instanceof Contract) {
+              const address = val instanceof Contract ? val.address() : val;
+              switch (ty.type) {
+                case "scSpecTypeAddress":
+                  return plainAddress(address).toScVal();
+                case "scSpecTypeMuxedAddress":
+                  return address.toScVal();
+                default:
+                  throw new TypeError(
+                    `Type ${ty} was not address, but value was Address`
+                  );
               }
-              return val.toScVal();
-            }
-            if (val instanceof Contract) {
-              if (ty.type !== "scSpecTypeAddress") {
-                throw new TypeError(
-                  `Type ${ty} was not address, but value was Address`
-                );
-              }
-              return val.address().toScVal();
             }
             if (val instanceof Uint8Array) {
               const copy = Uint8Array.from(val);
@@ -49603,14 +50582,12 @@ var init_spec = __esm({
                 );
             }
           }
-          case "function":
-            return this.nativeToScVal(val(), ty);
           default:
             throw new TypeError(`failed to convert typeof ${typeof val} (${val})`);
         }
       }
       nativeToUdt(val, name) {
-        const entry = this.findEntry(name);
+        const entry = this.findEntryOfType(name, UDT_ENTRY_TYPES);
         switch (entry.type) {
           case "scSpecEntryUdtEnumV0":
             if (typeof val !== "number") {
@@ -49677,9 +50654,14 @@ var init_spec = __esm({
         return ScVal.scvMap(
           fields.map((field2) => {
             const name = field2.name.toString();
+            const fieldVal = val[name];
+            const isInherited = typeof fieldVal === "function" && fieldVal === Reflect.get(Object.prototype, name) && !Object.hasOwn(val, name);
             return new ScMapEntry({
               key: this.nativeToScVal(name, ScSpecTypeDef.scSpecTypeSymbol()),
-              val: this.nativeToScVal(val[name], field2.type)
+              val: this.nativeToScVal(
+                isInherited ? void 0 : fieldVal,
+                field2.type
+              )
             });
           })
         );
@@ -49809,7 +50791,7 @@ var init_spec = __esm({
         }
       }
       scValUdtToNative(scv, udt) {
-        const entry = this.findEntry(udt.name.toString());
+        const entry = this.findEntryOfType(udt.name.toString(), UDT_ENTRY_TYPES);
         switch (entry.type) {
           case "scSpecEntryUdtEnumV0":
             return this.enumToNative(scv);
@@ -49944,10 +50926,24 @@ var init_spec = __esm({
        *          no event spec matches (e.g. when filtering a mixed stream of
        *          events from multiple contracts/specs)
        *
-       * Note that matching compares only the prefix topics and the topic count;
-       * if two event specs share both (in particular, events with no prefix
-       * topics match on arity alone), the first declared spec whose values
-       * decode successfully wins.
+       * A spec matches when its prefix topics match and the event has at least
+       * one topic for each prefix topic and topic-list param. If more than one
+       * spec matches (in particular, events with no prefix topics match on arity
+       * alone), the first declared exact fit whose values decode wins, and then
+       * the first declared loose fit. A spec whose topics and data have exactly
+       * the shape that soroban-sdk emits for it wins over a spec that fits only
+       * loosely. The exact shape is one topic for each prefix topic and topic-list
+       * param, and void data for a single-value spec with no data params, a vec
+       * with one element for each data param, or a map whose keys are all symbols
+       * that name a data param. A loose fit has more values, which are ignored:
+       * trailing topics, data that is not void, extra vec elements, or extra map
+       * keys. So older bindings can still read an event from a newer contract
+       * version that adds fields, and an event with an undeclared trailing topic,
+       * such as the SEP-11 asset topic of SAC events, still parses. But if a later
+       * spec declares that trailing topic, the later spec wins, because the event
+       * bytes are the same for both. A vec cannot have fewer elements than the
+       * data params, and a map key can be missing only for a param of type
+       * `Option`, `()` or `Val`.
        *
        * @example
        * ```ts
@@ -50042,7 +51038,7 @@ var init_spec = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/signer.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/signer.js
 function isKeypairLike(value) {
   return "publicKey" in value && typeof value.publicKey === "function" && "sign" in value && typeof value.sign === "function" && "signDecorated" in value && typeof value.signDecorated === "function";
 }
@@ -50064,7 +51060,7 @@ function walletSigningKey(signerAddress2) {
     return extractBaseAddress(signerAddress2);
   }
   throw new TypeError(
-    StrKey.isValidContract(signerAddress2) ? `the wallet's signerAddress names contract ${signerAddress2}, but the default authorizer verifies Ed25519 signatures only; sign for a contract account with a custom \`authorizeEntry\`` : `expected the wallet's signerAddress to be an account address (G... or M...), got ${JSON.stringify(signerAddress2)}`
+    StrKey.isValidContract(signerAddress2) || StrKey.isValidMuxedContract(signerAddress2) ? `the wallet's signerAddress names contract ${signerAddress2}, but the default authorizer verifies Ed25519 signatures only; sign for a contract account with a custom \`authorizeEntry\`` : `expected the wallet's signerAddress to be an account address (G... or M...), got ${JSON.stringify(signerAddress2)}`
   );
 }
 function toSignTransaction(value, networkPassphrase) {
@@ -50095,7 +51091,7 @@ function toSignAuthEntry(value, networkPassphrase) {
 }
 var KeypairSigner;
 var init_signer2 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/signer.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/signer.js"() {
     init_base64();
     init_hashing();
     init_strkey();
@@ -50154,10 +51150,10 @@ var init_signer2 = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/errors.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/errors.js
 var ExpiredStateError, RestoreFailureError, NeedsMoreSignaturesError, NoSignatureNeededError, NoUnsignedNonInvokerAuthEntriesError, NoSignerError, NotYetSimulatedError, FakeAccountError, SimulationFailedError, InternalWalletError, ExternalServiceError, InvalidClientRequestError, UserRejectedError, SendFailedError, SendResultOnlyError, TransactionStillPendingError;
 var init_errors = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/errors.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/errors.js"() {
     ExpiredStateError = class extends Error {
     };
     RestoreFailureError = class extends Error {
@@ -50193,13 +51189,13 @@ var init_errors = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/sent_transaction.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/sent_transaction.js
 var SentTransaction, Watcher;
 var init_sent_transaction = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/sent_transaction.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/sent_transaction.js"() {
     init_api();
     init_server();
-    init_utils4();
+    init_utils5();
     init_types2();
     init_errors();
     SentTransaction = class _SentTransaction {
@@ -50315,10 +51311,10 @@ All attempts to get the result: ${JSON.stringify(
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/assembled_transaction.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/assembled_transaction.js
 var AssembledTransaction;
 var init_assembled_transaction = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/assembled_transaction.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/assembled_transaction.js"() {
     init_base64();
     init_operation2();
     init_transaction_builder();
@@ -50331,14 +51327,13 @@ var init_assembled_transaction = __esm({
     init_server();
     init_transaction3();
     init_rust_result();
-    init_utils4();
+    init_utils5();
     init_types2();
     init_sent_transaction();
     init_errors();
     init_sc_val();
     init_soroban_authorization_entry();
     init_soroban_transaction_data();
-    init_transaction_envelope();
     init_soroban_credentials();
     AssembledTransaction = class _AssembledTransaction {
       constructor(options) {
@@ -50358,7 +51353,7 @@ var init_assembled_transaction = __esm({
        *   { args: 'for', my: 'method', ... },
        *   { simulate: false }
        * );
-       * tx.raw.addMemo(Memo.text('Nice memo, friend!'))
+       * tx.raw.setLedgerbounds(0, latestLedger + 100)
        * await tx.simulate();
        * ```
        */
@@ -50554,9 +51549,8 @@ var init_assembled_transaction = __esm({
        * Deserialize the AssembledTransaction from a base64-encoded XDR string.
        */
       static fromXdr(options, encodedXDR, spec) {
-        const envelope = TransactionEnvelope.fromXdr(encodedXDR, "base64");
         const built = TransactionBuilder.fromXdr(
-          envelope,
+          encodedXDR,
           options.networkPassphrase
         );
         const invokeContractArgs = _AssembledTransaction.validateInvokeContractOp(
@@ -50664,10 +51658,10 @@ var init_assembled_transaction = __esm({
         if (options.simulate) await tx.simulate();
         return tx;
       }
-      static async buildFootprintRestoreTransaction(options, sorobanData, account, fee) {
+      static async buildFootprintRestoreTransaction(options, sorobanData, account) {
         const tx = new _AssembledTransaction(options);
         tx.raw = new TransactionBuilder(account, {
-          fee,
+          fee: options.fee ?? BASE_FEE,
           networkPassphrase: options.networkPassphrase
         }).setSorobanData(
           sorobanData instanceof SorobanDataBuilder ? sorobanData.build() : sorobanData
@@ -50823,7 +51817,6 @@ You can set \`restore\` to true in the method options in order to automatically 
         }
         const timeoutInSeconds = this.options.timeoutInSeconds ?? DEFAULT_TIMEOUT;
         this.built = TransactionBuilder.cloneFrom(this.built, {
-          fee: this.built.fee,
           timebounds: void 0,
           sorobanData: this.simulationData.transactionData
         }).setTimeout(timeoutInSeconds).build();
@@ -50960,7 +51953,7 @@ You can set \`restore\` to true in the method options in order to automatically 
        * the key the signature is verified against, which may differ from `address`.
        */
       signAuthEntries = async ({
-        expiration = (async () => (await this.server.getLatestLedger()).sequence + 100)(),
+        expiration,
         signAuthEntry = this.options.signAuthEntry,
         address: addressArg,
         authorizeEntry: authorizeEntry$1 = authorizeEntry
@@ -51004,6 +51997,12 @@ You can set \`restore\` to true in the method options in order to automatically 
         const rawInvokeHostFunctionOp = this.built.operations[0];
         const authEntries = rawInvokeHostFunctionOp.auth ?? [];
         let signedAny = false;
+        let latestLedger;
+        const defaultExpiration = async (credentials, stored) => {
+          latestLedger ??= this.server.getLatestLedger().then((ledger) => ledger.sequence);
+          const latest = await latestLedger;
+          return credentials.type === "sorobanCredentialsAddressWithDelegates" && stored > latest && stored <= latest + 100 ? stored : latest + 100;
+        };
         for (const [i, entry] of authEntries.entries()) {
           const credentials = SorobanCredentials.fromXdr(entry.credentials.toXdr());
           const addrAuth = getAddressCredentials(credentials);
@@ -51030,7 +52029,7 @@ You can set \`restore\` to true in the method options in order to automatically 
               const signingKey = authorizeEntry$1 === authorizeEntry ? walletSigningKey(resultAddress) : void 0;
               return signingKey === void 0 ? signature : { signature, publicKey: signingKey };
             },
-            await expiration,
+            await (expiration ?? defaultExpiration(credentials, addrAuth.signatureExpirationLedger)),
             this.options.networkPassphrase
           );
           signedAny = true;
@@ -51060,10 +52059,13 @@ You can set \`restore\` to true in the method options in order to automatically 
        * 3. Send the signed transaction to the network.
        * 4. Await and return the response from the network.
        *
+       * The restore transaction uses the `fee` option (default: {@link BASE_FEE}) as
+       * its inclusion fee, and takes its resource fee from its own simulation.
+       * `restorePreamble.minResourceFee` is not used.
+       *
        * Preconditions:
        * - A `signTransaction` function must be provided during the Client initialization.
-       * - The provided `restorePreamble` should include a minimum resource fee and valid
-       *   transaction data.
+       * - The provided `restorePreamble` should include valid transaction data.
        *
        * @throws - Throws an error if no `signTransaction` function is provided during
        * Client initialization.
@@ -51080,8 +52082,7 @@ You can set \`restore\` to true in the method options in order to automatically 
         const restoreTx = await _AssembledTransaction.buildFootprintRestoreTransaction(
           { ...this.options },
           restorePreamble.transactionData,
-          account,
-          restorePreamble.minResourceFee
+          account
         );
         const sentTransaction = await restoreTx.signAndSend();
         if (!sentTransaction.getTransactionResponse) {
@@ -51096,344 +52097,45 @@ ${JSON.stringify(sentTransaction)}`
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/bindings/utils.js
-var utils_exports = {};
-__export(utils_exports, {
-  escapeStringLiteral: () => escapeStringLiteral,
-  formatImports: () => formatImports,
-  formatJSDocComment: () => formatJSDocComment,
-  generateTypeImports: () => generateTypeImports,
-  isNameReserved: () => isNameReserved,
-  isTupleStruct: () => isTupleStruct,
-  parseTypeFromTypeDef: () => parseTypeFromTypeDef,
-  propertyKey: () => propertyKey,
-  sanitizeIdentifier: () => sanitizeIdentifier,
-  toCamelCase: () => toCamelCase,
-  toPascalCase: () => toPascalCase
-});
-function isNameReserved(name) {
-  const reservedNames = [
-    // Keywords
-    "break",
-    "case",
-    "catch",
-    "class",
-    "const",
-    "continue",
-    "debugger",
-    "default",
-    "delete",
-    "do",
-    "else",
-    "export",
-    "extends",
-    "finally",
-    "for",
-    "function",
-    "if",
-    "import",
-    "in",
-    "instanceof",
-    "new",
-    "return",
-    "super",
-    "switch",
-    "this",
-    "throw",
-    "try",
-    "typeof",
-    "var",
-    "void",
-    "while",
-    "with",
-    "yield",
-    // Future reserved words
-    "enum",
-    // Strict mode reserved words
-    "implements",
-    "interface",
-    "let",
-    "package",
-    "private",
-    "protected",
-    "public",
-    "static",
-    // Contextual keywords
-    "async",
-    "await",
-    "constructor",
-    // Literals
-    "null",
-    "true",
-    "false"
-  ];
-  return reservedNames.includes(name);
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/method_call.js
+function buildMethodCall(spec, options, method, args2, methodOptions) {
+  return AssembledTransaction.build({
+    method,
+    args: args2 && spec.funcArgsToScVals(method, args2),
+    ...options,
+    ...methodOptions,
+    errorTypes: Object.fromEntries(
+      spec.errorCases().map((c) => [c.value, { message: c.doc.toString() }])
+    ),
+    parseResultXdr: (result) => spec.funcResToNative(method, result)
+  });
 }
-function sanitizeIdentifier(identifier) {
-  const sanitized = identifier.replace(/[^a-zA-Z0-9_$]/g, "_");
-  if (isNameReserved(sanitized)) {
-    return sanitized + "_";
-  }
-  if (/^\d/.test(sanitized)) {
-    return "_" + sanitized;
-  }
-  if (sanitized === "" || /^_+$/.test(sanitized)) {
-    return "_unnamed";
-  }
-  return sanitized;
-}
-function escapeStringLiteral(str) {
-  return str.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
-}
-function propertyKey(rawName) {
-  return isIdentifier(rawName) ? rawName : `"${escapeStringLiteral(rawName)}"`;
-}
-function isIdentifier(name) {
-  return /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(name);
-}
-function parseTypeFromTypeDef(typeDef, isFunctionInput = false) {
-  switch (typeDef.type) {
-    case "scSpecTypeVal":
-      return "any";
-    case "scSpecTypeBool":
-      return "boolean";
-    case "scSpecTypeVoid":
-      return "null";
-    case "scSpecTypeError":
-      return "Error";
-    case "scSpecTypeU32":
-    case "scSpecTypeI32":
-      return "number";
-    case "scSpecTypeU64":
-    case "scSpecTypeI64":
-    case "scSpecTypeTimepoint":
-    case "scSpecTypeDuration":
-    case "scSpecTypeU128":
-    case "scSpecTypeI128":
-    case "scSpecTypeU256":
-    case "scSpecTypeI256":
-      return "bigint";
-    case "scSpecTypeBytes":
-    case "scSpecTypeBytesN":
-      return "Uint8Array";
-    case "scSpecTypeString":
-      return "string";
-    case "scSpecTypeSymbol":
-      return "string";
-    case "scSpecTypeAddress":
-    case "scSpecTypeMuxedAddress": {
-      if (isFunctionInput) {
-        return "string | Address";
-      }
-      return "string";
-    }
-    case "scSpecTypeVec": {
-      const vecType = parseTypeFromTypeDef(
-        typeDef.value.elementType,
-        isFunctionInput
-      );
-      return `Array<${vecType}>`;
-    }
-    case "scSpecTypeMap": {
-      const keyType = parseTypeFromTypeDef(
-        typeDef.value.keyType,
-        isFunctionInput
-      );
-      const valueType = parseTypeFromTypeDef(
-        typeDef.value.valueType,
-        isFunctionInput
-      );
-      return `Map<${keyType}, ${valueType}>`;
-    }
-    case "scSpecTypeTuple": {
-      const tupleTypes = typeDef.value.valueTypes.map(
-        (t) => parseTypeFromTypeDef(t, isFunctionInput)
-      );
-      return `[${tupleTypes.join(", ")}]`;
-    }
-    case "scSpecTypeOption": {
-      while (typeDef.value.valueType.type === "scSpecTypeOption") {
-        typeDef = typeDef.value.valueType;
-      }
-      const optionType = parseTypeFromTypeDef(
-        typeDef.value.valueType,
-        isFunctionInput
-      );
-      return `${optionType} | null`;
-    }
-    case "scSpecTypeResult": {
-      const okType = parseTypeFromTypeDef(
-        typeDef.value.okType,
-        isFunctionInput
-      );
-      const errorType = parseTypeFromTypeDef(
-        typeDef.value.errorType,
-        isFunctionInput
-      );
-      return `Result<${okType}, ${errorType}>`;
-    }
-    case "scSpecTypeUdt": {
-      const udtName = sanitizeIdentifier(typeDef.value.name.toString());
-      return udtName;
-    }
-    default:
-      return "unknown";
-  }
-}
-function extractNestedTypes(typeDef) {
-  switch (typeDef.type) {
-    case "scSpecTypeVec":
-      return [typeDef.value.elementType];
-    case "scSpecTypeMap":
-      return [typeDef.value.keyType, typeDef.value.valueType];
-    case "scSpecTypeTuple":
-      return typeDef.value.valueTypes;
-    case "scSpecTypeOption":
-      return [typeDef.value.valueType];
-    case "scSpecTypeResult":
-      return [typeDef.value.okType, typeDef.value.errorType];
-    default:
-      return [];
-  }
-}
-function visitTypeDef(typeDef, accumulator) {
-  const typeSwitch = typeDef.type;
-  switch (typeSwitch) {
-    case "scSpecTypeUdt":
-      accumulator.typeFileImports.add(
-        sanitizeIdentifier(typeDef.value.name.toString())
-      );
-      return;
-    case "scSpecTypeAddress":
-    case "scSpecTypeMuxedAddress":
-      accumulator.stellarImports.add("Address");
-      return;
-    case "scSpecTypeBytes":
-    case "scSpecTypeBytesN":
-      return;
-    case "scSpecTypeVal":
-      accumulator.stellarImports.add("xdr");
-      return;
-    case "scSpecTypeResult":
-      accumulator.stellarContractImports.add("Result");
-      break;
-    // Primitive types that need no imports
-    case "scSpecTypeBool":
-    case "scSpecTypeVoid":
-    case "scSpecTypeError":
-    case "scSpecTypeU32":
-    case "scSpecTypeI32":
-    case "scSpecTypeU64":
-    case "scSpecTypeI64":
-    case "scSpecTypeTimepoint":
-    case "scSpecTypeDuration":
-    case "scSpecTypeU128":
-    case "scSpecTypeI128":
-    case "scSpecTypeU256":
-    case "scSpecTypeI256":
-    case "scSpecTypeString":
-    case "scSpecTypeSymbol":
-      return;
-  }
-  const nestedTypes = extractNestedTypes(typeDef);
-  nestedTypes.forEach((nested) => visitTypeDef(nested, accumulator));
-}
-function generateTypeImports(typeDefs) {
-  const imports = {
-    typeFileImports: /* @__PURE__ */ new Set(),
-    stellarContractImports: /* @__PURE__ */ new Set(),
-    stellarImports: /* @__PURE__ */ new Set()
-  };
-  typeDefs.forEach((typeDef) => visitTypeDef(typeDef, imports));
-  return imports;
-}
-function formatImports(imports, options) {
-  const importLines = [];
-  const typeFileImports = imports.typeFileImports;
-  const stellarContractImports = [
-    ...imports.stellarContractImports,
-    ...options?.additionalStellarContractImports || []
-  ];
-  const stellarImports = [
-    ...imports.stellarImports,
-    ...options?.additionalStellarImports || []
-  ];
-  if (options?.includeTypeFileImports && typeFileImports.size > 0) {
-    importLines.push(
-      `import {${Array.from(typeFileImports).join(", ")}} from './types.js';`
-    );
-  }
-  if (stellarContractImports.length > 0) {
-    const uniqueContractImports = Array.from(new Set(stellarContractImports));
-    importLines.push(
-      `import {${uniqueContractImports.join(", ")}} from '@stellar/stellar-sdk/contract';`
-    );
-  }
-  if (stellarImports.length > 0) {
-    const uniqueStellarImports = Array.from(new Set(stellarImports));
-    importLines.push(
-      `import {${uniqueStellarImports.join(", ")}} from '@stellar/stellar-sdk';`
-    );
-  }
-  return importLines.join("\n");
-}
-function escapeJSDocContent(text) {
-  return text.replace(/\*\//g, "* /").replace(
-    /@(?!(param|returns?|type|throws?|example|deprecated|see|link|since|author|version|description|summary)\b)/g,
-    "\\@"
-  );
-}
-function formatJSDocComment(comment, indentLevel = 0) {
-  if (comment.trim() === "") {
-    return "";
-  }
-  const indent = " ".repeat(indentLevel);
-  const escapedComment = escapeJSDocContent(comment);
-  const lines = escapedComment.split("\n").map((line) => `${indent} * ${line}`.trimEnd());
-  return `${indent}/**
-${lines.join("\n")}
-${indent} */
-`;
-}
-function toPascalCase(identifier) {
-  const pascal = identifier.split(/[_$]+/).filter((part) => part.length > 0).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
-  return pascal === "" ? "Unnamed" : pascal;
-}
-function toCamelCase(identifier) {
-  const pascal = toPascalCase(identifier);
-  return pascal.charAt(0).toLowerCase() + pascal.slice(1);
-}
-function isTupleStruct(udtStruct) {
-  const fields = udtStruct.fields;
-  return fields.every(
-    (field2, index) => field2.name.toString().trim() === index.toString()
-  );
-}
-var init_utils5 = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/bindings/utils.js"() {
+var init_method_call = __esm({
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/method_call.js"() {
+    init_assembled_transaction();
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/bindings/sac-spec.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/bindings/sac-spec.js
 var sac_spec_exports = {};
 __export(sac_spec_exports, {
   SAC_SPEC: () => SAC_SPEC
 });
 var SAC_SPEC;
 var init_sac_spec = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/bindings/sac-spec.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/bindings/sac-spec.js"() {
     SAC_SPEC = "AAAAAAAAAYpSZXR1cm5zIHRoZSBhbGxvd2FuY2UgZm9yIGBzcGVuZGVyYCB0byB0cmFuc2ZlciBmcm9tIGBmcm9tYC4KClRoZSBhbW91bnQgcmV0dXJuZWQgaXMgdGhlIGFtb3VudCB0aGF0IHNwZW5kZXIgaXMgYWxsb3dlZCB0byB0cmFuc2ZlcgpvdXQgb2YgZnJvbSdzIGJhbGFuY2UuIFdoZW4gdGhlIHNwZW5kZXIgdHJhbnNmZXJzIGFtb3VudHMsIHRoZSBhbGxvd2FuY2UKd2lsbCBiZSByZWR1Y2VkIGJ5IHRoZSBhbW91bnQgdHJhbnNmZXJyZWQuCgojIEFyZ3VtZW50cwoKKiBgZnJvbWAgLSBUaGUgYWRkcmVzcyBob2xkaW5nIHRoZSBiYWxhbmNlIG9mIHRva2VucyB0byBiZSBkcmF3biBmcm9tLgoqIGBzcGVuZGVyYCAtIFRoZSBhZGRyZXNzIHNwZW5kaW5nIHRoZSB0b2tlbnMgaGVsZCBieSBgZnJvbWAuAAAAAAAJYWxsb3dhbmNlAAAAAAAAAgAAAAAAAAAEZnJvbQAAABMAAAAAAAAAB3NwZW5kZXIAAAAAEwAAAAEAAAALAAAAAAAAAIlSZXR1cm5zIHRydWUgaWYgYGlkYCBpcyBhdXRob3JpemVkIHRvIHVzZSBpdHMgYmFsYW5jZS4KCiMgQXJndW1lbnRzCgoqIGBpZGAgLSBUaGUgYWRkcmVzcyBmb3Igd2hpY2ggdG9rZW4gYXV0aG9yaXphdGlvbiBpcyBiZWluZyBjaGVja2VkLgAAAAAAAAphdXRob3JpemVkAAAAAAABAAAAAAAAAAJpZAAAAAAAEwAAAAEAAAABAAAAAAAAA59TZXQgdGhlIGFsbG93YW5jZSBieSBgYW1vdW50YCBmb3IgYHNwZW5kZXJgIHRvIHRyYW5zZmVyL2J1cm4gZnJvbQpgZnJvbWAuCgpUaGUgYW1vdW50IHNldCBpcyB0aGUgYW1vdW50IHRoYXQgc3BlbmRlciBpcyBhcHByb3ZlZCB0byB0cmFuc2ZlciBvdXQgb2YKZnJvbSdzIGJhbGFuY2UuIFRoZSBzcGVuZGVyIHdpbGwgYmUgYWxsb3dlZCB0byB0cmFuc2ZlciBhbW91bnRzLCBhbmQKd2hlbiBhbiBhbW91bnQgaXMgdHJhbnNmZXJyZWQgdGhlIGFsbG93YW5jZSB3aWxsIGJlIHJlZHVjZWQgYnkgdGhlCmFtb3VudCB0cmFuc2ZlcnJlZC4KCiMgQXJndW1lbnRzCgoqIGBmcm9tYCAtIFRoZSBhZGRyZXNzIGhvbGRpbmcgdGhlIGJhbGFuY2Ugb2YgdG9rZW5zIHRvIGJlIGRyYXduIGZyb20uCiogYHNwZW5kZXJgIC0gVGhlIGFkZHJlc3MgYmVpbmcgYXV0aG9yaXplZCB0byBzcGVuZCB0aGUgdG9rZW5zIGhlbGQgYnkKYGZyb21gLgoqIGBhbW91bnRgIC0gVGhlIHRva2VucyB0byBiZSBtYWRlIGF2YWlsYWJsZSB0byBgc3BlbmRlcmAuCiogYGV4cGlyYXRpb25fbGVkZ2VyYCAtIFRoZSBsZWRnZXIgbnVtYmVyIHdoZXJlIHRoaXMgYWxsb3dhbmNlIGV4cGlyZXMuIENhbm5vdApiZSBsZXNzIHRoYW4gdGhlIGN1cnJlbnQgbGVkZ2VyIG51bWJlciB1bmxlc3MgdGhlIGFtb3VudCBpcyBiZWluZyBzZXQgdG8gMC4KQW4gZXhwaXJlZCBlbnRyeSAod2hlcmUgZXhwaXJhdGlvbl9sZWRnZXIgPCB0aGUgY3VycmVudCBsZWRnZXIgbnVtYmVyKQpzaG91bGQgYmUgdHJlYXRlZCBhcyBhIDAgYW1vdW50IGFsbG93YW5jZS4KCiMgRXZlbnRzCgpFbWl0cyBhbiBldmVudCB3aXRoIHRvcGljcyBgWyJhcHByb3ZlIiwgZnJvbTogQWRkcmVzcywKc3BlbmRlcjogQWRkcmVzc10sIGRhdGEgPSBbYW1vdW50OiBpMTI4LCBleHBpcmF0aW9uX2xlZGdlcjogdTMyXWAAAAAAB2FwcHJvdmUAAAAABAAAAAAAAAAEZnJvbQAAABMAAAAAAAAAB3NwZW5kZXIAAAAAEwAAAAAAAAAGYW1vdW50AAAAAAALAAAAAAAAABFleHBpcmF0aW9uX2xlZGdlcgAAAAAAAAQAAAAAAAAAAAAAAJhSZXR1cm5zIHRoZSBiYWxhbmNlIG9mIGBpZGAuCgojIEFyZ3VtZW50cwoKKiBgaWRgIC0gVGhlIGFkZHJlc3MgZm9yIHdoaWNoIGEgYmFsYW5jZSBpcyBiZWluZyBxdWVyaWVkLiBJZiB0aGUKYWRkcmVzcyBoYXMgbm8gZXhpc3RpbmcgYmFsYW5jZSwgcmV0dXJucyAwLgAAAAdiYWxhbmNlAAAAAAEAAAAAAAAAAmlkAAAAAAATAAAAAQAAAAsAAAAAAAABYkJ1cm4gYGFtb3VudGAgZnJvbSBgZnJvbWAuCgpSZWR1Y2VzIGZyb20ncyBiYWxhbmNlIGJ5IHRoZSBhbW91bnQsIHdpdGhvdXQgdHJhbnNmZXJyaW5nIHRoZSBiYWxhbmNlCnRvIGFub3RoZXIgaG9sZGVyJ3MgYmFsYW5jZS4KCiMgQXJndW1lbnRzCgoqIGBmcm9tYCAtIFRoZSBhZGRyZXNzIGhvbGRpbmcgdGhlIGJhbGFuY2Ugb2YgdG9rZW5zIHdoaWNoIHdpbGwgYmUKYnVybmVkIGZyb20uCiogYGFtb3VudGAgLSBUaGUgYW1vdW50IG9mIHRva2VucyB0byBiZSBidXJuZWQuCgojIEV2ZW50cwoKRW1pdHMgYW4gZXZlbnQgd2l0aCB0b3BpY3MgYFsiYnVybiIsIGZyb206IEFkZHJlc3NdLCBkYXRhID0gYW1vdW50OgppMTI4YAAAAAAABGJ1cm4AAAACAAAAAAAAAARmcm9tAAAAEwAAAAAAAAAGYW1vdW50AAAAAAALAAAAAAAAAAAAAALaQnVybiBgYW1vdW50YCBmcm9tIGBmcm9tYCwgY29uc3VtaW5nIHRoZSBhbGxvd2FuY2Ugb2YgYHNwZW5kZXJgLgoKUmVkdWNlcyBmcm9tJ3MgYmFsYW5jZSBieSB0aGUgYW1vdW50LCB3aXRob3V0IHRyYW5zZmVycmluZyB0aGUgYmFsYW5jZQp0byBhbm90aGVyIGhvbGRlcidzIGJhbGFuY2UuCgpUaGUgc3BlbmRlciB3aWxsIGJlIGFsbG93ZWQgdG8gYnVybiB0aGUgYW1vdW50IGZyb20gZnJvbSdzIGJhbGFuY2UsIGlmCnRoZSBhbW91bnQgaXMgbGVzcyB0aGFuIG9yIGVxdWFsIHRvIHRoZSBhbGxvd2FuY2UgdGhhdCB0aGUgc3BlbmRlciBoYXMKb24gdGhlIGZyb20ncyBiYWxhbmNlLiBUaGUgc3BlbmRlcidzIGFsbG93YW5jZSBvbiBmcm9tJ3MgYmFsYW5jZSB3aWxsIGJlCnJlZHVjZWQgYnkgdGhlIGFtb3VudC4KCiMgQXJndW1lbnRzCgoqIGBzcGVuZGVyYCAtIFRoZSBhZGRyZXNzIGF1dGhvcml6aW5nIHRoZSBidXJuLCBhbmQgaGF2aW5nIGl0cyBhbGxvd2FuY2UKY29uc3VtZWQgZHVyaW5nIHRoZSBidXJuLgoqIGBmcm9tYCAtIFRoZSBhZGRyZXNzIGhvbGRpbmcgdGhlIGJhbGFuY2Ugb2YgdG9rZW5zIHdoaWNoIHdpbGwgYmUKYnVybmVkIGZyb20uCiogYGFtb3VudGAgLSBUaGUgYW1vdW50IG9mIHRva2VucyB0byBiZSBidXJuZWQuCgojIEV2ZW50cwoKRW1pdHMgYW4gZXZlbnQgd2l0aCB0b3BpY3MgYFsiYnVybiIsIGZyb206IEFkZHJlc3NdLCBkYXRhID0gYW1vdW50OgppMTI4YAAAAAAACWJ1cm5fZnJvbQAAAAAAAAMAAAAAAAAAB3NwZW5kZXIAAAAAEwAAAAAAAAAEZnJvbQAAABMAAAAAAAAABmFtb3VudAAAAAAACwAAAAAAAAAAAAABUUNsYXdiYWNrIGBhbW91bnRgIGZyb20gYGZyb21gIGFjY291bnQuIGBhbW91bnRgIGlzIGJ1cm5lZCBpbiB0aGUKY2xhd2JhY2sgcHJvY2Vzcy4KCiMgQXJndW1lbnRzCgoqIGBmcm9tYCAtIFRoZSBhZGRyZXNzIGhvbGRpbmcgdGhlIGJhbGFuY2UgZnJvbSB3aGljaCB0aGUgY2xhd2JhY2sgd2lsbAp0YWtlIHRva2Vucy4KKiBgYW1vdW50YCAtIFRoZSBhbW91bnQgb2YgdG9rZW5zIHRvIGJlIGNsYXdlZCBiYWNrLgoKIyBFdmVudHMKCkVtaXRzIGFuIGV2ZW50IHdpdGggdG9waWNzIGBbImNsYXdiYWNrIiwgYWRtaW46IEFkZHJlc3MsIHRvOiBBZGRyZXNzXSwKZGF0YSA9IGFtb3VudDogaTEyOGAAAAAAAAAIY2xhd2JhY2sAAAACAAAAAAAAAARmcm9tAAAAEwAAAAAAAAAGYW1vdW50AAAAAAALAAAAAAAAAAAAAACAUmV0dXJucyB0aGUgbnVtYmVyIG9mIGRlY2ltYWxzIHVzZWQgdG8gcmVwcmVzZW50IGFtb3VudHMgb2YgdGhpcyB0b2tlbi4KCiMgUGFuaWNzCgpJZiB0aGUgY29udHJhY3QgaGFzIG5vdCB5ZXQgYmVlbiBpbml0aWFsaXplZC4AAAAIZGVjaW1hbHMAAAAAAAAAAQAAAAQAAAAAAAAA801pbnRzIGBhbW91bnRgIHRvIGB0b2AuCgojIEFyZ3VtZW50cwoKKiBgdG9gIC0gVGhlIGFkZHJlc3Mgd2hpY2ggd2lsbCByZWNlaXZlIHRoZSBtaW50ZWQgdG9rZW5zLgoqIGBhbW91bnRgIC0gVGhlIGFtb3VudCBvZiB0b2tlbnMgdG8gYmUgbWludGVkLgoKIyBFdmVudHMKCkVtaXRzIGFuIGV2ZW50IHdpdGggdG9waWNzIGBbIm1pbnQiLCBhZG1pbjogQWRkcmVzcywgdG86IEFkZHJlc3NdLCBkYXRhCj0gYW1vdW50OiBpMTI4YAAAAAAEbWludAAAAAIAAAAAAAAAAnRvAAAAAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAAAAAAAAAAAFlSZXR1cm5zIHRoZSBuYW1lIGZvciB0aGlzIHRva2VuLgoKIyBQYW5pY3MKCklmIHRoZSBjb250cmFjdCBoYXMgbm90IHlldCBiZWVuIGluaXRpYWxpemVkLgAAAAAAAARuYW1lAAAAAAAAAAEAAAAQAAAAAAAAAQxTZXRzIHRoZSBhZG1pbmlzdHJhdG9yIHRvIHRoZSBzcGVjaWZpZWQgYWRkcmVzcyBgbmV3X2FkbWluYC4KCiMgQXJndW1lbnRzCgoqIGBuZXdfYWRtaW5gIC0gVGhlIGFkZHJlc3Mgd2hpY2ggd2lsbCBoZW5jZWZvcnRoIGJlIHRoZSBhZG1pbmlzdHJhdG9yCm9mIHRoaXMgdG9rZW4gY29udHJhY3QuCgojIEV2ZW50cwoKRW1pdHMgYW4gZXZlbnQgd2l0aCB0b3BpY3MgYFsic2V0X2FkbWluIiwgYWRtaW46IEFkZHJlc3NdLCBkYXRhID0KW25ld19hZG1pbjogQWRkcmVzc11gAAAACXNldF9hZG1pbgAAAAAAAAEAAAAAAAAACW5ld19hZG1pbgAAAAAAABMAAAAAAAAAAAAAAEZSZXR1cm5zIHRoZSBhZG1pbiBvZiB0aGUgY29udHJhY3QuCgojIFBhbmljcwoKSWYgdGhlIGFkbWluIGlzIG5vdCBzZXQuAAAAAAAFYWRtaW4AAAAAAAAAAAAAAQAAABMAAAAAAAABUFNldHMgd2hldGhlciB0aGUgYWNjb3VudCBpcyBhdXRob3JpemVkIHRvIHVzZSBpdHMgYmFsYW5jZS4gSWYKYGF1dGhvcml6ZWRgIGlzIHRydWUsIGBpZGAgc2hvdWxkIGJlIGFibGUgdG8gdXNlIGl0cyBiYWxhbmNlLgoKIyBBcmd1bWVudHMKCiogYGlkYCAtIFRoZSBhZGRyZXNzIGJlaW5nIChkZS0pYXV0aG9yaXplZC4KKiBgYXV0aG9yaXplYCAtIFdoZXRoZXIgb3Igbm90IGBpZGAgY2FuIHVzZSBpdHMgYmFsYW5jZS4KCiMgRXZlbnRzCgpFbWl0cyBhbiBldmVudCB3aXRoIHRvcGljcyBgWyJzZXRfYXV0aG9yaXplZCIsIGlkOiBBZGRyZXNzXSwgZGF0YSA9ClthdXRob3JpemU6IGJvb2xdYAAAAA5zZXRfYXV0aG9yaXplZAAAAAAAAgAAAAAAAAACaWQAAAAAABMAAAAAAAAACWF1dGhvcml6ZQAAAAAAAAEAAAAAAAAAAAAAAFtSZXR1cm5zIHRoZSBzeW1ib2wgZm9yIHRoaXMgdG9rZW4uCgojIFBhbmljcwoKSWYgdGhlIGNvbnRyYWN0IGhhcyBub3QgeWV0IGJlZW4gaW5pdGlhbGl6ZWQuAAAAAAZzeW1ib2wAAAAAAAAAAAABAAAAEAAAAAAAAAFiVHJhbnNmZXIgYGFtb3VudGAgZnJvbSBgZnJvbWAgdG8gYHRvYC4KCiMgQXJndW1lbnRzCgoqIGBmcm9tYCAtIFRoZSBhZGRyZXNzIGhvbGRpbmcgdGhlIGJhbGFuY2Ugb2YgdG9rZW5zIHdoaWNoIHdpbGwgYmUKd2l0aGRyYXduIGZyb20uCiogYHRvYCAtIFRoZSBhZGRyZXNzIHdoaWNoIHdpbGwgcmVjZWl2ZSB0aGUgdHJhbnNmZXJyZWQgdG9rZW5zLgoqIGBhbW91bnRgIC0gVGhlIGFtb3VudCBvZiB0b2tlbnMgdG8gYmUgdHJhbnNmZXJyZWQuCgojIEV2ZW50cwoKRW1pdHMgYW4gZXZlbnQgd2l0aCB0b3BpY3MgYFsidHJhbnNmZXIiLCBmcm9tOiBBZGRyZXNzLCB0bzogQWRkcmVzc10sCmRhdGEgPSBhbW91bnQ6IGkxMjhgAAAAAAAIdHJhbnNmZXIAAAADAAAAAAAAAARmcm9tAAAAEwAAAAAAAAACdG8AAAAAABMAAAAAAAAABmFtb3VudAAAAAAACwAAAAAAAAAAAAADMVRyYW5zZmVyIGBhbW91bnRgIGZyb20gYGZyb21gIHRvIGB0b2AsIGNvbnN1bWluZyB0aGUgYWxsb3dhbmNlIHRoYXQKYHNwZW5kZXJgIGhhcyBvbiBgZnJvbWAncyBiYWxhbmNlLiBBdXRob3JpemVkIGJ5IHNwZW5kZXIKKGBzcGVuZGVyLnJlcXVpcmVfYXV0aCgpYCkuCgpUaGUgc3BlbmRlciB3aWxsIGJlIGFsbG93ZWQgdG8gdHJhbnNmZXIgdGhlIGFtb3VudCBmcm9tIGZyb20ncyBiYWxhbmNlCmlmIHRoZSBhbW91bnQgaXMgbGVzcyB0aGFuIG9yIGVxdWFsIHRvIHRoZSBhbGxvd2FuY2UgdGhhdCB0aGUgc3BlbmRlcgpoYXMgb24gdGhlIGZyb20ncyBiYWxhbmNlLiBUaGUgc3BlbmRlcidzIGFsbG93YW5jZSBvbiBmcm9tJ3MgYmFsYW5jZQp3aWxsIGJlIHJlZHVjZWQgYnkgdGhlIGFtb3VudC4KCiMgQXJndW1lbnRzCgoqIGBzcGVuZGVyYCAtIFRoZSBhZGRyZXNzIGF1dGhvcml6aW5nIHRoZSB0cmFuc2ZlciwgYW5kIGhhdmluZyBpdHMKYWxsb3dhbmNlIGNvbnN1bWVkIGR1cmluZyB0aGUgdHJhbnNmZXIuCiogYGZyb21gIC0gVGhlIGFkZHJlc3MgaG9sZGluZyB0aGUgYmFsYW5jZSBvZiB0b2tlbnMgd2hpY2ggd2lsbCBiZQp3aXRoZHJhd24gZnJvbS4KKiBgdG9gIC0gVGhlIGFkZHJlc3Mgd2hpY2ggd2lsbCByZWNlaXZlIHRoZSB0cmFuc2ZlcnJlZCB0b2tlbnMuCiogYGFtb3VudGAgLSBUaGUgYW1vdW50IG9mIHRva2VucyB0byBiZSB0cmFuc2ZlcnJlZC4KCiMgRXZlbnRzCgpFbWl0cyBhbiBldmVudCB3aXRoIHRvcGljcyBgWyJ0cmFuc2ZlciIsIGZyb206IEFkZHJlc3MsIHRvOiBBZGRyZXNzXSwKZGF0YSA9IGFtb3VudDogaTEyOGAAAAAAAAANdHJhbnNmZXJfZnJvbQAAAAAAAAQAAAAAAAAAB3NwZW5kZXIAAAAAEwAAAAAAAAAEZnJvbQAAABMAAAAAAAAAAnRvAAAAAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAAAAAABQAAAAAAAAAAAAAAB0FwcHJvdmUAAAAAAQAAAAdhcHByb3ZlAAAAAAQAAAAAAAAABGZyb20AAAATAAAAAQAAAAAAAAAHc3BlbmRlcgAAAAATAAAAAQAAAAAAAAAGYW1vdW50AAAAAAALAAAAAAAAAAAAAAARZXhwaXJhdGlvbl9sZWRnZXIAAAAAAAAEAAAAAAAAAAEAAAAFAAAAAAAAAAAAAAAIVHJhbnNmZXIAAAABAAAACHRyYW5zZmVyAAAAAwAAAAAAAAAEZnJvbQAAABMAAAABAAAAAAAAAAJ0bwAAAAAAEwAAAAEAAAAAAAAABmFtb3VudAAAAAAACwAAAAAAAAAAAAAABQAAAAAAAAAAAAAADVRyYW5zZmVyTXV4ZWQAAAAAAAABAAAACHRyYW5zZmVyAAAABAAAAAAAAAAEZnJvbQAAABMAAAABAAAAAAAAAAJ0bwAAAAAAEwAAAAEAAAAAAAAAC3RvX211eGVkX2lkAAAAAAQAAAAAAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAAAAAAAgAAAAUAAAAAAAAAAAAAAARCdXJuAAAAAQAAAARidXJuAAAAAgAAAAAAAAAEZnJvbQAAABMAAAABAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAARNaW50AAAAAQAAAARtaW50AAAAAgAAAAAAAAACdG8AAAAAABMAAAABAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAhDbGF3YmFjawAAAAEAAAAIY2xhd2JhY2sAAAACAAAAAAAAAARmcm9tAAAAEwAAAAEAAAAAAAAABmFtb3VudAAAAAAACwAAAAAAAAAAAAAABQAAAAAAAAAAAAAACFNldEFkbWluAAAAAQAAAAlzZXRfYWRtaW4AAAAAAAABAAAAAAAAAAluZXdfYWRtaW4AAAAAAAATAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAANU2V0QXV0aG9yaXplZAAAAAAAAAEAAAAOc2V0X2F1dGhvcml6ZWQAAAAAAAIAAAAAAAAAAmlkAAAAAAATAAAAAQAAAAAAAAAJYXV0aG9yaXplAAAAAAAAAQAAAAAAAAAA";
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/client.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/client.js
 var client_exports = {};
 __export(client_exports, {
   Client: () => Client
 });
 var CONSTRUCTOR_FUNC, Client;
 var init_client = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/client.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/client.js"() {
     init_uint8array_extras();
     init_base64();
     init_operation2();
@@ -51441,7 +52143,8 @@ var init_client = __esm({
     init_spec();
     init_server();
     init_assembled_transaction();
-    init_utils5();
+    init_utils4();
+    init_method_call();
     init_contract_executable_external_ref();
     CONSTRUCTOR_FUNC = "__constructor";
     Client = class _Client {
@@ -51455,26 +52158,12 @@ var init_client = __esm({
             headers
           });
         }
-        this.spec.funcs().forEach((xdrFn) => {
-          const method = xdrFn.name.toString();
-          if (method === CONSTRUCTOR_FUNC) {
-            return;
-          }
-          const assembleTransaction3 = (args2, methodOptions) => AssembledTransaction.build({
-            method,
-            args: args2 && spec.funcArgsToScVals(method, args2),
-            ...options,
-            ...methodOptions,
-            errorTypes: spec.errorCases().reduce(
-              (acc, curr) => ({
-                ...acc,
-                [curr.value]: { message: curr.doc.toString() }
-              }),
-              {}
-            ),
-            parseResultXdr: (result) => spec.funcResToNative(method, result)
-          });
-          this[sanitizeIdentifier(method)] = spec.getFunc(method).inputs.length === 0 ? (opts) => assembleTransaction3(void 0, opts) : assembleTransaction3;
+        const { methods } = clientMethodNames(
+          this.spec.funcs().map((xdrFn) => xdrFn.name.toString())
+        );
+        methods.forEach((method, name) => {
+          const assembleTransaction3 = (args2, methodOptions) => buildMethodCall(spec, options, method, args2, methodOptions);
+          this[name] = spec.getFunc(method).inputs.length === 0 ? (opts) => assembleTransaction3(void 0, opts) : assembleTransaction3;
         });
       }
       spec;
@@ -51578,6 +52267,7 @@ var init_client = __esm({
        * @param options - The ClientOptions object containing the necessary configuration.
        * @returns A Promise that resolves to a Client instance.
        * @throws If the contract spec cannot be obtained from the provided wasm binary.
+       * @throws If the wasm binary has more than one `contractspecv0` section.
        *
        * @example
        * ```ts
@@ -51621,6 +52311,17 @@ var init_client = __esm({
        * const client = await contract.Client.from<MyContract>(options);
        * const tx = await client.increment(); // typed
        * ```
+       *
+       * @example
+       * ```ts
+       * // Set a request timeout through your own rpc.Server
+       * const client = await contract.Client.from({
+       *   contractId,
+       *   networkPassphrase,
+       *   rpcUrl,
+       *   server: new rpc.Server(rpcUrl, { timeout: 30_000 }),
+       * });
+       * ```
        */
       static async from(options) {
         if (!options || !options.rpcUrl || !options.contractId) {
@@ -51640,6 +52341,43 @@ var init_client = __esm({
         const wasmHash = executable.type === "contractExecutableExternalRef" ? await server.getExternalRefWasmHash(executable.externalRef) : executable.wasmHash.value;
         const wasm = await server.getContractWasmByHash(wasmHash);
         return _Client.fromWasm(wasm, options);
+      }
+      /**
+       * Builds a call to a contract function by its on-chain name, as the
+       * function's client method does. It also reaches a function that has no
+       * client method because its name is reserved or shared.
+       *
+       * @typeParam T - The type of the function's decoded result.
+       * @param client - The client of the contract to call.
+       * @param name - The on-chain function name, such as `delete`, not `delete_`.
+       * @param args - The function arguments by parameter name. `undefined` and
+       *    `null` mean no arguments. They are never read as call options.
+       * @param options - The call options, as for a client method.
+       * @returns The assembled call, simulated unless `options.simulate` is
+       *    `false`. Sign and send it for a write.
+       * @throws If the contract has no function with this name, or if the name is
+       *    `__constructor`.
+       *
+       * @example
+       * ```ts
+       * // `delete` and `delete_` both map to `delete_`, so neither has a method.
+       * const tx = await contract.Client.invoke(client, "delete", { id: 7 });
+       * await tx.signAndSend();
+       * ```
+       */
+      static async invoke(client, name, args2, options) {
+        if (name === CONSTRUCTOR_FUNC || !client.spec.funcs().some((fn) => fn.name.toString() === name)) {
+          throw new TypeError(
+            `Contract ${client.options.contractId} has no method '${name}'`
+          );
+        }
+        return buildMethodCall(
+          client.spec,
+          client.options,
+          name,
+          args2 ?? {},
+          options
+        );
       }
       txFromJson = (json2) => {
         const { method, ...tx } = JSON.parse(json2);
@@ -51661,7 +52399,87 @@ var init_client = __esm({
   }
 });
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/server.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/server.js
+function isSet(value) {
+  return value !== void 0 && value !== null;
+}
+function encodeQueryEventsNumber(name, value, max = Number.MAX_SAFE_INTEGER) {
+  if (!Number.isInteger(value) || value < 0 || value > max) {
+    throw new TypeError(
+      `queryEvents ${name} must be an integer from 0 to ${max}`
+    );
+  }
+  return value;
+}
+function encodeQueryEventsTopic(name, topic) {
+  if (topic === "*") {
+    throw new TypeError(
+      `queryEvents filter ${name} cannot be "*"; omit it to match any value`
+    );
+  }
+  if (typeof topic === "string") {
+    return topic;
+  }
+  if (typeof topic === "object" && topic !== null && typeof topic.toXdr === "function") {
+    return topic.toXdr("base64");
+  }
+  throw new TypeError(
+    `queryEvents filter ${name} must be a base64 string or an ScVal`
+  );
+}
+function encodeQueryEventsFilter(filter) {
+  if (typeof filter !== "object" || filter === null) {
+    throw new TypeError("queryEvents filter must be an object");
+  }
+  const f = filter;
+  const out = {};
+  if (isSet(f.type) && f.type !== "") {
+    out.type = f.type;
+  }
+  if (isSet(f.contractId) && f.contractId !== "") {
+    out.contractId = f.contractId;
+  }
+  for (const key of ["topic0", "topic1", "topic2", "topic3"]) {
+    if (isSet(f[key]) && f[key] !== "") {
+      out[key] = encodeQueryEventsTopic(key, f[key]);
+    }
+  }
+  return out;
+}
+function encodeQueryEventsRequest(request2) {
+  const r = request2;
+  const rangeKeySet = ["minLedger", "maxLedger", "order", "filters"].some(
+    (key) => isSet(r[key])
+  );
+  if ("cursor" in r && (isSet(r.cursor) || !rangeKeySet) && (typeof r.cursor !== "string" || r.cursor === "")) {
+    throw new TypeError("queryEvents cursor must be a non-empty string");
+  }
+  const out = {};
+  for (const key of ["minLedger", "maxLedger"]) {
+    if (isSet(r[key])) {
+      const value = encodeQueryEventsNumber(key, r[key], 2 ** 32 - 1);
+      if (value !== 0) {
+        out[key] = value;
+      }
+    }
+  }
+  if (isSet(r.order) && r.order !== "") {
+    out.order = r.order;
+  }
+  if (isSet(r.filters)) {
+    if (!Array.isArray(r.filters)) {
+      throw new TypeError("queryEvents filters must be an array");
+    }
+    out.filters = r.filters.map(encodeQueryEventsFilter);
+  }
+  if (isSet(r.cursor)) {
+    out.cursor = r.cursor;
+  }
+  if (isSet(r.limit)) {
+    out.limit = encodeQueryEventsNumber("limit", r.limit);
+  }
+  return out;
+}
 function findCreatedAccountSequenceInTransactionMeta(meta3) {
   let operations = [];
   switch (meta3.type) {
@@ -51691,15 +52509,29 @@ function findCreatedAccountSequenceInTransactionMeta(meta3) {
   }
   throw new Error("No account created in transaction");
 }
+function containsMuxedAddress(val) {
+  switch (val.type) {
+    case "scvAddress":
+      return val.value.type === "scAddressTypeMuxedAccount" || val.value.type === "scAddressTypeMuxedContract";
+    case "scvVec":
+      return (val.value ?? []).some(containsMuxedAddress);
+    case "scvMap":
+      return (val.value ?? []).some(
+        (e) => containsMuxedAddress(e.key) || containsMuxedAddress(e.val)
+      );
+    default:
+      return false;
+  }
+}
 function contractSpecTypeName(td) {
   if (td.type === "scSpecTypeUdt") {
     return td.value.name.toString();
   }
   return td.type.replace(/^scSpecType/, "");
 }
-var DEFAULT_GET_TRANSACTION_TIMEOUT, BasicSleepStrategy, RpcServer;
+var DEFAULT_GET_TRANSACTION_TIMEOUT, MAX_TIMEOUT_MS, BasicSleepStrategy, RpcServer;
 var init_server = __esm({
-  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/rpc/server.js"() {
+  "../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/rpc/server.js"() {
     init_uint8array_extras();
     init_keypair();
     init_strkey();
@@ -51714,6 +52546,8 @@ var init_server = __esm({
     init_transaction3();
     init_parsers();
     init_utils3();
+    init_url();
+    init_utils4();
     init_ledger_key_contract_code();
     init_ledger_key();
     init_ledger_key_account();
@@ -51726,6 +52560,7 @@ var init_server = __esm({
     init_hash();
     init_transaction_meta();
     DEFAULT_GET_TRANSACTION_TIMEOUT = 30;
+    MAX_TIMEOUT_MS = 2 ** 31 - 1;
     BasicSleepStrategy = (_iter) => 1e3;
     RpcServer = class {
       serverURL;
@@ -51748,12 +52583,18 @@ var init_server = __esm({
       httpClient;
       constructor(serverURL, opts = {}) {
         this.serverURL = new URL(serverURL);
-        this.httpClient = createHttpClient(opts.headers);
-        if (this.serverURL.protocol !== "https:" && !opts.allowHttp) {
+        const { timeout } = opts;
+        if (timeout !== void 0 && !(Number.isInteger(timeout) && timeout >= 0 && timeout <= MAX_TIMEOUT_MS)) {
           throw new Error(
-            "Cannot connect to insecure Soroban RPC server if `allowHttp` isn't set"
+            `timeout must be 0 or a whole number of milliseconds up to ${MAX_TIMEOUT_MS}, got ${String(timeout)}`
           );
         }
+        this.httpClient = createHttpClient(opts.headers, timeout);
+        assertSecureUrl(
+          this.serverURL,
+          opts.allowHttp,
+          "Cannot connect to insecure Soroban RPC server if `allowHttp` isn't set"
+        );
       }
       /**
        * Fetch a minimal set of current info about a Stellar account.
@@ -51890,9 +52731,7 @@ var init_server = __esm({
           balanceId = ClaimableBalanceId.fromXdr(
             concatUint8Arrays([v, buffer.subarray(1)])
           );
-        } else if (id.match(/[a-f0-9]{72}/i)) {
-          balanceId = ClaimableBalanceId.fromXdr(id, "hex");
-        } else if (id.match(/[a-f0-9]{64}/i)) {
+        } else if (id.match(/^[a-f0-9]{64,72}$/i)) {
           balanceId = ClaimableBalanceId.fromXdr(id.padStart(72, "0"), "hex");
         } else {
           throw new TypeError(`expected 72-char hex ID or strkey, not ${id}`);
@@ -51930,8 +52769,8 @@ var init_server = __esm({
        * @returns Resolves with balance entry details
        *    when available.
        *
-       * @throws If the supplied `address` is not a valid account or
-       *    contract strkey.
+       * @throws If the supplied `address` is not a valid account or contract
+       *    strkey, or is a muxed address (`M...` or `W...`).
        *
        * @example
        * ```ts
@@ -51977,6 +52816,7 @@ var init_server = __esm({
         } else if (StrKey.isValidContract(addr)) {
           return this.getSACBalance(addr, asset, networkPassphrase);
         }
+        assertNotMuxed(addr, "has no balance of its own; use its base address");
         throw new Error(`invalid address: ${address}`);
       }
       /**
@@ -52018,6 +52858,9 @@ var init_server = __esm({
        *    or 'persistent' (the default), see {@link rpc.Durability}.
        * @returns The current data value
        *
+       * @throws If `contract` is a muxed address, or `key` contains a muxed
+       *    address (`M...` or `W...`).
+       *
        * **Warning:** If the data entry in question is a 'temporary' entry, it's
        * entirely possible that it has expired out of existence.
        *
@@ -52037,6 +52880,12 @@ var init_server = __esm({
        */
       async getContractData(contract2, key, durability = "persistent") {
         let scAddress;
+        if (typeof contract2 === "string" || contract2 instanceof Address) {
+          assertNotMuxed(
+            contract2,
+            "cannot own contract data; use its base address"
+          );
+        }
         if (typeof contract2 === "string") {
           scAddress = new Contract(contract2).address().toScAddress();
         } else if (contract2 instanceof Address) {
@@ -52045,6 +52894,11 @@ var init_server = __esm({
           scAddress = contract2.address().toScAddress();
         } else {
           throw new TypeError(`unknown contract type: ${contract2}`);
+        }
+        if (containsMuxedAddress(key)) {
+          throw new TypeError(
+            "contract data keys cannot contain muxed addresses (M... or W...)"
+          );
         }
         let xdrDurability;
         switch (durability) {
@@ -52298,7 +53152,7 @@ var init_server = __esm({
        * @param contractId - the contract to query (`C...`)
        * @param method - the contract method to call
        * @param args - named arguments for the method, keyed by parameter name
-       *    (omit for methods that take no arguments)
+       *    (omit, or pass `null`, for methods that take no arguments)
        * @param networkPassphrase - (optional) the network passphrase. If omitted, a
        *    request about network information will be made (see {@link getNetwork}).
        *    You can refer to {@link Networks} for a list of built-in passphrases,
@@ -52333,13 +53187,7 @@ var init_server = __esm({
           networkPassphrase: passphrase,
           server: this
         });
-        const isContractMethod = client.spec.funcs().some((fn) => fn.name.toString() === method);
-        const { sanitizeIdentifier: sanitizeIdentifier2 } = await Promise.resolve().then(() => (init_utils5(), utils_exports));
-        const invoke = client[sanitizeIdentifier2(method)];
-        if (!isContractMethod || typeof invoke !== "function") {
-          throw new TypeError(`Contract ${contractId} has no method '${method}'`);
-        }
-        const assembled = await invoke(args2);
+        const assembled = await Client2.invoke(client, method, args2);
         return { result: assembled.result, isReadCall: assembled.isReadCall };
       }
       /**
@@ -52354,6 +53202,10 @@ var init_server = __esm({
        *
        * The complement to {@link queryContract}: list methods here, then call a
        * read-only one with `server.queryContract(contractId, method, args?)`.
+       * Each entry also says which `contract.Client` method calls the function
+       * (`clientMethod`), or why the client has none (`noMethodReason`). A
+       * `reserved` or `shared` function can still be called with
+       * `contract.Client.invoke()`; the constructor runs only on deploy.
        *
        * @param contractId - the contract to inspect (`C...`)
        * @param networkPassphrase - (optional) the network passphrase. If omitted, a
@@ -52368,9 +53220,9 @@ var init_server = __esm({
        *   "CCJZ5DGASBWQXR5MPFCJXMBI333XE5U3FSJTNQU7RIKE3P5GN2K2WYD5",
        * );
        * // [
-       * //   { name: "decimals", inputs: [], outputs: ["U32"] },
-       * //   { name: "balance", inputs: [{ name: "id", type: "Address" }], outputs: ["I128"] },
-       * //   { name: "transfer", inputs: [...], outputs: [] },
+       * //   { name: "decimals", inputs: [], outputs: ["U32"], clientMethod: "decimals" },
+       * //   { name: "balance", inputs: [{ name: "id", type: "Address" }], outputs: ["I128"], clientMethod: "balance" },
+       * //   { name: "transfer", inputs: [...], outputs: [], clientMethod: "transfer" },
        * // ]
        * ```
        */
@@ -52383,7 +53235,13 @@ var init_server = __esm({
           networkPassphrase: passphrase,
           server: this
         });
-        return client.spec.funcs().map((fn) => {
+        const funcs = client.spec.funcs();
+        const { methods, skipped } = clientMethodNames(
+          funcs.map((fn) => fn.name.toString())
+        );
+        const clientMethods = /* @__PURE__ */ new Map();
+        methods.forEach((name, property) => clientMethods.set(name, property));
+        return funcs.map((fn) => {
           const doc = fn.doc.toString();
           const method = {
             name: fn.name.toString(),
@@ -52395,6 +53253,13 @@ var init_server = __esm({
           };
           if (doc) {
             method.doc = doc;
+          }
+          const clientMethod = clientMethods.get(method.name);
+          const noMethodReason = skipped.get(method.name);
+          if (clientMethod !== void 0) {
+            method.clientMethod = clientMethod;
+          } else if (noMethodReason !== void 0) {
+            method.noMethodReason = noMethodReason;
           }
           return method;
         });
@@ -52658,6 +53523,43 @@ var init_server = __esm({
         );
       }
       /**
+       * Fetch one page of contract and system events with the `queryEvents`
+       * method, which only the archival RPC node serves (in beta). To page, send
+       * `{ cursor, limit }` from the response while `scanStatus` is `HAS_MORE`,
+       * wait and retry on `WAITING_FOR_LEDGERS`, and stop on `OLDEST_REACHED` or
+       * `COMPLETE`.
+       *
+       * @param request - a ledger range query or a cursor continuation
+       * @returns one page of parsed events and the scan status
+       *
+       * @example
+       * ```ts
+       * let res = await server.queryEvents({ minLedger: 1000, limit: 50 });
+       * for (;;) {
+       *   handle(res.events);
+       *   if (res.scanStatus === rpc.Api.QueryEventsScanStatus.WAITING_FOR_LEDGERS) {
+       *     await new Promise((resolve) => setTimeout(resolve, 5000));
+       *   } else if (res.scanStatus !== rpc.Api.QueryEventsScanStatus.HAS_MORE) {
+       *     break;
+       *   }
+       *   res = await server.queryEvents({ cursor: res.cursor!, limit: 50 });
+       * }
+       * ```
+       */
+      async queryEvents(request2) {
+        return this._queryEvents(encodeQueryEventsRequest(request2)).then(
+          parseRawQueryEvents
+        );
+      }
+      async _queryEvents(request2) {
+        return postObject(
+          this.httpClient,
+          this.serverURL.toString(),
+          "queryEvents",
+          request2
+        );
+      }
+      /**
        * Fetch metadata about the network this Soroban RPC server is connected to.
        *
        * @returns Metadata about the current
@@ -52752,8 +53654,9 @@ var init_server = __esm({
        * const contractId = 'CA3D5KRYM6CB7OWQ6TWYRR3Z4T7GNZLKERYNZGGA5SOAOPIFY6YQGAXE';
        * const contract = new StellarSdk.Contract(contractId);
        *
-       * // Right now, this is just the default fee for this example.
-       * const fee = StellarSdk.BASE_FEE;
+       * // Your max inclusion fee per operation. BASE_FEE is the network minimum
+       * // and gets outbid when the network is busy.
+       * const fee = "<your max inclusion fee per operation, in stroops>";
        * const transaction = new StellarSdk.TransactionBuilder(account, { fee })
        *   // Uncomment the following line to build transactions for the live network. Be
        *   // sure to also change the horizon hostname.
@@ -52848,8 +53751,9 @@ var init_server = __esm({
        * const contractId = 'CA3D5KRYM6CB7OWQ6TWYRR3Z4T7GNZLKERYNZGGA5SOAOPIFY6YQGAXE';
        * const contract = new StellarSdk.Contract(contractId);
        *
-       * // Right now, this is just the default fee for this example.
-       * const fee = StellarSdk.BASE_FEE;
+       * // Your max inclusion fee per operation. BASE_FEE is the network minimum
+       * // and gets outbid when the network is busy.
+       * const fee = "<your max inclusion fee per operation, in stroops>";
        * const transaction = new StellarSdk.TransactionBuilder(account, { fee })
        *   // Uncomment the following line to build transactions for the live network. Be
        *   // sure to also change the horizon hostname.
@@ -52908,8 +53812,9 @@ var init_server = __esm({
        * const contractId = 'CA3D5KRYM6CB7OWQ6TWYRR3Z4T7GNZLKERYNZGGA5SOAOPIFY6YQGAXE';
        * const contract = new StellarSdk.Contract(contractId);
        *
-       * // Right now, this is just the default fee for this example.
-       * const fee = StellarSdk.BASE_FEE;
+       * // Your max inclusion fee per operation. BASE_FEE is the network minimum
+       * // and gets outbid when the network is busy.
+       * const fee = "<your max inclusion fee per operation, in stroops>";
        * const transaction = new StellarSdk.TransactionBuilder(account, { fee })
        *   // Uncomment the following line to build transactions for the live network. Be
        *   // sure to also change the horizon hostname.
@@ -53118,7 +54023,7 @@ var init_server = __esm({
        *    entry details if and only if the request returned a valid balance ledger
        *    entry. If it doesn't, the `balanceEntry` field will not exist.
        *
-       * @throws If `address` is not a valid contract ID (C...).
+       * @throws If `address` is not a valid contract ID (`C...`).
        *
        * @see getLedgerEntries
        * @see https://developers.stellar.org/docs/tokens/stellar-asset-contract
@@ -53144,6 +54049,10 @@ var init_server = __esm({
       async getSACBalance(address, sac, networkPassphrase) {
         const addressString = address instanceof Address ? address.toString() : address;
         if (!StrKey.isValidContract(addressString)) {
+          assertNotMuxed(
+            addressString,
+            "has no balance of its own; use its base address"
+          );
           throw new TypeError(`expected contract ID, got ${addressString}`);
         }
         const passphrase = networkPassphrase ?? await this.getNetwork().then((n) => n.passphrase);
@@ -53268,7 +54177,7 @@ var import_node_path3 = require("node:path");
 var import_node_fs = require("node:fs");
 var import_node_path = require("node:path");
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/external.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
   $brand: () => $brand,
@@ -53531,7 +54440,7 @@ __export(external_exports, {
   xor: () => xor
 });
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/index.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/index.js
 var core_exports2 = {};
 __export(core_exports2, {
   $ZodAny: () => $ZodAny,
@@ -53848,7 +54757,7 @@ __export(core_exports2, {
   withParser: () => withParser
 });
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/util.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -53919,6 +54828,7 @@ __export(util_exports, {
   required: () => required,
   safeExtend: () => safeExtend,
   shallowClone: () => shallowClone,
+  sizeCaps: () => sizeCaps,
   slugify: () => slugify,
   stringifyPrimitive: () => stringifyPrimitive,
   toZod: () => toZod,
@@ -54438,13 +55348,25 @@ function prefixIssues(path, issues) {
 function unwrapMessage(message) {
   return typeof message === "string" ? message : message?.message;
 }
+function sizeCaps(defChecks) {
+  const caps = [];
+  for (const ch of defChecks ?? []) {
+    const d = ch._zod.def;
+    if (!/_(length|size)$|_equals$/.test(d.check))
+      break;
+    const max = d.maximum ?? d.length ?? d.size;
+    if (max >= 0)
+      caps.push([max, ch]);
+  }
+  return caps;
+}
 function attachSchema(issues, start, inst) {
   var _a4;
   for (let i = start; i < issues.length; i++) {
     (_a4 = issues[i]).schema ?? (_a4.schema = inst);
   }
 }
-function finalizeIssue(iss, ctx, config2) {
+function finalizeIssue(iss, ctx, config3) {
   var _a4;
   const traits = iss.inst?._zod?.traits;
   if (traits?.has("$ZodType")) {
@@ -54454,7 +55376,7 @@ function finalizeIssue(iss, ctx, config2) {
       iss.schema = iss.inst;
   }
   const schemaError = iss.schema !== iss.inst ? iss.schema?._zod.def?.error : void 0;
-  const message = iss.message ? iss.message : unwrapMessage(iss.inst?._zod.def?.error?.(iss)) ?? unwrapMessage(schemaError?.(iss)) ?? unwrapMessage(ctx?.error?.(iss)) ?? unwrapMessage(config2.customError?.(iss)) ?? unwrapMessage(config2.localeError?.(iss)) ?? "Invalid input";
+  const message = iss.message ? iss.message : unwrapMessage(iss.inst?._zod.def?.error?.(iss)) ?? unwrapMessage(schemaError?.(iss)) ?? unwrapMessage(ctx?.error?.(iss)) ?? unwrapMessage(config3.customError?.(iss)) ?? unwrapMessage(config3.localeError?.(iss)) ?? "Invalid input";
   const full = {};
   for (const k of Object.keys(iss)) {
     if (k === "inst" || k === "schema" || k === "continue" || k === "input" || k === "__proto__")
@@ -54691,7 +55613,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/core.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
 var _a;
 var NEVER = /* @__PURE__ */ Object.freeze({
   status: "aborted"
@@ -54813,7 +55735,7 @@ function config(newConfig) {
   return globalConfig;
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/errors.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -55005,7 +55927,7 @@ function prettifyError(error62) {
   return lines.join("\n");
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/parse.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -55165,7 +56087,7 @@ var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
 };
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync($ZodRealError);
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/regexes.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js
 var regexes_exports = {};
 __export(regexes_exports, {
   anyString: () => anyString,
@@ -55337,7 +56259,7 @@ var sha512_hex = /^[0-9a-fA-F]{128}$/;
 var sha512_base64 = /* @__PURE__ */ fixedBase64(86, "==");
 var sha512_base64url = /* @__PURE__ */ fixedBase64url(86);
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/checks.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a4;
   inst._zod ?? (inst._zod = {});
@@ -55813,7 +56735,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/doc.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args2 = [], closed = {}) {
     this.content = [];
@@ -55854,14 +56776,14 @@ ${content.join("\n")}
   }
 };
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/versions.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
-  patch: 5
+  patch: 7
 };
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a4;
   inst ?? (inst = {});
@@ -56614,6 +57536,31 @@ var $ZodDate = /* @__PURE__ */ $constructor("$ZodDate", (inst, def) => {
     return payload;
   };
 });
+function capSize(inst, size) {
+  const caps = sizeCaps(inst._zod.def.checks);
+  if (!caps.length)
+    return;
+  const cap = Math.min(...caps.map((c) => c[0]));
+  const parse3 = inst._zod.parse;
+  inst._zod.parse = (payload, ctx) => {
+    const n = size(payload.value);
+    if (n > cap && !ctx?.skipChecks && ctx?.direction !== "backward") {
+      for (const [max, ch] of sizeCaps(inst._zod.def.checks)) {
+        if (n > max && ch._zod.def.when(payload)) {
+          const start = payload.issues.length;
+          ch._zod.check(payload);
+          payload.issues[start].continue = false;
+          attachSchema(payload.issues, start, inst);
+          return payload;
+        }
+      }
+    }
+    return parse3(payload, ctx);
+  };
+}
+var arraySize = (input3) => Array.isArray(input3) ? input3.length : -1;
+var mapSize = (input3) => input3 instanceof Map ? input3.size : -1;
+var setSize = (input3) => input3 instanceof Set ? input3.size : -1;
 function handleArrayResult(result, final, index) {
   if (result.issues.length) {
     final.issues.push(...prefixIssues(index, result.issues));
@@ -56657,6 +57604,7 @@ var $ZodArray = /* @__PURE__ */ $constructor("$ZodArray", (inst, def) => {
     }
     return payload;
   };
+  capSize(inst, arraySize);
 });
 function handlePropertyResult(result, final, key, input3, optin, optout) {
   const isPresent = key in input3;
@@ -57613,6 +58561,7 @@ var $ZodMap = /* @__PURE__ */ $constructor("$ZodMap", (inst, def) => {
       return Promise.all(proms).then(() => payload);
     return payload;
   };
+  capSize(inst, mapSize);
 });
 function handleMapResult(keyResult, valueResult, final, key, input3, inst, ctx) {
   if (keyResult.issues.length) {
@@ -57679,6 +58628,7 @@ var $ZodSet = /* @__PURE__ */ $constructor("$ZodSet", (inst, def) => {
       return Promise.all(proms).then(() => payload);
     return payload;
   };
+  capSize(inst, setSize);
 });
 function handleSetResult(result, final) {
   if (result.issues.length) {
@@ -58275,7 +59225,7 @@ function handleRefineResult(result, payload, input3, inst) {
   }
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/memoizer.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -58552,7 +59502,7 @@ function isBackEdge(ctx, value) {
   return backEdges !== void 0 && isRef(value) && backEdges.has(value);
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/index.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/index.js
 var locales_exports = {};
 __export(locales_exports, {
   ar: () => ar_default,
@@ -58620,7 +59570,7 @@ __export(locales_exports, {
   zhTW: () => zh_TW_default
 });
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ar.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ar.js
 var error = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0641", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
@@ -58732,7 +59682,7 @@ function ar_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/az.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/az.js
 var error2 = () => {
   const Sizable = {
     string: { unit: "simvol", verb: "olmal\u0131d\u0131r" },
@@ -58843,7 +59793,7 @@ function az_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/be.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -59012,7 +59962,7 @@ function be_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/bg.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bg.js
 var error4 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
@@ -59138,7 +60088,7 @@ function bg_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/bn.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bn.js
 var error5 = () => {
   const Sizable = {
     string: { unit: "\u0985\u0995\u09CD\u09B7\u09B0", verb: "\u09A5\u09BE\u0995\u09A4\u09C7 \u09B9\u09AC\u09C7" },
@@ -59252,7 +60202,7 @@ function bn_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ca.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ca.js
 var error6 = () => {
   const Sizable = {
     string: { unit: "car\xE0cters", verb: "contenir" },
@@ -59366,7 +60316,7 @@ function ca_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ckb.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ckb.js
 var error7 = () => {
   const Sizable = {
     string: { unit: "\u067E\u06CC\u062A", verb: "\u0628\u06CE\u062A" },
@@ -59499,7 +60449,7 @@ function ckb_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/cs.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/cs.js
 var error8 = () => {
   const Sizable = {
     string: { unit: "znak\u016F", verb: "m\xEDt" },
@@ -59616,7 +60566,7 @@ function cs_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/da.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/da.js
 var error9 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "havde" },
@@ -59737,7 +60687,7 @@ function da_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/de.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/de.js
 var error10 = () => {
   const Sizable = {
     string: { unit: "Zeichen", verb: "zu haben" },
@@ -59851,7 +60801,7 @@ function de_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/el.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/el.js
 var error11 = () => {
   const Sizable = {
     string: { unit: "\u03C7\u03B1\u03C1\u03B1\u03BA\u03C4\u03AE\u03C1\u03B5\u03C2", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
@@ -59964,7 +60914,7 @@ function el_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/en.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js
 var error12 = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -60089,7 +61039,7 @@ function en_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/eo.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/eo.js
 var error13 = () => {
   const Sizable = {
     string: { unit: "karaktrojn", verb: "havi" },
@@ -60204,7 +61154,7 @@ function eo_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/es.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/es.js
 var error14 = () => {
   const Sizable = {
     string: { unit: "caracteres", verb: "tener" },
@@ -60341,7 +61291,7 @@ function es_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/fa.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fa.js
 var error15 = () => {
   const Sizable = {
     string: { unit: "\u06A9\u0627\u0631\u0627\u06A9\u062A\u0631", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
@@ -60461,7 +61411,7 @@ function fa_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/fi.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fi.js
 var error16 = () => {
   const Sizable = {
     string: { unit: "merkki\xE4", subject: "merkkijonon" },
@@ -60579,7 +61529,7 @@ function fi_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/fr.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr.js
 var error17 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -60709,7 +61659,7 @@ function fr_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/fr-CA.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr-CA.js
 var error18 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -60822,7 +61772,7 @@ function fr_CA_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/gu.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/gu.js
 var error19 = () => {
   const Sizable = {
     string: { unit: "\u0A85\u0A95\u0ACD\u0AB7\u0AB0", verb: "\u0AB9\u0ACB\u0AB5\u0ABE \u0A9C\u0ACB\u0A88\u0A8F" },
@@ -60936,7 +61886,7 @@ function gu_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/he.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/he.js
 var error20 = () => {
   const TypeNames = {
     string: { label: "\u05DE\u05D7\u05E8\u05D5\u05D6\u05EA", gender: "f" },
@@ -61138,7 +62088,7 @@ function he_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/hi.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hi.js
 var error21 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F" },
@@ -61250,7 +62200,7 @@ function hi_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/hr.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hr.js
 var error22 = () => {
   const Sizable = {
     string: { unit: "znakova", verb: "imati" },
@@ -61377,7 +62327,7 @@ function hr_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/hu.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hu.js
 var error23 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "legyen" },
@@ -61491,7 +62441,7 @@ function hu_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/hy.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count, one, many) {
   return Math.abs(count) === 1 ? one : many;
 }
@@ -61650,7 +62600,7 @@ function hy_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/id.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/id.js
 var error25 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "memiliki" },
@@ -61762,7 +62712,7 @@ function id_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/is.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/is.js
 var error26 = () => {
   const Sizable = {
     string: { unit: "stafi", verb: "a\xF0 hafa" },
@@ -61877,7 +62827,7 @@ function is_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/it.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/it.js
 var error27 = () => {
   const Sizable = {
     string: { unit: "caratteri", verb: "avere" },
@@ -61991,7 +62941,7 @@ function it_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ja.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ja.js
 var error28 = () => {
   const Sizable = {
     string: { unit: "\u6587\u5B57", verb: "\u3067\u3042\u308B" },
@@ -62104,7 +63054,7 @@ function ja_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ka.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ka.js
 var error29 = () => {
   const Sizable = {
     string: { unit: "\u10E1\u10D8\u10DB\u10D1\u10DD\u10DA\u10DD", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
@@ -62222,7 +63172,7 @@ function ka_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/km.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/km.js
 var error30 = () => {
   const Sizable = {
     string: { unit: "\u178F\u17BD\u17A2\u1780\u17D2\u179F\u179A", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
@@ -62338,12 +63288,12 @@ function km_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/kh.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/kn.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kn.js
 var error31 = () => {
   const Sizable = {
     string: { unit: "\u0C85\u0C95\u0CCD\u0CB7\u0CB0\u0C97\u0CB3\u0CC1", verb: "\u0CB9\u0CCA\u0C82\u0CA6\u0CB2\u0CC1" },
@@ -62459,7 +63409,7 @@ function kn_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ko.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ko.js
 var error32 = () => {
   const Sizable = {
     string: { unit: "\uBB38\uC790", verb: "to have" },
@@ -62576,7 +63526,7 @@ function ko_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/lt.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js
 var capitalizeFirstCharacter = (text) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
@@ -62784,7 +63734,7 @@ function lt_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/mk.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/mk.js
 var error34 = () => {
   const Sizable = {
     string: { unit: "\u0437\u043D\u0430\u0446\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
@@ -62899,7 +63849,7 @@ function mk_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ms.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ms.js
 var error35 = () => {
   const Sizable = {
     string: { unit: "aksara", verb: "mempunyai" },
@@ -63012,7 +63962,7 @@ function ms_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ne.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ne.js
 var error36 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B" },
@@ -63124,7 +64074,7 @@ function ne_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/nl.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nl.js
 var error37 = () => {
   const Sizable = {
     string: { unit: "tekens", verb: "heeft" },
@@ -63240,7 +64190,7 @@ function nl_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/nn.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nn.js
 var error38 = () => {
   const Sizable = {
     string: { unit: "teikn", verb: "\xE5 ha" },
@@ -63354,7 +64304,7 @@ function nn_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/no.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/no.js
 var error39 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "\xE5 ha" },
@@ -63468,7 +64418,7 @@ function no_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ota.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ota.js
 var error40 = () => {
   const Sizable = {
     string: { unit: "harf", verb: "olmal\u0131d\u0131r" },
@@ -63583,7 +64533,7 @@ function ota_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ps.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ps.js
 var error41 = () => {
   const Sizable = {
     string: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" },
@@ -63703,7 +64653,7 @@ function ps_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/pl.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pl.js
 var error42 = () => {
   const Sizable = {
     string: { unit: "znak\xF3w", verb: "mie\u0107" },
@@ -63818,7 +64768,7 @@ function pl_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/pt.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt.js
 var error43 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -63962,7 +64912,7 @@ function pt_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/pt-BR.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt-BR.js
 var error44 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -64107,7 +65057,7 @@ function pt_BR_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ro.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ro.js
 var error45 = () => {
   const Sizable = {
     string: { unit: "caractere", verb: "s\u0103 aib\u0103" },
@@ -64230,7 +65180,7 @@ function ro_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ru.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -64399,7 +65349,7 @@ function ru_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/sk.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sk.js
 var error47 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "ma\u0165" },
@@ -64516,7 +65466,7 @@ function sk_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/sl.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sl.js
 var error48 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "imeti" },
@@ -64631,7 +65581,7 @@ function sl_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/sv.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sv.js
 var error49 = () => {
   const Sizable = {
     string: { unit: "tecken", verb: "att ha" },
@@ -64747,7 +65697,7 @@ function sv_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ta.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ta.js
 var error50 = () => {
   const Sizable = {
     string: { unit: "\u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
@@ -64863,7 +65813,7 @@ function ta_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/tg.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tg.js
 var error51 = () => {
   const Sizable = {
     string: { unit: "\u0430\u043B\u043E\u043C\u0430\u0442", verb: "\u0434\u043E\u0448\u0442\u0430 \u0431\u043E\u0448\u0430\u0434" },
@@ -64980,7 +65930,7 @@ function tg_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/th.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/th.js
 var error52 = () => {
   const Sizable = {
     string: { unit: "\u0E15\u0E31\u0E27\u0E2D\u0E31\u0E01\u0E29\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
@@ -65096,7 +66046,7 @@ function th_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/tk.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tk.js
 var error53 = () => {
   const Sizable = {
     string: { unit: "simwol", verb: "bolmaly" },
@@ -65204,7 +66154,7 @@ function tk_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/tr.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tr.js
 var error54 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "olmal\u0131" },
@@ -65315,7 +66265,7 @@ function tr_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/uk.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uk.js
 var error55 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
@@ -65429,12 +66379,12 @@ function uk_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ua.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/ur.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ur.js
 var error56 = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0648\u0641", verb: "\u06C1\u0648\u0646\u0627" },
@@ -65550,7 +66500,7 @@ function ur_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/uz.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uz.js
 var error57 = () => {
   const Sizable = {
     string: { unit: "belgi", verb: "bo\u2018lishi kerak" },
@@ -65664,7 +66614,7 @@ function uz_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/vi.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/vi.js
 var error58 = () => {
   const Sizable = {
     string: { unit: "k\xFD t\u1EF1", verb: "c\xF3" },
@@ -65778,7 +66728,7 @@ function vi_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/zh-CN.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-CN.js
 var error59 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u7B26", verb: "\u5305\u542B" },
@@ -65893,7 +66843,7 @@ function zh_CN_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/zh-TW.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-TW.js
 var error60 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u5143", verb: "\u64C1\u6709" },
@@ -66006,7 +66956,7 @@ function zh_TW_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/locales/yo.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/yo.js
 var error61 = () => {
   const Sizable = {
     string: { unit: "\xE0mi", verb: "n\xED" },
@@ -66119,7 +67069,7 @@ function yo_default() {
   };
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/registries.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js
 var _a2;
 var $output = /* @__PURE__ */ Symbol("ZodOutput");
 var $input = /* @__PURE__ */ Symbol("ZodInput");
@@ -66169,7 +67119,7 @@ function registry() {
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/compile.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/compile.js
 var INVALID = /* @__PURE__ */ Symbol.for("zod.compile.invalid");
 var FALLBACK_FLAG = /* @__PURE__ */ Symbol.for("zod.compile.fallback");
 var ZodCompileAsyncError = class extends Error {
@@ -67209,9 +68159,15 @@ function generateNullableCheck(doc, ctx, schema, accessor, buildsValue = true) {
   doc.write(`}`);
   return outputVar;
 }
+function generateSizeGate(doc, schema, size) {
+  for (const [max, check2] of sizeCaps(schema._zod.def.checks)) {
+    doc.write(`if (${size} > ${numericOperand(max, check2._zod.def.check)}) return INVALID;`);
+  }
+}
 function generateArrayCheck(doc, ctx, schema, accessor, buildsValue = true) {
   const def = schema._zod.def;
   doc.write(`if (!Array.isArray(${accessor})) return INVALID;`);
+  generateSizeGate(doc, schema, `${accessor}.length`);
   const outputVar = buildsValue ? newVar(ctx) : null;
   const iVar = newVar(ctx);
   const elemVar = newVar(ctx);
@@ -67611,6 +68567,7 @@ function literalPropertyKey(ctx, key) {
 function generateMapCheck(doc, ctx, schema, accessor) {
   const def = schema._zod.def;
   doc.write(`if (!(${accessor} instanceof Map)) return INVALID;`);
+  generateSizeGate(doc, schema, `${accessor}.size`);
   const outputVar = newVar(ctx);
   const kVar = newVar(ctx);
   const valVar = newVar(ctx);
@@ -67627,6 +68584,7 @@ function generateMapCheck(doc, ctx, schema, accessor) {
 function generateSetCheck(doc, ctx, schema, accessor) {
   const def = schema._zod.def;
   doc.write(`if (!(${accessor} instanceof Set)) return INVALID;`);
+  generateSizeGate(doc, schema, `${accessor}.size`);
   const outputVar = newVar(ctx);
   const valVar = newVar(ctx);
   doc.write(`const ${outputVar} = new Set();`);
@@ -67771,7 +68729,7 @@ function generateTransformCheck(doc, ctx, schema, accessor) {
   return accessor;
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/api.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -68830,7 +69788,7 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
   return inst;
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/to-json-schema.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -69360,7 +70318,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   return finalize(ctx, schema);
 };
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/json-schema-processors.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
   if (agg[key] === void 0 || value > agg[key])
     agg[key] = value;
@@ -70108,7 +71066,7 @@ function toJSONSchema(input3, params) {
   return finalize(ctx, input3);
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/json-schema-generator.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-generator.js
 var JSONSchemaGenerator = class {
   /** @deprecated Access via ctx instead */
   get metadataRegistry() {
@@ -70186,10 +71144,10 @@ var JSONSchemaGenerator = class {
   }
 };
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/json-schema.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema.js
 var json_schema_exports = {};
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/schemas.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js
 var schemas_exports2 = {};
 __export(schemas_exports2, {
   ZodAny: () => ZodAny,
@@ -70370,7 +71328,7 @@ __export(schemas_exports2, {
   xor: () => xor
 });
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/checks.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/checks.js
 var checks_exports2 = {};
 __export(checks_exports2, {
   endsWith: () => _endsWith,
@@ -70405,7 +71363,7 @@ __export(checks_exports2, {
   uppercase: () => _uppercase
 });
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/errors.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -70451,7 +71409,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, void 0
   Parent: Error
 });
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/parse.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse2 = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -70465,7 +71423,7 @@ var safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/schemas.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config(en_default());
@@ -71930,7 +72888,7 @@ function preprocess(fn, schema) {
   });
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/compat.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/compat.js
 var ZodIssueCode = {
   invalid_type: "invalid_type",
   too_big: "too_big",
@@ -71956,7 +72914,7 @@ var ZodFirstPartyTypeKind;
 /* @__PURE__ */ (function(ZodFirstPartyTypeKind2) {
 })(ZodFirstPartyTypeKind || (ZodFirstPartyTypeKind = {}));
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/iso.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
   ZodISODate: () => ZodISODate,
@@ -71981,7 +72939,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/from-json-schema.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/from-json-schema.js
 var z = {
   ...schemas_exports2,
   ...checks_exports2,
@@ -72714,7 +73672,7 @@ function fromJSONSchema(schema, params) {
   return convertSchema(normalized, ctx);
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/visit.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/visit.js
 var RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
   const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
@@ -72869,7 +73827,7 @@ function visit(schema, fnOrHandlers) {
   return run(schema);
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/deep-partial.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s) => s.partial(),
@@ -72881,7 +73839,7 @@ function deepPartial(schema) {
   });
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/in-out.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/in-out.js
 function withChecks(side, checks) {
   if (!checks?.length)
     return side;
@@ -72911,7 +73869,7 @@ function output(schema) {
   });
 }
 
-// ../../node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/coerce.js
+// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js
 var coerce_exports = {};
 __export(coerce_exports, {
   bigint: () => bigint3,
@@ -73025,22 +73983,22 @@ function parseConfig(input3) {
       result.error.issues.map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`)
     );
   }
-  const config2 = result.data;
-  for (const [i, inv] of config2.invocations.entries()) {
-    if (inv.contract !== void 0 && config2.contracts[inv.contract] === void 0) {
+  const config3 = result.data;
+  for (const [i, inv] of config3.invocations.entries()) {
+    if (inv.contract !== void 0 && config3.contracts[inv.contract] === void 0) {
       throw new ConfigError("soroscope.config.json is invalid:", [
         `invocations.${i}.contract: "${inv.contract}" is not defined under contracts`
       ]);
     }
   }
-  const names = config2.invocations.map((i) => i.name);
+  const names = config3.invocations.map((i) => i.name);
   const dup = names.find((n, i) => names.indexOf(n) !== i);
   if (dup !== void 0) {
     throw new ConfigError("soroscope.config.json is invalid:", [
       `invocation name "${dup}" is used twice`
     ]);
   }
-  return config2;
+  return config3;
 }
 function loadConfig(path) {
   const abs = (0, import_node_path.resolve)(path);
@@ -73154,7 +74112,7 @@ var import_node_crypto = require("node:crypto");
 var import_node_fs3 = require("node:fs");
 var import_node_path2 = require("node:path");
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/index.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/index.js
 var contract_exports = {};
 __export(contract_exports, {
   AssembledTransaction: () => AssembledTransaction,
@@ -73171,7 +74129,7 @@ __export(contract_exports, {
 });
 init_assembled_transaction();
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/basic_node_signer.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/basic_node_signer.js
 init_signer2();
 var basicNodeSigner = (keypair, networkPassphrase) => {
   const { signTransaction, signAuthEntry } = new KeypairSigner(
@@ -73181,7 +74139,7 @@ var basicNodeSigner = (keypair, networkPassphrase) => {
   return { signTransaction, signAuthEntry };
 };
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/contract/index.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/contract/index.js
 init_client();
 init_rust_result();
 init_sent_transaction();
@@ -73189,14 +74147,7 @@ init_signer2();
 init_spec();
 init_types2();
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/index.js
-init_xdr();
-init_keypair();
-init_transaction_builder();
-init_operation2();
-init_account();
-
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/base/network.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/base/network.js
 var Networks = /* @__PURE__ */ ((Networks2) => {
   Networks2["PUBLIC"] = "Public Global Stellar Network ; September 2015";
   Networks2["TESTNET"] = "Test SDF Network ; September 2015";
@@ -73206,7 +74157,12 @@ var Networks = /* @__PURE__ */ ((Networks2) => {
   return Networks2;
 })(Networks || {});
 
-// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.2.1/node_modules/@stellar/stellar-sdk/lib/esm/index.js
+// ../../node_modules/.pnpm/@stellar+stellar-sdk@17.5.0/node_modules/@stellar/stellar-sdk/lib/esm/index.js
+init_xdr();
+init_keypair();
+init_transaction_builder();
+init_operation2();
+init_account();
 init_strkey();
 init_contract();
 init_address();
@@ -73307,14 +74263,14 @@ var RpcClient = class {
   headers;
   fetchImpl;
   nextId = 1;
-  constructor(config2) {
-    if (typeof config2.url !== "string" || config2.url === "") {
+  constructor(config3) {
+    if (typeof config3.url !== "string" || config3.url === "") {
       throw new TypeError("RpcClient: url must be a non-empty string");
     }
-    this.url = config2.url;
-    this.timeoutMs = config2.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-    this.headers = { "content-type": "application/json", ...config2.headers };
-    this.fetchImpl = config2.fetch ?? globalThis.fetch.bind(globalThis);
+    this.url = config3.url;
+    this.timeoutMs = config3.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+    this.headers = { "content-type": "application/json", ...config3.headers };
+    this.fetchImpl = config3.fetch ?? globalThis.fetch.bind(globalThis);
   }
   /** Call a method and return only its `result`. */
   async call(method, params, options) {
@@ -73549,9 +74505,9 @@ var ProviderRegistry = class _ProviderRegistry {
   records = /* @__PURE__ */ new Map();
   maxLag;
   clock;
-  constructor(config2 = {}) {
-    this.maxLag = config2.maxLagLedgers ?? 3;
-    this.clock = config2.now ?? (() => Date.now());
+  constructor(config3 = {}) {
+    this.maxLag = config3.maxLagLedgers ?? 3;
+    this.clock = config3.now ?? (() => Date.now());
   }
   now() {
     return this.clock();
@@ -73819,8 +74775,8 @@ var ProviderRegistry = class _ProviderRegistry {
   snapshot() {
     return { takenAt: this.now(), providers: structuredClone(this.list()) };
   }
-  static restore(snapshot, config2 = {}) {
-    const registry2 = new _ProviderRegistry(config2);
+  static restore(snapshot, config3 = {}) {
+    const registry2 = new _ProviderRegistry(config3);
     for (const record2 of structuredClone(snapshot.providers))
       registry2.records.set(record2.id, record2);
     return registry2;
@@ -73888,19 +74844,19 @@ var SoroscopeRouter = class _SoroscopeRouter {
   defaultWaitMs;
   timer;
   running = false;
-  constructor(config2) {
-    if (config2.providers.length === 0) {
+  constructor(config3) {
+    if (config3.providers.length === 0) {
       throw new TypeError("SoroscopeRouter: at least one provider is required");
     }
     this.registry = new ProviderRegistry({
-      ...config2.maxLagLedgers === void 0 ? {} : { maxLagLedgers: config2.maxLagLedgers },
-      ...config2.now === void 0 ? {} : { now: config2.now }
+      ...config3.maxLagLedgers === void 0 ? {} : { maxLagLedgers: config3.maxLagLedgers },
+      ...config3.now === void 0 ? {} : { now: config3.now }
     });
-    this.timeoutMs = config2.timeoutMs ?? DEFAULT_TIMEOUT_MS2;
-    this.refreshMs = config2.refreshIntervalMs ?? DEFAULT_REFRESH_MS;
-    this.defaultAttempts = config2.maxAttempts ?? 3;
-    this.defaultWaitMs = config2.maxWaitMs ?? 5e3;
-    for (const p of config2.providers) {
+    this.timeoutMs = config3.timeoutMs ?? DEFAULT_TIMEOUT_MS2;
+    this.refreshMs = config3.refreshIntervalMs ?? DEFAULT_REFRESH_MS;
+    this.defaultAttempts = config3.maxAttempts ?? 3;
+    this.defaultWaitMs = config3.maxWaitMs ?? 5e3;
+    for (const p of config3.providers) {
       const input3 = typeof p === "string" ? { url: p } : p;
       if (typeof input3.url !== "string" || input3.url === "") {
         throw new TypeError("SoroscopeRouter: every provider needs a non-empty url");
@@ -73917,8 +74873,8 @@ var SoroscopeRouter = class _SoroscopeRouter {
     }
   }
   /** Build a router and wait for the first health reading so routing is informed from call one. */
-  static async create(config2) {
-    const router = new _SoroscopeRouter(config2);
+  static async create(config3) {
+    const router = new _SoroscopeRouter(config3);
     await router.refresh();
     return router;
   }
@@ -75910,8 +76866,8 @@ function pctChange(base, current) {
   if (base === 0n) return null;
   return Number((current - base) * 10000n / base) / 100;
 }
-function compareMetric(name, metric, base, current, config2, environmentChanged) {
-  const t = config2.thresholds[metric];
+function compareMetric(name, metric, base, current, config3, environmentChanged) {
+  const t = config3.thresholds[metric];
   const def = DEFAULTS[metric];
   const pct = t?.maxIncreasePct ?? def.pct;
   const abs = t?.maxIncreaseAbs ?? 0;
@@ -75942,9 +76898,9 @@ function compareMetric(name, metric, base, current, config2, environmentChanged)
   }
   return null;
 }
-function compareFootprint(name, base, current, config2) {
+function compareFootprint(name, base, current, config3) {
   const out = [];
-  const rules = config2.thresholds.footprint;
+  const rules = config3.thresholds.footprint;
   const baseRw = new Set(base.readWrite);
   const baseRo = new Set(base.readOnly);
   for (const key of current.readWrite) {
@@ -75984,8 +76940,8 @@ function compareFootprint(name, base, current, config2) {
   }
   return out;
 }
-function checkBudgets(name, m, config2) {
-  const b = config2.budgets;
+function checkBudgets(name, m, config3) {
+  const b = config3.budgets;
   const out = [];
   const over = (metric, value, limit) => {
     if (value > limit) {
@@ -76011,10 +76967,10 @@ function checkBudgets(name, m, config2) {
   return out;
 }
 function compareAll(input3) {
-  const { config: config2, measurements, baseline, environment } = input3;
+  const { config: config3, measurements, baseline, environment } = input3;
   const environmentChanged = baseline !== null && baseline.environment.protocolVersion !== null && environment.protocolVersion !== null && baseline.environment.protocolVersion !== environment.protocolVersion;
   const results = [];
-  for (const inv of config2.invocations) {
+  for (const inv of config3.invocations) {
     const got = measurements[inv.name];
     if (got === void 0) throw new Error(`No measurement for invocation "${inv.name}"`);
     const m = got.measurement;
@@ -76039,7 +76995,7 @@ function compareAll(input3) {
       });
     }
     if (m.ok && m.metrics !== null && m.footprint !== null) {
-      findings.push(...checkBudgets(inv.name, m.metrics, config2));
+      findings.push(...checkBudgets(inv.name, m.metrics, config3));
       if (base !== null && base.ok && base.metrics !== null && base.footprint !== null) {
         for (const metric of GATED) {
           const f = compareMetric(
@@ -76047,12 +77003,12 @@ function compareAll(input3) {
             metric,
             BigInt(base.metrics[metric]),
             BigInt(m.metrics[metric]),
-            config2,
+            config3,
             environmentChanged
           );
           if (f !== null) findings.push(f);
         }
-        findings.push(...compareFootprint(inv.name, base.footprint, m.footprint, config2));
+        findings.push(...compareFootprint(inv.name, base.footprint, m.footprint, config3));
       }
     }
     let status;
@@ -76061,16 +77017,16 @@ function compareAll(input3) {
       findings.push({
         invocation: inv.name,
         metric: "baseline",
-        level: config2.failOnMissingBaseline ? "fail" : "warn",
+        level: config3.failOnMissingBaseline ? "fail" : "warn",
         message: "no baseline entry yet; run with --update-baseline to record one"
       });
     } else status = "pass";
     if (findings.some((f) => f.level === "fail")) status = "fail";
     else if (status === "pass" && findings.some((f) => f.level === "warn")) status = "warn";
-    else if (status === "new" && config2.failOnMissingBaseline) status = "fail";
+    else if (status === "new" && config3.failOnMissingBaseline) status = "fail";
     results.push({ name: inv.name, status, measurement: m, baseline: base, findings });
   }
-  const known = new Set(config2.invocations.map((i) => i.name));
+  const known = new Set(config3.invocations.map((i) => i.name));
   const removed = Object.keys(baseline?.entries ?? {}).filter((n) => !known.has(n)).sort();
   const counts = {
     fail: results.filter((r) => r.status === "fail").length,
@@ -76157,11 +77113,11 @@ async function protocolVersionOf(router, rpc) {
 }
 async function runChecks(options) {
   const { loaded } = options;
-  const { config: config2 } = loaded;
+  const { config: config3 } = loaded;
   const log = options.log ?? (() => void 0);
-  const passphrase = NETWORK_PASSPHRASES[config2.network.name];
+  const passphrase = NETWORK_PASSPHRASES[config3.network.name];
   const router = options.rpc === void 0 ? await SoroscopeRouter.create({
-    providers: config2.network.rpc ?? publicProviderUrls(config2.network.name)
+    providers: config3.network.rpc ?? publicProviderUrls(config3.network.name)
   }) : null;
   const rpc = options.rpc ?? router;
   const deployed = {};
@@ -76169,9 +77125,9 @@ async function runChecks(options) {
   const vars = {};
   const aliasOf = {};
   const wasmHashes = {};
-  const aliases = Object.keys(config2.contracts);
+  const aliases = Object.keys(config3.contracts);
   if (aliases.length > 0) {
-    if (config2.network.name !== "testnet") {
+    if (config3.network.name !== "testnet") {
       throw new Error(
         "Deploying contracts from WASM is only done on testnet, with a throwaway key. Point invocations at a deployed contractId to measure on mainnet."
       );
@@ -76184,7 +77140,7 @@ async function runChecks(options) {
     vars["deployer"] = signer.publicKey();
     aliasOf[signer.publicKey()] = "$deployer";
     for (const alias of aliases) {
-      const c = config2.contracts[alias];
+      const c = config3.contracts[alias];
       const wasm = (0, import_node_fs3.readFileSync)((0, import_node_path2.resolve)(loaded.dir, c.wasm));
       log(`Deploying ${alias} (${wasm.length} bytes)`);
       const result = await deployWasm({ rpc, wasm, signer, networkPassphrase: passphrase });
@@ -76213,11 +77169,11 @@ async function runChecks(options) {
   }
   const sim = new TransactionSimulator(rpc);
   const measurements = {};
-  for (const inv of config2.invocations) {
+  for (const inv of config3.invocations) {
     const contractId = resolveContractId(inv, vars);
     if (!specs.has(contractId)) specs.set(contractId, (await loadSpec(rpc, contractId)).spec);
     const source = String(
-      substitute(inv.source ?? config2.defaults.source ?? placeholderSource(), vars)
+      substitute(inv.source ?? config3.defaults.source ?? placeholderSource(), vars)
     );
     const args2 = substitute(inv.args, vars);
     log(`Simulating ${inv.name}`);
@@ -76244,12 +77200,12 @@ async function runChecks(options) {
     };
   }
   const environment = {
-    network: config2.network.name,
+    network: config3.network.name,
     protocolVersion: await protocolVersionOf(router, rpc)
   };
-  const baselinePath = (0, import_node_path2.resolve)(loaded.dir, config2.baseline);
+  const baselinePath = (0, import_node_path2.resolve)(loaded.dir, config3.baseline);
   const baseline = readBaseline(baselinePath);
-  const report = compareAll({ config: config2, measurements, baseline, environment });
+  const report = compareAll({ config: config3, measurements, baseline, environment });
   let baselineWritten = false;
   if (options.updateBaseline === true) {
     const entries = {};

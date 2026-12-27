@@ -25,12 +25,7 @@ const RETENTION_MARGIN_LEDGERS = 2;
 const REACH_TTL_MS = 10 * 60_000;
 
 export type ProviderStatus =
-  | 'unknown'
-  | 'healthy'
-  | 'degraded'
-  | 'limited'
-  | 'unreachable'
-  | 'misconfigured';
+  'unknown' | 'healthy' | 'degraded' | 'limited' | 'unreachable' | 'misconfigured';
 
 export interface LatencyStat {
   ewmaMs: number | null;
