@@ -40,7 +40,7 @@
     "directory": "packages/cli"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "dependencies": {
     "@soroscope/core": "workspace:*",

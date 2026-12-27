@@ -9,7 +9,7 @@
 | `stellar-lens` | `@soroscope/core` (plus `@soroscope/invoke` to build calls) |
 | (none) | `@soroscope/cli`, `@soroscope/ci`, `@soroscope/mcp` |
 
-Node 20 or newer is required; `@soroscope/invoke`, `ci` and `mcp` need 22 or newer.
+Node 20 or newer is required; `@soroscope/invoke`, `ci` and `mcp` need 22 or newer, and `cli` needs 22.12 or newer.
 
 ## API mapping
 
