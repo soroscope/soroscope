@@ -10,7 +10,7 @@ This project and everyone participating in it is governed by the [Code of Conduc
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 22 or newer (pinned in `.nvmrc`)
+- [Node.js](https://nodejs.org/) 22.18 or newer (22 is pinned in `.nvmrc`)
 - [pnpm](https://pnpm.io/) 10.x
 - To record fixtures or rebuild the fixture contract: the [`stellar` CLI](https://developers.stellar.org/docs/tools/cli) and Rust with the `wasm32v1-none` target
 

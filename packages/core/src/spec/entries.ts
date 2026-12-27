@@ -111,12 +111,7 @@ export interface SpecEvent {
 }
 
 export type SpecEntry =
-  | SpecFunction
-  | SpecStruct
-  | SpecUnion
-  | SpecEnum
-  | SpecErrorEnum
-  | SpecEvent;
+  SpecFunction | SpecStruct | SpecUnion | SpecEnum | SpecErrorEnum | SpecEvent;
 
 const SIMPLE_TYPES: Record<number, SpecType> = {
   0: { kind: 'val' },

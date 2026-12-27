@@ -41,9 +41,10 @@
   "dependencies": {
     "@soroscope/core": "workspace:*",
     "@soroscope/dev": "workspace:*",
-    "@stellar/stellar-sdk": "^17.2.1"
+    "@stellar/stellar-sdk": "^17.5.0"
   },
   "devDependencies": {
+    "@soroscope/invoke": "workspace:*",
     "@types/node": "^25.9.0",
     "tsup": "^9.0.0"
   }

@@ -10,9 +10,7 @@ import type { ContractMeta } from './wasm';
 
 /** Where a contract's code comes from. */
 export type ContractSource =
-  | { kind: 'wasm'; wasmHash: string }
-  | { kind: 'stellarAsset' }
-  | { kind: 'unknown' };
+  { kind: 'wasm'; wasmHash: string } | { kind: 'stellarAsset' } | { kind: 'unknown' };
 
 /** One named error code a contract can return. */
 export interface ContractErrorInfo {

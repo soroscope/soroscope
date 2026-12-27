@@ -122,7 +122,7 @@ Nothing in the router, CLI or MCP server signs or submits a transaction, and the
 
 ## Development
 
-**Prerequisites:** Node.js 22+ (pinned in `.nvmrc`), pnpm 10, and for the fixture tooling the [`stellar` CLI](https://developers.stellar.org/docs/tools/cli) and a Rust toolchain with the `wasm32v1-none` target.
+**Prerequisites:** Node.js 22.18+ (22 is pinned in `.nvmrc`), pnpm 10, and for the fixture tooling the [`stellar` CLI](https://developers.stellar.org/docs/tools/cli) and a Rust toolchain with the `wasm32v1-none` target.
 
 ```sh
 pnpm install
@@ -167,19 +167,19 @@ soroscope/
 
 ## Roadmap
 
-Built, in order of what was judged most valuable (see the research behind it in `reports/`):
+Built, in order of what was judged most valuable:
 
 1. Retention-aware routing and provider health monitoring
 2. CI fee and resource regression checks
 3. MCP and agent interface for decode and simulate
 4. **`soroscope dev`** (`@soroscope/dev`, preview, on npm): save a contract and call it a moment later, without a network. Contracts run in-process inside `soroban-env-host`; each save rebuilds and hot-swaps the code with storage kept; functions are called by name with arguments typed from the spec, and every call shows its events and cost, which equal the network's own simulation on the calls checked. `soroscope gen` writes TypeScript types from the spec using Orbital's codegen.
 5. **Provider comparison** (`soroscope simulate --compare`, preview, on npm).
-6. **Fork-testing** (`@soroscope/testing`, preview, not published): run calls against recorded live mainnet state, offline.
+6. **Fork-testing** (`@soroscope/testing`, preview, not published): run calls against recorded live mainnet state, offline, or against the state at a past ledger (`forkAt`), rebuilt from the ledgers' metadata.
 
 Next, in order (the full list, with what closes each, is in [`OUTSTANDING.md`](./OUTSTANDING.md)):
 
 - Record more kinds of calls (a lending pool, an AMM swap that writes state, nested authorization) and compare them with the network, so the engine's evidence covers what people run.
-- **Forking a past ledger** and carrying state between forked calls; then publish `@soroscope/testing`.
+- Publish `@soroscope/testing`, once the engine is checked on more kinds of calls (above).
 - A real provider disagreement for `--compare` to show, when one turns up.
 - **The docs assistant, second pass:** link every answer to the section it came from, measure retrieval on a real question set, stream replies, and cap its cost. Nine items with checks in [`OUTSTANDING.md`](./OUTSTANDING.md) section 5.
 

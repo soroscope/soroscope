@@ -126,4 +126,4 @@ pnpm --filter @soroscope/dev test:engine    # engine, session, parity and watch-
 
 ## Next
 
-1. Fork a past ledger, and write state back to a fork.
+1. Run calls against more kinds of recorded live state (forking a past ledger is in `@soroscope/testing`).
