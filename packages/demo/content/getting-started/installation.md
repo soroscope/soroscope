@@ -3,7 +3,7 @@ title: Installation
 description: Install the Soroscope packages you need.
 ---
 
-Soroscope needs **Node.js 20 or newer** (22 or newer for `@soroscope/invoke`, `@soroscope/ci` and `@soroscope/mcp`, because `@stellar/stellar-sdk` requires it).
+Soroscope needs **Node.js 20 or newer** (22.12 or newer for `@soroscope/cli`; 22 or newer for `@soroscope/invoke`, `@soroscope/ci` and `@soroscope/mcp`, because `@stellar/stellar-sdk` requires it).
 
 ## Library
 
