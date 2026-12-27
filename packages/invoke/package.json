@@ -1,6 +1,6 @@
 {
   "name": "@soroscope/invoke",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build Soroban contract invocations from a contract's own spec: named arguments, unsigned transactions, WASM upload and deploy for tests.",
   "private": false,
   "type": "module",
@@ -40,7 +40,7 @@
   },
   "dependencies": {
     "@soroscope/core": "workspace:*",
-    "@stellar/stellar-sdk": "^17.4.0"
+    "@stellar/stellar-sdk": "^17.5.0"
   },
   "devDependencies": {
     "@types/node": "^25.9.0",

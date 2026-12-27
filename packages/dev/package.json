@@ -1,6 +1,6 @@
 {
   "name": "@soroscope/dev",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run Soroban contracts in-process inside soroban-env-host: rebuild and hot-swap on save, call by name from a prompt. No network, no Docker.",
   "private": false,
   "type": "module",
@@ -42,7 +42,7 @@
   "dependencies": {
     "@orbital-stellar/abi-registry": "0.2.0",
     "@soroscope/core": "workspace:*",
-    "@stellar/stellar-sdk": "^17.4.0"
+    "@stellar/stellar-sdk": "^17.5.0"
   },
   "devDependencies": {
     "@types/node": "^25.9.0",

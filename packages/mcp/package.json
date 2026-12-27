@@ -1,6 +1,6 @@
 {
   "name": "@soroscope/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server that gives AI agents Stellar RPC health, XDR decoding and Soroban simulation as read-only tools.",
   "private": false,
   "type": "module",
@@ -48,7 +48,7 @@
   "devDependencies": {
     "@types/node": "^25.9.0",
     "tsup": "^8.5.1",
-    "@stellar/stellar-sdk": "^17.4.0"
+    "@stellar/stellar-sdk": "^17.5.0"
   },
   "bin": {
     "soroscope-mcp": "./dist/bin.js"

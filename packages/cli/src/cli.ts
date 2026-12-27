@@ -11,7 +11,7 @@ import type { ExitCodeValue } from './exit';
 import { processIo } from './io';
 import type { Io } from './io';
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 const collect = (value: string, previous: string[] | undefined): string[] => [
   ...(previous ?? []),

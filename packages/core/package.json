@@ -1,6 +1,6 @@
 {
   "name": "@soroscope/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Soroban transaction pre-flight simulation, smart RPC routing with latency-ranked automatic fallback, and human-readable XDR error decoding for the Stellar network.",
   "private": false,
   "main": "./dist/index.js",
