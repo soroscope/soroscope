@@ -6,7 +6,7 @@ Read the rule first: [the testing rule in CONTRIBUTING.md](../../CONTRIBUTING.md
 
 ## What you need
 
-- Node.js 22 and pnpm 10, with `pnpm install` and `pnpm build` done.
+- Node.js 22.18 or newer and pnpm 10, with `pnpm install` and `pnpm build` done.
 - The [`stellar` CLI](https://developers.stellar.org/docs/tools/cli). The recorder shells out to it, both to build transactions and to produce the oracle output. The corpus was recorded with `stellar 25.2.0`; a newer protocol can have union arms an older CLI cannot decode.
 - Network access to `soroban-testnet.stellar.org`.
 - Rust with the `wasm32v1-none` target, only if you change the fixture contract.

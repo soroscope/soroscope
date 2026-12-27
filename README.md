@@ -122,7 +122,7 @@ Nothing in the router, CLI or MCP server signs or submits a transaction, and the
 
 ## Development
 
-**Prerequisites:** Node.js 22+ (pinned in `.nvmrc`), pnpm 10, and for the fixture tooling the [`stellar` CLI](https://developers.stellar.org/docs/tools/cli) and a Rust toolchain with the `wasm32v1-none` target.
+**Prerequisites:** Node.js 22.18+ (22 is pinned in `.nvmrc`), pnpm 10, and for the fixture tooling the [`stellar` CLI](https://developers.stellar.org/docs/tools/cli) and a Rust toolchain with the `wasm32v1-none` target.
 
 ```sh
 pnpm install
