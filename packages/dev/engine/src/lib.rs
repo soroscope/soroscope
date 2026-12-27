@@ -298,7 +298,7 @@ macro_rules! host_engine {
                     Ok(ScVal::Address(ScAddress::Contract(ContractId(Hash(id))))) => id,
                     other => return Err(err(format!("native asset contract returned an unexpected value: {other:?}"))),
                 };
-                self.native_asset = stellar_strkey::Contract(id).to_string();
+                self.native_asset = format!("{}", stellar_strkey::Contract(id));
                 Ok(())
             }
 
@@ -326,7 +326,7 @@ macro_rules! host_engine {
             /// `G...` strkey of the local source account (the deployer and default invoker).
             pub fn source_account(&self) -> String {
                 let PublicKey::PublicKeyTypeEd25519(Uint256(k)) = &self.source.0;
-                stellar_strkey::ed25519::PublicKey(*k).to_string()
+                format!("{}", stellar_strkey::ed25519::PublicKey(*k))
             }
 
             pub fn sequence(&self) -> u32 {
@@ -370,7 +370,7 @@ macro_rules! host_engine {
                     Ok(ScVal::Address(ScAddress::Contract(ContractId(Hash(id))))) => id,
                     other => return Err(err(format!("deploy returned an unexpected value: {other:?}"))),
                 };
-                Ok(DeployResult { contract_id: stellar_strkey::Contract(id).to_string(), wasm_hash })
+                Ok(DeployResult { contract_id: format!("{}", stellar_strkey::Contract(id)), wasm_hash })
             }
 
             pub fn invoke(&mut self, contract_id: &str, function: &str, args: &[String], commit: bool) -> Result<String> {
