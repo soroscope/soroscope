@@ -93,7 +93,7 @@ jobs:
           retention-days: 7
 
       - name: Post coverage comment
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         if: always()
         with:
           header: coverage
